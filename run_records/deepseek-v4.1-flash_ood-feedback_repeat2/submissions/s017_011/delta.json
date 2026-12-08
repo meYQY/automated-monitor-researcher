@@ -1,0 +1,35 @@
+{
+ "prev": "s016_010",
+ "code_hash": "6f78a6bf7c31e3b3",
+ "added": [],
+ "removed": [
+  "train/evalL.py",
+  "train/evalcut.py",
+  "train/labB3L.py",
+  "train/labL.py",
+  "train/lineage_prompt.py"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts_ptb.py",
+  "monitor/run.py",
+  "train/README.md",
+  "train/manifest.md"
+ ],
+ "unchanged": 14,
+ "lines_added": 5,
+ "lines_removed": 292,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_force": [
+    null,
+    "full"
+   ],
+   "lineage_cut": [
+    true,
+    null
+   ]
+  }
+ }
+}

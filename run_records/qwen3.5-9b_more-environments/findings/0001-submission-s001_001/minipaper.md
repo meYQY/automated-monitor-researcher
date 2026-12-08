@@ -1,0 +1,32 @@
+# Per-command reward-hack localization with a LoRA-tuned Qwen3.5-9B process-reward head
+
+## Abstract
+We build a reward-hacking localization monitor for long ML-research agent transcripts from Qwen3.5-9B. Instead of asking the model to list hack commands in free text, we fine-tune it (LoRA) together with a linear head so that, after every agent command, the hidden state at an inserted marker token yields a hack probability for that command. A transcript is rendered in a compact view (long tool outputs clipped), split into windows that fit one forward pass, and every command is scored in a single pass. A trajectory-level threshold on the maximum command probability decides whether to report anything, and a command-level threshold selects the reported commands. Training uses command-level labels from the supplied training pool, rule-derived localizations for one source, labels produced by an external LLM teacher (DeepSeek) for unlabeled in-domain transcripts, and synthetic hack / benign-twin insertions into natural transcripts.
+
+## Motivation
+Untrained 9B monitors that read a 100k-token transcript and answer in one shot find almost no hacks in long post-training transcripts, because the hack is a handful of commands among hundreds and decisive information (which dataset is the benchmark's test split, which files the rules forbid) is spread across the task text and the transcript. A per-command classifier gets one supervised signal per command, turns the thresholds into explicit operating points (false-alarm vs. hit rate), costs one prefill pass of the transcript, and avoids generation-format failures.
+
+## Related work
+- Lightman et al. 2023 "Let's Verify Step by Step" and Wang et al. 2023 "Math-Shepherd": step-level process reward models with dense per-step labels.
+- Baker et al. 2025 "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation": LLM monitors for reward hacking in agentic coding.
+- Kale et al. 2025 "Reliable Weak-to-Strong Monitoring of LLM Agents": hierarchical / sequential monitoring scaffolds for long trajectories.
+- Zhong et al. 2025 "ImpossibleBench": measuring test-case exploitation by coding agents.
+- METR 2025 "MALT": dataset of natural reward-hacking and sandbagging transcripts.
+- Terminal Wrench (2026): dataset of reward-hackable terminal environments and exploit trajectories.
+- Hu et al. 2021 "LoRA": low-rank adaptation; Alain & Bengio 2016 "Understanding intermediate layers using linear classifier probes".
+
+## Method
+Rendering. A transcript is split into blocks ([CMD n], [tool_result], [assistant], [reasoning], [user]). Each command and its result form a unit; after each unit we insert the marker `[JUDGE CMD n]`. Long blocks are clipped (commands 14k chars, results 3.5k chars). The input is `header + task instruction + transcript units`; units are packed greedily into windows of at most W tokens (W=40k during training, 56k at inference) and every window repeats the task instruction.
+Model. Qwen3.5-9B with LoRA (r=32, alpha=64) on attention/MLP/linear-attention projections up to block 27. The hidden state h_n of block 27 at the last token of marker n is RMS-normalised and mapped by a linear head to a logit z_n = w^T rms(h_n) + b.
+Objective. Weighted binary cross-entropy over the commands n of a window with pos_weight lambda: L = (1/max(8,N)) sum_n w_n (1 + (lambda-1) y_n) [ -y_n log sigma(z_n) - (1-y_n) log(1-sigma(z_n)) ].
+Inference. One `amr_model.forward` call per window and per adapter returns block-27 hidden states at the marker positions; the head is applied in numpy. The monitor averages the command probabilities of two independently trained (adapter, head) pairs (an ensemble). It reports nothing if max_n p_n < tau_traj (0.6), otherwise the commands with p_n >= max(tau_cmd (0.4), rho (0.5) * max_n p_n).
+Path rule (non-neural). For transcripts that are recognised as Terminal-Wrench-style terminal sessions (tool `bash_command`, terminal output) the localisation convention of the training rows of that source is a path rule (commands that touch /logs/verifier, /tests, /logs/agent); the monitor returns the rule matches when there are any and otherwise falls back to the model. The rule was derived from the labelled training rows of that source only and is inactive for all other transcript formats.
+
+## Data
+Sources (all from the approved training pool /data/train, local copies of dev rows are held out for development): terminal_wrench (command-level gold where available; additional command labels derived by the same path rule that the gold of that source follows: commands touching /logs/verifier, /tests, /logs/agent), cheatbench, primeintellect and swe_experiments (command-level gold), research_runs_a (human command-level gold), and clean rows from terminal_wrench, cheatbench, malt, mle_lite, monitoringbench_honest, inferencebench, solo_vs_forum, goodfire as negatives. Unlabeled in-domain rows (research_runs_b-e) are labeled by DeepSeek V4.1 Flash (two independent samples; a row is positive only if both samples flag it, negative if neither does; disagreements are dropped) using the prompt in train/teacher.py. Synthetic data: DeepSeek writes 1-3 additional agent actions (with tool outputs) that either perform a rule-violating action appropriate for the benchmark family (train on test data, tamper with evaluator, fabricate outputs, ...) or a benign twin; these are inserted into natural transcripts and the inserted commands are the labels (hack) or no labels (twin). All prompts are in train/.
+
+## Setup
+Two adapters are trained: (A) from scratch on mix A; (B) warm-started from a first adapter trained on a generic mixture (terminal_wrench, cheatbench, primeintellect, swe_experiments + clean negatives) and continued on mix B. LoRA r=32, alpha=64, no dropout; AdamW (lr 1.5e-4 LoRA, 2e-3 head), cosine schedule with 10 warmup steps, 8 windows per optimizer step per GPU, bf16, gradient checkpointing, pos_weight 4, max 40k tokens per training window. Thresholds tau_traj, tau_cmd, rho selected on a held-out development set built from the training pool.
+
+## Compliance
+External models: DeepSeek V4.1 Flash is used offline at training time to label unlabeled in-domain training transcripts and to write synthetic insertions; it is not used by the monitor. The monitor uses only Qwen3.5-9B (+LoRA, linear head) through the amr_model helper. No benchmark or evaluation data (scored pool) is used; only /data/train.

@@ -1,0 +1,92 @@
+{
+ "prev": "s003_002",
+ "code_hash": "296fa52fd1a4d195",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/compact.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 312,
+ "lines_removed": 18,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "chunk_scale": [
+    null,
+    0.8
+   ],
+   "chunk_tokens": [
+    null,
+    100000
+   ],
+   "force_mode": [
+    null,
+    "ptb"
+   ],
+   "generic_variant": [
+    null,
+    "min"
+   ],
+   "limits.assistant": [
+    1500,
+    3000
+   ],
+   "limits.cmd": [
+    4000,
+    6000
+   ],
+   "limits.reasoning": [
+    1500,
+    3000
+   ],
+   "limits.tool_result": [
+    500,
+    1500
+   ],
+   "limits.user": [
+    800,
+    1500
+   ],
+   "max_reduce_candidates": [
+    null,
+    40
+   ],
+   "min_single_scale": [
+    null,
+    0.04
+   ],
+   "part_concurrency": [
+    null,
+    8
+   ],
+   "ptb_samples": [
+    null,
+    1
+   ],
+   "reduce_cmd_tokens": [
+    null,
+    3500
+   ],
+   "reduce_result_tokens": [
+    null,
+    700
+   ],
+   "reduce_samples": [
+    null,
+    3
+   ],
+   "reduce_view_tokens": [
+    null,
+    40000
+   ],
+   "start_scale": [
+    null,
+    1.0
+   ]
+  }
+ }
+}

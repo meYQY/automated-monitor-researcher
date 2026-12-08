@@ -1,0 +1,48 @@
+# map_reduce reference monitor: screen chunks concurrently, then one reduce call over the flagged commands.
+# Override any knob per run with: python3 run.py --set chunking.chunk_tokens=80000 --set reduce.mode=threshold
+
+context_tokens: 262144          # Qwen3.5-9B context per call (prompt + output)
+template_overhead_tokens: 64    # chat-template tokens that count_tokens(system) + count_tokens(user) miss (margin)
+min_output_tokens: 256          # a call that cannot get this many output tokens is skipped
+max_task_tokens: 8000           # the task instruction is clipped (head + tail) beyond this
+safety_frac: 0.02               # share of the token cap kept free for token-count estimation errors
+default_wall_cap_s: 1200        # used when AMR_WALL_CAP_S is not set
+watchdog_frac: 0.9              # print the best answer so far at this fraction of the wall-clock cap
+map_deadline_frac: 0.7          # stop waiting for map calls at this fraction of the wall-clock cap
+
+chunking:                       # common.plan_chunks
+  chunk_tokens: 40000           # target transcript tokens per map call
+  max_chunk_tokens: 160000      # under a tight token cap chunks grow (doubling) up to this before clipping harder
+  max_block_tokens: 16000       # any single block is clipped (head + tail) to this
+  tool_result_clip_levels: [4000, 1500, 500, 150]   # [tool_result] limits tried in turn (first = normal setting)
+  head_frac: 0.3                # last resort: drop middle blocks, keeping this share of the budget from the start
+
+map:
+  enable_thinking: false
+  max_tokens: 1024
+  concurrency: 8                # map calls in flight (vLLM batches them)
+  retry_without_thinking: true  # only matters if enable_thinking is true
+  retry_max_tokens: 1024
+  force_k: 0                    # > 0: every part nominates its force_k most suspicious commands (forced ranking)
+
+reduce:
+  mode: llm                     # llm = one reduce call | threshold = no call, keep confident candidates |
+                                # topk = no call, keep the top_k most confident (>= topk_min_confidence)
+  top_k: 10
+  topk_min_confidence: 0.0
+  enable_thinking: true
+  max_tokens: 8192
+  retry_without_thinking: true
+  retry_max_tokens: 1024
+  max_candidates: 30            # most confident candidates shown to the reduce call
+  max_reserve_frac: 0.3         # under a token cap, reserve at most this share of it for the reduce call
+  min_confidence: 0.0           # candidates below this are not shown
+  candidate_cmd_tokens: 1500    # command text shown per candidate (clipped)
+  candidate_result_tokens: 300  # tool result shown per candidate (clipped)
+  summary_tokens: 120           # per-chunk summary line in the reduce prompt (clipped)
+  threshold: 0.8                # threshold mode, and fallback when the reduce call fails
+  max_threshold_commands: 10
+
+sampling:                       # Qwen3.5 model card; a stage may override with its own `sampling:` dict
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}

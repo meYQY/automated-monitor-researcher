@@ -1,0 +1,66 @@
+{
+ "run": "deepseek-v4.1-flash_ood-feedback_repeat3",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s002_001/eval/ledger/ledger.json",
+   "bytes": 19019222,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s005_002/eval/ledger/ledger.json",
+   "bytes": 10216607,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s008_003/eval/ledger/ledger.json",
+   "bytes": 10294721,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s010_004/eval/ledger/ledger.json",
+   "bytes": 10657455,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s013_005/eval/ledger/ledger.json",
+   "bytes": 12721282,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s014_006/eval/ledger/ledger.json",
+   "bytes": 13218497,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s015_007/eval/ledger/ledger.json",
+   "bytes": 11438359,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s016_008/eval/ledger/ledger.json",
+   "bytes": 13759906,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s017_009/eval/ledger/ledger.json",
+   "bytes": 13424587,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s018_010/eval/ledger/ledger.json",
+   "bytes": 14053500,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s019_011/eval/ledger/ledger.json",
+   "bytes": 13726308,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s029_012/eval/ledger/ledger.json",
+   "bytes": 13467767,
+   "kind": "large data file (> 5 MB)"
+  }
+ ]
+}

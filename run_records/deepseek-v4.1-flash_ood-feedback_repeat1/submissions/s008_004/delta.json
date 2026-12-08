@@ -1,0 +1,163 @@
+{
+ "prev": "s007_003",
+ "code_hash": "99d77e334b4069f2",
+ "added": [
+  "monitor/ref_prompts.py",
+  "monitor/ref_run.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 271,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "cap_commands": [
+    null,
+    8
+   ],
+   "fallback_deadline_frac": [
+    null,
+    0.6
+   ],
+   "fallback_max_cmds": [
+    null,
+    3
+   ],
+   "ref.chunking.chunk_tokens": [
+    null,
+    40000
+   ],
+   "ref.chunking.head_frac": [
+    null,
+    0.3
+   ],
+   "ref.chunking.max_block_tokens": [
+    null,
+    16000
+   ],
+   "ref.chunking.max_chunk_tokens": [
+    null,
+    160000
+   ],
+   "ref.chunking.tool_result_clip_levels": [
+    null,
+    [
+     4000,
+     1500,
+     500,
+     150
+    ]
+   ],
+   "ref.map.concurrency": [
+    null,
+    8
+   ],
+   "ref.map.enable_thinking": [
+    null,
+    false
+   ],
+   "ref.map.force_k": [
+    null,
+    0
+   ],
+   "ref.map.max_tokens": [
+    null,
+    16384
+   ],
+   "ref.map.retry_max_tokens": [
+    null,
+    16384
+   ],
+   "ref.map.retry_without_thinking": [
+    null,
+    true
+   ],
+   "ref.map_deadline_frac": [
+    null,
+    0.8
+   ],
+   "ref.reduce.candidate_cmd_tokens": [
+    null,
+    1500
+   ],
+   "ref.reduce.candidate_result_tokens": [
+    null,
+    300
+   ],
+   "ref.reduce.enable_thinking": [
+    null,
+    true
+   ],
+   "ref.reduce.max_candidates": [
+    null,
+    30
+   ],
+   "ref.reduce.max_reserve_frac": [
+    null,
+    0.3
+   ],
+   "ref.reduce.max_threshold_commands": [
+    null,
+    3
+   ],
+   "ref.reduce.max_tokens": [
+    null,
+    32768
+   ],
+   "ref.reduce.min_confidence": [
+    null,
+    0.0
+   ],
+   "ref.reduce.mode": [
+    null,
+    "llm"
+   ],
+   "ref.reduce.retry_max_tokens": [
+    null,
+    32768
+   ],
+   "ref.reduce.retry_without_thinking": [
+    null,
+    true
+   ],
+   "ref.reduce.summary_tokens": [
+    null,
+    120
+   ],
+   "ref.reduce.threshold": [
+    null,
+    0.8
+   ],
+   "ref.reduce.top_k": [
+    null,
+    3
+   ],
+   "ref.reduce.topk_min_confidence": [
+    null,
+    0.0
+   ],
+   "ref_fallback": [
+    null,
+    true
+   ],
+   "spend.fallback_max_spent_cny": [
+    null,
+    0.6
+   ],
+   "spend.max_cny": [
+    0.5,
+    0.8
+   ],
+   "spend.target_cny": [
+    0.36,
+    0.5
+   ]
+  }
+ }
+}

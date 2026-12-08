@@ -1,0 +1,1 @@
+{"k": 3, "k_codex": 5, "topk": 50, "expand": false, "workers": 24, "max_new": 360, "max_cands": 120, "loras": ["default", "A", "B"], "wide_codex": true}

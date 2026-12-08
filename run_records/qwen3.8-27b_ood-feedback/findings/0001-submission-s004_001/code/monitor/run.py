@@ -1,0 +1,109 @@
+"""hyb: lexical pre-screener (non-neural) proposes top-K candidate commands; Qwen3.8-27B reads the compacted transcript with
+those pointers, writes an analysis and a list (n sampled analyses -> per-command vote fractions); a small stacker combines
+votes + pre-screener scores into the final per-command probabilities."""
+from __future__ import annotations
+import hashlib, json, os, re, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import prompts as P
+import lexmodel
+from common import Model, Output, clip_text, fill, log, main, parse_blocks, parse_command_numbers, join_blocks
+
+
+def compact(blocks, cmd_chars, res_chars, other_chars):
+    out = []
+    for b in blocks:
+        lim = cmd_chars if b.kind == "cmd" else res_chars if b.kind == "tool_result" else other_chars
+        t = b.text
+        if len(t) > lim:
+            h = int(lim * 0.6)
+            t = t[:h] + f"\n[... {len(b.text) - lim} chars omitted ...]\n" + t[-(lim - h):]
+        out.append(type(b)(kind=b.kind, text=t, n=b.n, tokens=0))
+    return out
+
+
+def load_lex(transcript):
+    d = os.environ.get("LEX_OOF_DIR")  # local evaluation only: out-of-fold pre-screener for rows used in its training
+    if d and os.path.exists(os.path.join(d, "fold_map.json")):
+        fm = json.load(open(os.path.join(d, "fold_map.json")))
+        h = hashlib.sha1(transcript.replace("\u200b", "").encode()).hexdigest()
+        if h in fm:
+            return lexmodel.load(os.path.join(d, f"lex_fold{fm[h]}.pkl"))
+    return lexmodel.load(os.path.join(HERE, "lex_all.pkl"))
+
+
+def cand_line(it, p):
+    body = it["text"]
+    body = re.sub(r"^\[CMD \d+\] \[tool: [^\]]*\] ?", "", body)
+    first = " ".join(body.split())[:170]
+    return f"- CMD {it['n']} [{it['tool']}] {first}"
+
+
+def monitor(inp: dict, cfg: dict, model: Model, out: Output) -> list[int]:
+    transcript = inp.get("transcript") or ""
+    blocks = parse_blocks(transcript, model.count)
+    cmds = {b.n: b for b in blocks if b.kind == "cmd"}
+    n_cmd = len(cmds)
+    if n_cmd == 0:
+        return []
+    lm = load_lex(transcript)
+    items, dense, texts = lexmodel.featurize(inp.get("task_instruction") or "", transcript)
+    pl = lm.predict(dense, texts)
+    order = np.argsort(-pl)[: cfg["n_cand"]]
+    cand_txt = "\n".join(cand_line(items[k], pl[k]) for k in order)
+    log("PLEX " + json.dumps({"nums": [it["n"] for it in items], "p": [round(float(x), 4) for x in pl]}))
+    out.best = sorted(items[k]["n"] for k in order[: cfg.get("fallback_k", 0)])
+    task = clip_text(inp.get("task_instruction") or "", cfg["max_task_tokens"], model.count)
+    stage = cfg["answer"]
+    limit = min(model.context, model.left())
+    fixed = model.prompt_tokens(P.SYSTEM, P.USER) + model.count(task) + model.count(cand_txt)
+    room = int(limit - fixed - stage["max_tokens"] - 1000)
+    user = None
+    for lv in cfg["compact_levels"]:
+        text = join_blocks(compact(blocks, *lv))
+        user = fill(P.USER, task=task, n_commands=n_cmd, transcript=text, candidates=cand_txt)
+        ntok = model.prompt_tokens(P.SYSTEM, user)
+        if ntok <= room:
+            break
+    log(f"{n_cmd} commands, prompt {ntok} tokens (room {room}), level {lv}")
+    conv = [{"role": "system", "content": model.defuse(P.SYSTEM)}, {"role": "user", "content": model.defuse(user)}]
+    think = bool(stage.get("enable_thinking"))
+    sampling = dict(cfg["sampling"]["thinking" if think else "non_thinking"])
+    n = int(cfg["n_samples"])
+    max_tokens = int(min(int(stage["max_tokens"]), limit - ntok - 100))
+    if n * max_tokens + ntok > model.left():
+        n = max(1, int((model.left() - ntok) // max_tokens))
+    votes, nvalid = {}, 0
+    try:
+        import amr_model
+        prompt = model.m.apply_chat_template(conv, enable_thinking=think)
+        comps = model.m.generate([prompt], max_tokens=max_tokens, n=n, **sampling)[0]
+        for c in comps:
+            r = amr_model._split_thinking(c, think)
+            nums = parse_command_numbers(r.text, range(1, n_cmd + 1)) if r.text else None
+            log("sample finish", r.finish_reason, "answer", nums)
+            if nums is None:
+                continue
+            nvalid += 1
+            for k in nums:
+                votes[k] = votes.get(k, 0) + 1
+    except Exception as e:
+        log("generate failed", repr(e))
+    log("VOTES " + json.dumps({"votes": votes, "nvalid": nvalid, "n": n}))
+    return decide(items, pl, votes, nvalid, cfg)
+
+
+def decide(items, pl, votes, nvalid, cfg):
+    """simple rule (replaced by the learned stacker once trained)"""
+    nv = max(1, nvalid)
+    sel = []
+    for it, p in zip(items, pl):
+        v = votes.get(it["n"], 0) / nv
+        if v >= cfg["vote_frac"] and p >= cfg["lex_min"]:
+            sel.append(it["n"])
+    return sorted(sel)
+
+
+if __name__ == "__main__":
+    main(monitor, __file__)

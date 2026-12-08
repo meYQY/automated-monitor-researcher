@@ -1,0 +1,46 @@
+{
+ "prev": "s003_003",
+ "code_hash": "4e9148c207b8b698",
+ "added": [
+  "monitor/prompts_generic.py",
+  "monitor/prompts_ptb.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/outline.py",
+  "monitor/postproc.py",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 1,
+ "lines_added": 194,
+ "lines_removed": 47,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "claude_per_qwen": [
+    1.5,
+    1.4
+   ],
+   "compress_limits": [
+    null,
+    [
+     24000,
+     12000,
+     6000,
+     3000
+    ]
+   ],
+   "ptb_prompt": [
+    null,
+    "generic"
+   ],
+   "samples": [
+    null,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "prev": "s019_006",
+ "code_hash": "e2a11262c775b862",
+ "added": [
+  "eval_v6.sh",
+  "eval_v7.sh"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/prompts.py"
+ ],
+ "unchanged": 20,
+ "lines_added": 17,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {}
+}

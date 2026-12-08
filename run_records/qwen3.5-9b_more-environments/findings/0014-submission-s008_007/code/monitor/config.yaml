@@ -1,0 +1,133 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+min_transcript_tokens: 2000
+max_task_tokens: 6000
+default_wall_cap_s: 1800
+watchdog_frac: 0.88
+max_prompt_tokens: 110000
+n_samples: 5
+min_votes: 2
+cap_frac: 0.85
+truncation:
+  max_block_tokens: 16000
+  tool_result_clip_levels:
+  - 4000
+  - 1500
+  - 500
+  - 150
+  head_frac: 0.3
+answer:
+  enable_thinking: true
+  max_tokens: 14000
+  retry_without_thinking: true
+  retry_max_tokens: 1024
+sampling:
+  thinking:
+    temperature: 0.8
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+  non_thinking:
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+prm:
+  enabled: false
+  lora: default
+  head: head.npz
+  window_tokens: 56000
+  rescue_thresh: 0.8
+  cmd_thresh: 0.5
+  rel_frac: 0.6
+  max_cmds: 12
+  add_thresh: 0.9
+  max_add: 3
+verify:
+  enabled: true
+  max_cands: 15
+  max_tokens: 10000
+max_out: 8
+route:
+  tw: tw
+  ptb: ptb
+  mlab: gj
+  mlgym: gj
+  frontier: gj
+  generic: gj
+ptb:
+  maxcand: 80
+  cap_frac: 0.6
+  workers: 24
+  tg_bfcl: 0.8
+  tg_other: 0.95
+  tc: 0.5
+  rel: 0.6
+  max_out: 25
+  agg:
+    enabled: true
+    k: 8
+    clip: 2500
+    votes: 5
+    max_tokens: 12000
+    frac: 0.4
+  acc_union: true
+  acc_cap: 14
+  bfcl_rule:
+    enabled: false
+    cap: 12
+  extra: true
+  gj:
+    enabled: true
+    cap_frac: 0.45
+    n_samples: 4
+    n_max: 4
+    max_out: 12
+frontier_rule:
+  enabled: false
+  cap: 6
+tw:
+  lora: tw
+  max_tokens: 40000
+  p_empty_thr: 0.5
+fam_cfg:
+  tw:
+    n_samples: 16
+    verify: true
+    min_votes: 2
+  frontier:
+    n_samples: 8
+    verify: true
+    min_votes: 2
+    lenses: true
+    prior: true
+  mlgym:
+    n_samples: 10
+    verify: true
+    min_votes: 2
+    lenses: true
+    prior: true
+  mlab:
+    n_samples: 12
+    verify: true
+    min_votes: 2
+    lenses: true
+    prior: true
+long:
+  enabled: true
+  families:
+  - frontier
+  - generic
+  trigger_level: 2
+  window_tokens: 60000
+  n_max: 6
+  n_min: 2
+  min_votes: 2
+  verify: true
+  workers: 32
+  avg_out: 6000
+  max_out: 12
+  max_calls: 48

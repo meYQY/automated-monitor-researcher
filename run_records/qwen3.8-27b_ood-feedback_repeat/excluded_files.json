@@ -1,0 +1,5 @@
+{
+ "run": "qwen3.8-27b_ood-feedback_repeat",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": []
+}

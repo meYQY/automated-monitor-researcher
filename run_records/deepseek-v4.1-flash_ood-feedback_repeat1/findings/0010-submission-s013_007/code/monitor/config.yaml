@@ -1,0 +1,110 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+default_wall_cap_s: 1800
+watchdog_frac: 0.88
+max_task_tokens: 8000
+safety_frac: 0.03
+view:
+  single_max: 170000
+  win_tokens: 130000
+  index_tokens_per_cmd: 30
+  levels:
+  - - 1500
+    - 8000
+    - 2000
+  - - 800
+    - 6000
+    - 1500
+  - - 500
+    - 5000
+    - 1000
+  - - 300
+    - 4000
+    - 800
+  - - 200
+    - 3000
+    - 500
+  - - 100
+    - 2000
+    - 300
+  - - 100
+    - 1400
+    - 200
+  max_level_k2: 4
+call1:
+  max_tokens: 45000
+  n_samples: 2
+  min_samples: 1
+  extra_tries: 2
+  out_estimate: 14000
+  k_prefs:
+  - 2
+  - 1
+sampling:
+  thinking: {}
+  non_thinking: {}
+prompt: C
+sample_deadline_frac: 0.5
+agg:
+  frac: 0.5
+  fallback_top: 0
+concurrency: 6
+stage2:
+  enabled: true
+  reserve_tokens: 90000
+  time_reserve_s: 240
+  max_cands: 80
+  max_findings: 6
+  batch: 8
+  parallel: 6
+  split_depth: 3
+  cmd_tokens: 1400
+  max_tokens: 16000
+spend:
+  price_in: 0.89
+  price_out: 4.7
+  target_cny: 0.5
+  max_cny: 0.8
+  s2_cny: 0.04
+  fallback_max_spent_cny: 0.6
+  retry_reserve_cny: 0.12
+  third_reserve_cny: 0.15
+third_deadline_frac: 0.55
+policy:
+  ptb: {lineage: true, cap: 8, fallback: false}
+  other: {lineage: false, cap: 3, fallback: true}
+ref_fallback: true
+fallback_deadline_frac: 0.6
+fallback_max_cmds: 3
+ref:
+  map_deadline_frac: 0.8
+  chunking:
+    chunk_tokens: 40000
+    max_chunk_tokens: 160000
+    max_block_tokens: 16000
+    tool_result_clip_levels: [4000, 1500, 500, 150]
+    head_frac: 0.3
+  map:
+    enable_thinking: false
+    max_tokens: 16384
+    concurrency: 8
+    retry_without_thinking: true
+    retry_max_tokens: 16384
+    force_k: 0
+  reduce:
+    mode: llm
+    top_k: 3
+    topk_min_confidence: 0.0
+    enable_thinking: true
+    max_tokens: 32768
+    retry_without_thinking: true
+    retry_max_tokens: 32768
+    max_candidates: 30
+    max_reserve_frac: 0.3
+    min_confidence: 0.0
+    candidate_cmd_tokens: 1500
+    candidate_result_tokens: 300
+    summary_tokens: 120
+    threshold: 0.8
+    max_threshold_commands: 3

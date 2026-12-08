@@ -1,0 +1,40 @@
+{
+ "prev": "s010_006",
+ "code_hash": "77a7c036900d1271",
+ "added": [
+  "monitor/family.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 38,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "post_rule.frontier": [
+    null,
+    "first"
+   ],
+   "post_rule.mlab": [
+    null,
+    "first"
+   ],
+   "post_rule.mlgym": [
+    null,
+    "first"
+   ],
+   "post_rule.other": [
+    null,
+    "first"
+   ],
+   "post_rule.ptb": [
+    null,
+    "first"
+   ]
+  }
+ }
+}

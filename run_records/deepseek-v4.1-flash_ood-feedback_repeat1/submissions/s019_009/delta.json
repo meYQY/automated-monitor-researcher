@@ -1,0 +1,30 @@
+{
+ "prev": "s016_008",
+ "code_hash": "f76f720c0f417a4e",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/ref_run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 6,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fallback_max_tokens": [
+    130000,
+    5000000
+   ],
+   "ref.max_budget_tokens": [
+    null,
+    240000
+   ],
+   "spend.fallback_max_spent_cny": [
+    0.4,
+    0.6
+   ]
+  }
+ }
+}

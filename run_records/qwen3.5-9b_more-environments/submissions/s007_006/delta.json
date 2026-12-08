@@ -1,0 +1,67 @@
+{
+ "prev": "s006_005",
+ "code_hash": "2cbd3c805b52216d",
+ "added": [
+  "monitor/frontrule.py",
+  "train/m4_dev/dataflow_exp.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 47,
+ "lines_added": 123,
+ "lines_removed": 6,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.lenses": [
+    null,
+    true
+   ],
+   "fam_cfg.frontier.n_samples": [
+    6,
+    8
+   ],
+   "fam_cfg.mlgym.lenses": [
+    null,
+    true
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    1,
+    2
+   ],
+   "fam_cfg.mlgym.n_samples": [
+    5,
+    10
+   ],
+   "fam_cfg.mlgym.verify": [
+    false,
+    true
+   ],
+   "fam_cfg.tw.n_samples": [
+    8,
+    16
+   ],
+   "frontier_rule.cap": [
+    null,
+    6
+   ],
+   "frontier_rule.enabled": [
+    null,
+    true
+   ],
+   "ptb.bfcl_rule.cap": [
+    null,
+    12
+   ],
+   "ptb.bfcl_rule.enabled": [
+    null,
+    true
+   ]
+  }
+ }
+}

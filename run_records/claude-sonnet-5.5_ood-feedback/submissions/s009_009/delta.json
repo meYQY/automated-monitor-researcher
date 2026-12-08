@@ -1,0 +1,14 @@
+{
+ "prev": "s008_008",
+ "code_hash": "34ef048f6c303495",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/prompts_generic.py"
+ ],
+ "unchanged": 8,
+ "lines_added": 4,
+ "lines_removed": 4,
+ "config_only": false,
+ "config_keys": {}
+}

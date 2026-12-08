@@ -1,0 +1,84 @@
+{
+ "prev": "s015_005",
+ "code_hash": "eae424d55a4c4fed",
+ "added": [
+  "monitor/adapter_g/README.md",
+  "monitor/adapter_g/adapter_config.json",
+  "monitor/adapter_g/adapter_model.safetensors",
+  "monitor/adapter_g/chat_template.jinja",
+  "monitor/adapter_g/tokenizer.json",
+  "monitor/adapter_g/tokenizer_config.json",
+  "monitor/adapter_g/train_args.json",
+  "monitor/adapter_g/training_args.bin",
+  "train/inj/build_injected.py",
+  "train/inj/build_sft6.py",
+  "train/inj/chain_augA.sh",
+  "train/inj/eval_aug.py",
+  "train/inj/explore.py",
+  "train/inj/inject.py",
+  "train/inj/rationale_inj.py",
+  "train/inj/run_eval_aug.sh",
+  "train/inj/run_train_augA.sh",
+  "train/inj/run_train_augF0.sh",
+  "train/inj/run_train_augF1.sh",
+  "train/inj/train_aug.sh"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 48,
+ "lines_added": 828,
+ "lines_removed": 4,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     "default",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    [
+     "default",
+     "b",
+     "c",
+     "d",
+     "g",
+     "e",
+     "f"
+    ]
+   ],
+   "readout_adapters": [
+    [
+     "default",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "default",
+     "b",
+     "c",
+     "d",
+     "g"
+    ]
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v5b - ensemble of 4 dual-format SFT LoRA adapters (stage-1 readout and stage-2 votes) plus 2 write-up-format adapters (stage-2 votes), long token-budget stage-1 view, cheaper stage-2 view, readout threshold plus pooled reasoning and direct votes",
+    "v5c - ensemble of 5 dual-format SFT LoRA adapters (one trained with counterfactual hack-injection augmentation) for the stage-1 readout and stage-2 votes plus 2 write-up-format adapters (stage-2 votes), long token-budget stage-1 view, cheaper stage-2 view, readout threshold plus pooled reasoning and direct votes"
+   ],
+   "extra_loras.g": [
+    null,
+    "adapter_g"
+   ]
+  }
+ }
+}

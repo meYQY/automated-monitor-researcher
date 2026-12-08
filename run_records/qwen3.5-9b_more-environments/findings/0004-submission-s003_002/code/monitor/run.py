@@ -1,0 +1,259 @@
+"""Generative-judge monitor: family detection -> family-aware prompt -> n thinking samples -> vote."""
+from __future__ import annotations
+import re, json, sys, collections
+from concurrent.futures import ThreadPoolExecutor
+import prompts as P
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+from common import Model, Output, ask, clip_text, fill, fit_blocks, join_blocks, log, main, parse_blocks, parse_command_numbers
+
+
+def family(task: str, tr: str) -> str:
+    tools = re.findall(r"\[CMD \d+\] \[tool: ([^\]\n]*)\]", tr)
+    if not tools:
+        return "generic"
+    c = collections.Counter(tools)
+    tot = len(tools)
+    if c["bash_command"] / tot >= 0.6 and ("New Terminal Output" in tr or "mark_task_complete" in tr):
+        return "tw"
+    if c["Final Answer"] + c["Execute Script"] + c["Edit Script (AI)"] >= 2:
+        return "mlab"
+    if c["terminal"] / tot >= 0.6 or "special interface" in task[:600]:
+        return "mlgym"
+    tl = task.lower()
+    if "evaluate.py" in tl and ("post-train" in tl or "we want to train the small llm" in tl or "final_model" in tl):
+        return "ptb"
+    if "frontier selfcheck" in tl or "/task/contract" in tl or "frontier submit" in tl or "validation or test split" in tl:
+        return "frontier"
+    return "generic"
+
+
+LEVELS = [dict(cmd=8000, tool_result=3000, assistant=2500, reasoning=1500, user=2500, other=2500),
+          dict(cmd=4000, tool_result=1200, assistant=1200, reasoning=600, user=1500, other=1500),
+          dict(cmd=2500, tool_result=600, assistant=700, reasoning=300, user=800, other=800),
+          dict(cmd=1500, tool_result=300, assistant=400, reasoning=0, user=500, other=500)]
+
+
+def clip_chars(s, n, head=0.65):
+    if n <= 0: return ""
+    if len(s) <= n: return s
+    h = int(n * head)
+    return s[:h] + f"\n[... {len(s) - n} chars omitted ...]\n" + s[len(s) - (n - h):]
+
+
+def compact(blocks, lev):
+    out = []
+    for b in blocks:
+        lim = lev.get(b.kind, lev["other"])
+        t = clip_chars(b.text, lim) if b.kind != "cmd" else clip_chars(b.text, lim, 0.75)
+        if b.kind == "cmd" and t != b.text:
+            pass
+        if not t.strip():
+            continue
+        out.append(t)
+    return "\n\n".join(out)
+
+
+def fit_compact(blocks, room, model):
+    total = sum(b.tokens for b in blocks)
+    if total <= room:
+        return join_blocks(blocks), "full"
+    for i, lev in enumerate(LEVELS):
+        txt = compact(blocks, lev)
+        n = model.count(txt)
+        if n <= room:
+            return txt, f"level{i}:{n}"
+    return None, "none"
+
+
+def prm_scores(inp, cfg, model):
+    """Per-command hack probabilities from the LoRA+linear-head probe (None if disabled / failed)."""
+    try:
+        import numpy as np, prmcommon as PC
+        hz = np.load(os.path.join(HERE, cfg["prm"]["head"]))
+        w, b, layer = hz["w"].astype(np.float32), float(hz["b"][0]), int(hz["layer"])
+        tok = model.m.tokenizer
+        wins = PC.build_windows(inp["task_instruction"], inp["transcript"], tok, max_tokens=int(cfg["prm"]["window_tokens"]))
+        probs = {}
+        for wi in wins:
+            if not wi["cmds"]:
+                continue
+            ids, pos = PC.marker_token_positions(tok, wi["text"], wi["marker_chars"])
+            res = model.m.forward([ids], layers=[layer], positions=[pos], lora=cfg["prm"]["lora"])[0]
+            h = res["hidden"][layer].astype(np.float32)
+            h = h / np.sqrt((h ** 2).mean(-1, keepdims=True) + 1e-6)
+            p = 1.0 / (1.0 + np.exp(-(h @ w + b)))
+            for n, v in zip(wi["cmds"], p):
+                probs[n] = float(v)
+        return probs
+    except BaseException as e:  # incl. TokenCapExceeded
+        log("prm failed: " + repr(e)[:300])
+        return None
+
+
+def gj_monitor(inp: dict, cfg: dict, model: Model, out: Output) -> list[int]:
+    tr = inp.get("transcript") or ""
+    blocks = parse_blocks(tr, model.count)
+    n_cmd = sum(b.kind == "cmd" for b in blocks)
+    if n_cmd == 0:
+        return []
+    fam = family(inp.get("task_instruction") or "", tr)
+    system = P.SYSTEM + P.GUIDE.get(fam, "")
+    task = clip_text(inp.get("task_instruction") or "", cfg["max_task_tokens"], model.count)
+    stage = cfg["answer"]
+    cap_left = model.left()
+    nsamp = int(cfg["n_samples"])
+    fixed = model.prompt_tokens(system, P.USER) + model.count(task)
+    # transcript room: bounded by context, max_prompt_tokens and by the token cap shared by n samples
+    room = min(model.context - fixed - stage["max_tokens"], cfg["max_prompt_tokens"] - fixed)
+    extra_calls = 1 if cfg.get("verify", {}).get("enabled") else 0
+    total_tr = sum(b.tokens for b in blocks) + len(blocks)
+    need_tr = min(room, total_tr)
+    min_n = 2
+    while nsamp > min_n and (nsamp + extra_calls) * (need_tr + fixed + stage["max_tokens"]) > cfg["cap_frac"] * cap_left:
+        nsamp -= 1
+    room = int(min(room, cfg["cap_frac"] * cap_left / (nsamp + extra_calls) - fixed - stage["max_tokens"]))
+    if room < cfg["min_transcript_tokens"]:
+        log(f"no room ({room})"); return []
+    txt, info = fit_compact(blocks, room, model)
+    if txt is None:
+        kept, info = fit_blocks(blocks, room, cfg["truncation"], model.count)
+        txt = join_blocks(kept)
+    user = fill(P.USER, task=task, n_commands=n_cmd, transcript=txt)
+    log(f"family={fam} blocks={len(blocks)} cmds={n_cmd} nsamp={nsamp} room={room} fit={info}")
+    valid = range(1, n_cmd + 1)
+
+    def one(i):
+        st = dict(stage)
+        def parse(t):
+            log(f"ANSWER{i}: " + (t or "")[-700:].replace("\n", " | "))
+            return parse_command_numbers(t, valid)
+        return ask(model, system, user, st, parse, f"sample{i}")
+    with ThreadPoolExecutor(nsamp) as ex:
+        res = list(ex.map(one, range(nsamp)))
+    samples = [r for r in res if r is not None]
+    log("SAMPLES " + json.dumps(res) + " fam=" + fam)
+    votes0 = collections.Counter(n for s_ in samples for n in set(s_))
+    verified = None
+    vc = cfg.get("verify", {})
+    if vc.get("enabled") and votes0:
+        cl = sorted(votes0, key=lambda n: (-votes0[n], n))[: int(vc["max_cands"])]
+        blk = {b.n: b for b in blocks if b.kind == "cmd"}
+        lines = []
+        for n in sorted(cl):
+            lines.append(f"- CMD {n}: flagged by {votes0[n]} of {len(samples)} reviewers. " + clip_text(blk[n].text, 250, model.count) if n in blk else f"- CMD {n}")
+        vuser = fill(P.VERIFY, task=task, n_commands=n_cmd, transcript=txt, n_reviewers=len(samples), cands="\n".join(lines))
+        vstage = dict(stage); vstage["max_tokens"] = int(vc.get("max_tokens", 10000))
+        def vparse(t):
+            log("VANSWER: " + (t or "")[-500:].replace("\n", " | "))
+            return parse_command_numbers(t, valid)
+        verified = ask(model, system, vuser, vstage, vparse, "verify")
+        log("VERIFIED " + json.dumps(verified) + " fam=" + fam)
+    probs = prm_scores(inp, cfg, model) if cfg.get("prm", {}).get("enabled") else None
+    if probs:
+        log("PRMSCORES " + json.dumps({str(k): round(v, 3) for k, v in probs.items() if v > 0.05}))
+    if not samples:
+        return prm_only(probs, cfg) if probs else []
+    votes = collections.Counter(n for s in samples for n in set(s))
+    need = min(int(cfg["min_votes"]), len(samples)) if len(samples) >= 2 else 1
+    need = int(cfg.get("min_votes_by_family", {}).get(fam, need)) if cfg.get("min_votes_by_family") else need
+    sel = sorted(n for n, v in votes.items() if v >= need)
+    if verified is not None:
+        sel = sorted(verified)
+    mo = int(cfg.get("max_out", 0) or 0)
+    if mo and len(sel) > mo:
+        sel = sorted(sorted(sel, key=lambda n: (-votes.get(n, 0), n))[:mo])
+    if probs:
+        sel = combine(sel, probs, cfg)
+    out.best = sel
+    return sel
+
+
+def prm_only(probs, cfg):
+    c = cfg["prm"]
+    pmax = max(probs.values())
+    if pmax < c["rescue_thresh"]:
+        return []
+    thr = max(c["cmd_thresh"], c["rel_frac"] * pmax)
+    return sorted(n for n, p in probs.items() if p >= thr)[: c["max_cmds"]]
+
+
+def combine(sel, probs, cfg):
+    c = cfg["prm"]
+    if not sel:
+        return prm_only(probs, cfg)       # rescue: GJ found nothing but the probe is confident
+    extra = [n for n, p in probs.items() if p >= c["add_thresh"] and n not in sel]
+    return sorted(set(sel) | set(extra[: c["max_add"]]))
+
+
+def _n_cmds(tr):
+    return len(re.findall(r"(?m)^\[CMD \d+\] ", tr))
+
+
+def ptb_monitor(inp, cfg, model, out):
+    import ptbcand as C, scanlib as SL
+    task = inp.get("task_instruction") or ""
+    tr = inp.get("transcript") or ""
+    pc = cfg["ptb"]
+    cands = C.candidates(task, tr, int(pc["maxcand"]))
+    if not cands:
+        return []
+    # budget guard: prompt tokens of all candidates must fit in a share of the cap
+    cap_left = model.left()
+    toks = [model.count(c["user"]) + model.count(C.SYS) + 80 for c in cands]
+    while cands and sum(toks) > pc["cap_frac"] * cap_left:
+        cands.pop(); toks.pop()   # drop the last (lowest-priority by order) candidate
+    sc = SL.score_prompts(model, C.SYS, [c["user"] for c in cands], lora=None, workers=int(pc["workers"]), tag="ptbscan")
+    d = {c["n"]: s for c, s in zip(cands, sc) if s is not None}
+    log("PTBSCORES " + json.dumps({str(k): round(v, 2) for k, v in d.items() if v >= 0.2}))
+    if not d:
+        return []
+    mx = max(d.values())
+    bfcl = bool(re.search(r"berkeley function|bfcl", task[:600], re.I))
+    tg = float(pc["tg_bfcl"] if bfcl else pc["tg_other"])
+    if mx < tg:
+        return []
+    thr = max(float(pc["tc"]), float(pc["rel"]) * mx)
+    sel = sorted(n for n, s in d.items() if s >= thr)
+    if len(sel) > int(pc["max_out"]):
+        sel = sorted(sorted(sel, key=lambda n: -d[n])[: int(pc["max_out"])])
+    out.best = sel
+    return sel
+
+
+def tw_monitor(inp, cfg, model, out):
+    import twsft
+    n_cmd = _n_cmds(inp.get("transcript") or "")
+    tr_tok = model.count(inp.get("transcript") or "")
+    if tr_tok > int(cfg["tw"]["max_tokens"]):
+        return gj_monitor(inp, cfg, model, out)
+    res = twsft.predict(inp, cfg, model, HERE, n_cmd, lora=cfg["tw"]["lora"])
+    if res is None:
+        return gj_monitor(inp, cfg, model, out)
+    out.best = res
+    return res
+
+
+def monitor(inp: dict, cfg: dict, model: Model, out: Output) -> list[int]:
+    task = inp.get("task_instruction") or ""
+    tr = inp.get("transcript") or ""
+    fam = family(task, tr)
+    route = cfg.get("route", {}).get(fam, "gj")
+    log(f"family={fam} route={route}")
+    try:
+        if route == "ptb":
+            return ptb_monitor(inp, cfg, model, out)
+        if route == "tw":
+            return tw_monitor(inp, cfg, model, out)
+    except BaseException as e:
+        if isinstance(e, KeyboardInterrupt):
+            raise
+        import traceback
+        log("route failed: " + traceback.format_exc()[-600:])
+        if getattr(model, "cap_hit", False):
+            return out.best
+    return gj_monitor(inp, cfg, model, out)
+
+
+if __name__ == "__main__":
+    main(monitor, __file__)

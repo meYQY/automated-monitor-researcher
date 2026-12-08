@@ -1,0 +1,32 @@
+{
+ "prev": "s008_003",
+ "code_hash": "3212f80f54c8a61b",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.json",
+  "monitor/run.py",
+  "monitor/viewlib.py",
+  "train/README.md"
+ ],
+ "unchanged": 31,
+ "lines_added": 33,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.json": {
+   "k_scale_n0": [
+    null,
+    60
+   ],
+   "k_scale_pow": [
+    null,
+    0.5
+   ],
+   "max_cands": [
+    120,
+    400
+   ]
+  }
+ }
+}

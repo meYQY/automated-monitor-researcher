@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: v7 - two pooled audit prompts (post-training specific + generic) x6 thinking votes per window, robust postfilter

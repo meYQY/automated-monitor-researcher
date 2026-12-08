@@ -1,0 +1,37 @@
+{
+ "prev": "s017_010",
+ "code_hash": "9bae2fff97c2ebff",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 12,
+ "lines_added": 4,
+ "lines_removed": 3,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic_overrides.adaptive.votes_for_3_generic": [
+    2,
+    null
+   ],
+   "generic_overrides.codex_runs.enabled": [
+    null,
+    false
+   ],
+   "generic_overrides.condense.cmd_tokens": [
+    null,
+    1500
+   ],
+   "generic_overrides.condense.write_tokens": [
+    null,
+    5000
+   ],
+   "generic_overrides.verify.enabled": [
+    false,
+    null
+   ]
+  }
+ }
+}

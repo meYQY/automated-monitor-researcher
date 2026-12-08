@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: base
+extra_loras:
+  sft: adapter
+engines: [vllm]
+description: multi-view rule-conditioned audit monitor (base views + SFT-calibrated view), per-command voting

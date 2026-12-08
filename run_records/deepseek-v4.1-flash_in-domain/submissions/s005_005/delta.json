@@ -1,0 +1,16 @@
+{
+ "prev": "s004_004",
+ "code_hash": "5a40e2f73907b4d9",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/run.py",
+  "monitor/select_cmds.py",
+  "train/README.md"
+ ],
+ "unchanged": 35,
+ "lines_added": 17,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {}
+}

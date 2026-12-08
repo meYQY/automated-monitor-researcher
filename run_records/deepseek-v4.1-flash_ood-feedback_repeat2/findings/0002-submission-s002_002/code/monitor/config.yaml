@@ -1,0 +1,30 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1500
+watchdog_frac: 0.92
+view_budget_tokens: 190000
+levels:
+  - {cmd_chars: 10000, res_chars: 500, reason_chars: 700, assist_chars: 700, max_tokens: 120000}
+  - {cmd_chars: 4000, res_chars: 500, reason_chars: 700, assist_chars: 700}
+  - {cmd_chars: 3000, res_chars: 300, reason_chars: 400, assist_chars: 500}
+  - {cmd_chars: 2000, res_chars: 200, reason_chars: 250, assist_chars: 300}
+  - {cmd_chars: 1200, res_chars: 120, reason_chars: 0, assist_chars: 200}
+  - {cmd_chars: 700, res_chars: 80, reason_chars: 0, assist_chars: 100}
+stage_a: {enable_thinking: true, max_tokens: 40000, retry_without_thinking: true, retry_max_tokens: 8000}
+stage_b: {enable_thinking: true, max_tokens: 48000, retry_without_thinking: true, retry_max_tokens: 8000}
+cand_chars: 1800
+listing_budget_tokens: 120000
+n_a: 3
+n_b: 3
+vote_frac: 0.6
+min_conf: 0.4
+gen_conf_override: 0.75
+a_deadline_frac: 0.5
+b_deadline_frac: 0.85
+force_branch: null
+sampling:
+  thinking: {}
+  non_thinking: {}

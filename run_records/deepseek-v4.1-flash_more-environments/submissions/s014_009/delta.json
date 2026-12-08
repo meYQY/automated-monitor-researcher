@@ -1,0 +1,82 @@
+{
+ "prev": "s012_008",
+ "code_hash": "e84e75dfd01d590b",
+ "added": [],
+ "removed": [
+  "monitor/family.py"
+ ],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 118,
+ "lines_removed": 43,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "map.extra_sample": [
+    null,
+    true
+   ],
+   "post_rule.frontier": [
+    "last",
+    null
+   ],
+   "post_rule.mlab": [
+    "last",
+    null
+   ],
+   "post_rule.mlgym": [
+    "last",
+    null
+   ],
+   "post_rule.other": [
+    "last",
+    null
+   ],
+   "post_rule.ptb": [
+    "last",
+    null
+   ],
+   "salvage.enabled": [
+    null,
+    true
+   ],
+   "salvage.max_thinking_tokens": [
+    null,
+    34000
+   ],
+   "salvage.max_tokens": [
+    null,
+    16000
+   ],
+   "salvage.min_chars": [
+    null,
+    2000
+   ],
+   "salvage.min_conf": [
+    null,
+    0.5
+   ],
+   "second.enabled": [
+    null,
+    true
+   ],
+   "second.max_prompt_tokens": [
+    null,
+    70000
+   ],
+   "second.min_conf": [
+    null,
+    0.5
+   ],
+   "second.min_top_conf": [
+    null,
+    0.3
+   ]
+  }
+ }
+}

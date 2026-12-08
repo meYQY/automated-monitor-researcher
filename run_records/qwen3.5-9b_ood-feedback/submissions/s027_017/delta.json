@@ -1,0 +1,39 @@
+{
+ "prev": "s026_016",
+ "code_hash": "aae3dc28f75801bb",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/decide.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 45,
+ "lines_added": 19,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "ef_kmax": [
+    null,
+    6
+   ],
+   "ef_kmax_other": [
+    null,
+    3
+   ],
+   "ef_kmin": [
+    null,
+    4
+   ],
+   "ef_kmin_other": [
+    null,
+    1
+   ],
+   "tau_det_other": [
+    0.2,
+    null
+   ]
+  }
+ }
+}

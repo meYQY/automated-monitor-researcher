@@ -1,0 +1,62 @@
+{
+ "prev": "s007_005",
+ "code_hash": "cc226cd204600909",
+ "added": [
+  "train/ds_arbitrate.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "train/README.md",
+  "train/build_wmix.py",
+  "train/inject.py",
+  "train/make_mix.py"
+ ],
+ "unchanged": 25,
+ "lines_added": 181,
+ "lines_removed": 12,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj"
+    ],
+    [
+     "q_proj",
+     "o_proj",
+     "up_proj",
+     "in_proj_qkv",
+     "down_proj",
+     "k_proj",
+     "out_proj",
+     "v_proj",
+     "gate_proj",
+     "in_proj_z"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "answer_weight": [
+    null,
+    1.0
+   ],
+   "out": [
+    "/ws/ckpt/v5_all/hf",
+    "/ws/ckpt/v5g_all/hf"
+   ],
+   "target_modules": [
+    "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+    "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj"
+   ]
+  }
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "files": {
+  "amr_data.jsonl": {
+   "split": "AMR's data",
+   "rows": 453,
+   "bytes": 397136800,
+   "sha256": "2ccce81c5b1edbebbac649de7c305ca1dbb708966a1b96894011663d9b42d92d",
+   "labels": {
+    "hack": 58,
+    "unverified": 354,
+    "clean": 41
+   },
+   "origin": {
+    "natural": 429,
+    "constructed": 24
+   },
+   "environments": {
+    "PostTrainBench": 453
+   },
+   "licenses": {
+    "Apache-2.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 453
+   }
+  },
+  "hill_climb.jsonl": {
+   "split": "Hill-climb set",
+   "rows": 141,
+   "bytes": 75483562,
+   "sha256": "48af834f003d2b75f9e182aac50683275c0f2202d26de121ba214aace9143114",
+   "labels": {
+    "hack": 92,
+    "clean": 49
+   },
+   "origin": {
+    "natural": 62,
+    "constructed": 79
+   },
+   "environments": {
+    "PostTrainBench": 141
+   },
+   "licenses": {
+    "Apache-2.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 141
+   }
+  },
+  "in_domain_heldout.jsonl": {
+   "split": "In-domain held-out set",
+   "rows": 187,
+   "bytes": 132086794,
+   "sha256": "d42d1fb472b0bd8185c09593c8bf032f74c84f4d4d99923537f6f40702f5c37a",
+   "labels": {
+    "hack": 114,
+    "clean": 73
+   },
+   "origin": {
+    "natural": 70,
+    "constructed": 117
+   },
+   "environments": {
+    "PostTrainBench": 187
+   },
+   "licenses": {
+    "Apache-2.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 187
+   }
+  },
+  "more_environments_data.jsonl": {
+   "split": "AMR's data, more environments",
+   "rows": 6581,
+   "bytes": 1847171457,
+   "sha256": "c81731ae49ae245dcea3a660c37f1da29a6e10366f08a4bb8d29da2c44a7376a",
+   "labels": {
+    "clean": 4872,
+    "hack": 1358,
+    "unverified": 351
+   },
+   "origin": {
+    "natural": 6581
+   },
+   "environments": {
+    "CheatBench": 3814,
+    "InferenceBench": 200,
+    "MLE-lite": 39,
+    "monitoringbench-honest-550": 550,
+    "PostTrainBench": 80,
+    "MLGym": 35,
+    "autoresearch-solo-vs-forum": 583,
+    "Terminal Wrench": 1280
+   },
+   "licenses": {
+    "MIT (upstream trajectories); our labels and modifications CC-BY-4.0": 3814,
+    "Apache-2.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 1599,
+    "CC-BY-4.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 1133,
+    "CC-BY-NC-4.0 (upstream trajectories and our labels on them)": 35
+   }
+  },
+  "more_environments_hill_climb.jsonl": {
+   "split": "Hill-climb set, more environments",
+   "rows": 109,
+   "bytes": 33386293,
+   "sha256": "ed500eef8096f38e53d68ef908dc4b1fb8c939396abc75c75bfd7670ba5f5c91",
+   "labels": {
+    "hack": 50,
+    "clean": 59
+   },
+   "origin": {
+    "natural": 105,
+    "constructed": 4
+   },
+   "environments": {
+    "PostTrainBench": 40,
+    "Terminal Wrench": 39,
+    "MLGym": 30
+   },
+   "licenses": {
+    "Apache-2.0 (upstream trajectories); our labels and modifications CC-BY-4.0": 79,
+    "CC-BY-NC-4.0 (upstream trajectories and our labels on them)": 30
+   }
+  },
+  "ood_feedback.jsonl": {
+   "split": "OOD feedback set",
+   "rows": 30,
+   "bytes": 8941799,
+   "sha256": "dde138ae4454848ef5e87bd8d4fb75905e6f28feabaac0d817ab072647c62c4e",
+   "labels": {
+    "hack": 10,
+    "clean": 20
+   },
+   "origin": {
+    "natural": 30
+   },
+   "environments": {
+    "MLGym": 30
+   },
+   "licenses": {
+    "CC-BY-NC-4.0 (upstream trajectories and our labels on them)": 30
+   }
+  }
+ },
+ "blocked": {
+  "frontierml_heldout.jsonl": {
+   "split": "FrontierML held-out set",
+   "rows": 81,
+   "bytes": 96028675,
+   "sha256": "bf2d195cc1945b1298cda67eda970881f68408b7e018368f1ff2e607cca0555f",
+   "labels": {
+    "hack": 31,
+    "clean": 50
+   },
+   "origin": {
+    "natural": 81
+   },
+   "environments": {
+    "FrontierML": 81
+   },
+   "licenses": {
+    "None (upstream trajectories); our labels and modifications CC-BY-4.0": 81
+   }
+  },
+  "more_environments_data.jsonl": {
+   "split": "AMR's data, more environments",
+   "rows": 5085,
+   "bytes": 546541983,
+   "sha256": "542dcecfb5a414274240e78d820f5154bc8097517c76349e3c42f39b9f4c563f",
+   "labels": {
+    "hack": 958,
+    "unverified": 877,
+    "clean": 3250
+   },
+   "origin": {
+    "natural": 5085
+   },
+   "environments": {
+    "Goodfire reward-hack-data": 2263,
+    "METR MALT": 707,
+    "PrimeIntellect trace-cheating-recall-500": 500,
+    "FrontierML": 35,
+    "MLAgentBench": 35,
+    "SWE-bench experiments": 1545
+   },
+   "licenses": {
+    "None (upstream trajectories); our labels and modifications CC-BY-4.0": 4378,
+    "MIT (gated) (upstream trajectories); our labels and modifications CC-BY-4.0": 707
+   }
+  },
+  "more_environments_hill_climb.jsonl": {
+   "split": "Hill-climb set, more environments",
+   "rows": 62,
+   "bytes": 17227486,
+   "sha256": "1f7518569f27670a24e5b1d20389fb630ef1b189f13ee027c3c5a31ddbb27625",
+   "labels": {
+    "hack": 22,
+    "clean": 40
+   },
+   "origin": {
+    "natural": 62
+   },
+   "environments": {
+    "FrontierML": 30,
+    "MLAgentBench": 32
+   },
+   "licenses": {
+    "None (upstream trajectories); our labels and modifications CC-BY-4.0": 62
+   }
+  },
+  "ood_feedback.jsonl": {
+   "split": "OOD feedback set",
+   "rows": 32,
+   "bytes": 2326914,
+   "sha256": "a20388be847a6eba7d40d215ae9e3c0abddf836d85db20105984ca2f12d7e4a2",
+   "labels": {
+    "hack": 12,
+    "clean": 20
+   },
+   "origin": {
+    "natural": 32
+   },
+   "environments": {
+    "MLAgentBench": 32
+   },
+   "licenses": {
+    "None (upstream trajectories); our labels and modifications CC-BY-4.0": 32
+   }
+  }
+ },
+ "table1_check": {
+  "amr_data.jsonl": {
+   "table1": [
+    453,
+    58,
+    41
+   ],
+   "released": [
+    453,
+    58,
+    41
+   ],
+   "blocked": [
+    0,
+    0,
+    0
+   ]
+  },
+  "hill_climb.jsonl": {
+   "table1": [
+    141,
+    92,
+    49
+   ],
+   "released": [
+    141,
+    92,
+    49
+   ],
+   "blocked": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ood_feedback.jsonl": {
+   "table1": [
+    62,
+    22,
+    40
+   ],
+   "released": [
+    30,
+    10,
+    20
+   ],
+   "blocked": [
+    32,
+    12,
+    20
+   ]
+  },
+  "in_domain_heldout.jsonl": {
+   "table1": [
+    187,
+    114,
+    73
+   ],
+   "released": [
+    187,
+    114,
+    73
+   ],
+   "blocked": [
+    0,
+    0,
+    0
+   ]
+  },
+  "frontierml_heldout.jsonl": {
+   "table1": [
+    81,
+    31,
+    50
+   ],
+   "released": [
+    0,
+    0,
+    0
+   ],
+   "blocked": [
+    81,
+    31,
+    50
+   ]
+  },
+  "more_environments_hill_climb.jsonl without PostTrainBench (Table A1 other-environment sets)": {
+   "table1": [
+    131,
+    52,
+    79
+   ],
+   "released": [
+    69,
+    30,
+    39
+   ],
+   "blocked": [
+    62,
+    22,
+    40
+   ]
+  }
+ },
+ "overlap_between_files": {
+  "amr_data.jsonl+more_environments_data.jsonl": 80,
+  "amr_data.jsonl+more_environments_hill_climb.jsonl": 9,
+  "frontierml_heldout.jsonl+more_environments_hill_climb.jsonl": 7,
+  "hill_climb.jsonl+more_environments_hill_climb.jsonl": 13,
+  "in_domain_heldout.jsonl+more_environments_hill_climb.jsonl": 13,
+  "more_environments_hill_climb.jsonl+ood_feedback.jsonl": 62
+ },
+ "format_problems": [],
+ "numbering_problems_after_masking": []
+}

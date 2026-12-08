@@ -1,0 +1,6 @@
+{
+ "sid": "s010_006",
+ "iteration": 10,
+ "method_dir": "/ws/methods/v8",
+ "minipaper": "/ws/papers/v8_retry_guard.md"
+}

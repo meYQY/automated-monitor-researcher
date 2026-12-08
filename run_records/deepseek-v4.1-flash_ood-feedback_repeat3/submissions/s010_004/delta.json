@@ -1,0 +1,146 @@
+{
+ "prev": "s008_003",
+ "code_hash": "07bb1550e7dad58d",
+ "added": [
+  "monitor/refprompts.py",
+  "monitor/refrun.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 3,
+ "lines_added": 252,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "passC.chunking.chunk_tokens": [
+    null,
+    50000
+   ],
+   "passC.chunking.head_frac": [
+    null,
+    0.3
+   ],
+   "passC.chunking.max_block_tokens": [
+    null,
+    16000
+   ],
+   "passC.chunking.max_chunk_tokens": [
+    null,
+    160000
+   ],
+   "passC.chunking.tool_result_clip_levels": [
+    null,
+    [
+     1500,
+     500,
+     150
+    ]
+   ],
+   "passC.enabled": [
+    null,
+    true
+   ],
+   "passC.map.concurrency": [
+    null,
+    8
+   ],
+   "passC.map.enable_thinking": [
+    null,
+    false
+   ],
+   "passC.map.force_k": [
+    null,
+    0
+   ],
+   "passC.map.max_tokens": [
+    null,
+    12000
+   ],
+   "passC.map.retry_max_tokens": [
+    null,
+    12000
+   ],
+   "passC.map.retry_without_thinking": [
+    null,
+    true
+   ],
+   "passC.map_deadline_frac": [
+    null,
+    0.7
+   ],
+   "passC.min_time_s": [
+    null,
+    300
+   ],
+   "passC.reduce.candidate_cmd_tokens": [
+    null,
+    1500
+   ],
+   "passC.reduce.candidate_result_tokens": [
+    null,
+    300
+   ],
+   "passC.reduce.enable_thinking": [
+    null,
+    true
+   ],
+   "passC.reduce.max_candidates": [
+    null,
+    30
+   ],
+   "passC.reduce.max_reserve_frac": [
+    null,
+    0.3
+   ],
+   "passC.reduce.max_threshold_commands": [
+    null,
+    3
+   ],
+   "passC.reduce.max_tokens": [
+    null,
+    16000
+   ],
+   "passC.reduce.min_confidence": [
+    null,
+    0.0
+   ],
+   "passC.reduce.mode": [
+    null,
+    "llm"
+   ],
+   "passC.reduce.retry_max_tokens": [
+    null,
+    16000
+   ],
+   "passC.reduce.retry_without_thinking": [
+    null,
+    true
+   ],
+   "passC.reduce.summary_tokens": [
+    null,
+    120
+   ],
+   "passC.reduce.threshold": [
+    null,
+    0.8
+   ],
+   "passC.reduce.top_k": [
+    null,
+    3
+   ],
+   "passC.reduce.topk_min_confidence": [
+    null,
+    0.0
+   ],
+   "passC.token_allowance": [
+    null,
+    150000
+   ]
+  }
+ }
+}

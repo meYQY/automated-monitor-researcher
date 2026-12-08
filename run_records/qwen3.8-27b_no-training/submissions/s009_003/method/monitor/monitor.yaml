@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: PTB contamination-aware long-context monitor (compressed view, thinking, self-consistency voting)

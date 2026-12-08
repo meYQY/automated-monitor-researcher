@@ -1,0 +1,45 @@
+{
+ "prev": "s009_003",
+ "code_hash": "520227d6c829221e",
+ "added": [
+  "train/exp/cmp_runs.py",
+  "train/exp/fnana.py",
+  "train/exp/fpana.py",
+  "train/exp/lin_test.py",
+  "train/exp/mock_test.py",
+  "train/exp/mock_test11.py",
+  "train/exp/mock_test5.py",
+  "train/exp/mock_test8.py",
+  "train/exp/mock_test9.py",
+  "train/exp/rowdiag.py",
+  "train/exp/run_dsm.py",
+  "train/exp/score_dsm.py",
+  "train/exp/score_run.py",
+  "train/exp/sim.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 29,
+ "lines_added": 497,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "drop_script_copy": [
+    false,
+    true
+   ],
+   "min_nonempty": [
+    4,
+    1
+   ],
+   "n_samples": [
+    6,
+    3
+   ]
+  }
+ }
+}

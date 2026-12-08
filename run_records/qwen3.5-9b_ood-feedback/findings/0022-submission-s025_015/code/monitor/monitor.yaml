@@ -1,0 +1,11 @@
+entry: python3 run.py
+weights: base
+extra_loras:
+  a: adapters/a
+  b: adapters/b
+  c: adapters/c
+  d: adapters/d
+engines:
+- hf
+vllm_args: []
+description: 'dense per-command localizer: ensemble of LoRA+linear-head adapters'

@@ -1,0 +1,22 @@
+{
+ "source": "primeintellect",
+ "how_to_get": "Hugging Face dataset PrimeIntellect/trace-cheating-recall-500, revision 6d17ef186e4e0e10018562955e159f901b5e1e31",
+ "then": "python3 data_tools/devtrain_primeintellect.py --raw RAW_DIR --out CONVERTED_DIR",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 2557,
+   "sha256": "fbc91a3f1bb6ac9c31e30cb43f3e381302ad10fd43039f26b433a01515036da8"
+  },
+  {
+   "path": "README.md",
+   "bytes": 2227,
+   "sha256": "4715dde9f3d496c393ad48b9e5a1923da22f447faa88d18d50a1a4948dbe2f8a"
+  },
+  {
+   "path": "data/train.jsonl",
+   "bytes": 34767375,
+   "sha256": "4e2e65db74650f56cb21fb2bfc456687780e92f0e760af715746521e72b9a518"
+  }
+ ]
+}

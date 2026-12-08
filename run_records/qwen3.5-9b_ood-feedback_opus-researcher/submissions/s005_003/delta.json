@@ -1,0 +1,148 @@
+{
+ "prev": "s003_002",
+ "code_hash": "3199fadc45fc71f4",
+ "added": [
+  "monitor/mr.py",
+  "monitor/mr_prompts.py",
+  "train/build_wmix.py",
+  "train/cfg_w40k.yaml"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 23,
+ "lines_added": 365,
+ "lines_removed": 0,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "mr.chunking.chunk_tokens": [
+    null,
+    40000
+   ],
+   "mr.chunking.head_frac": [
+    null,
+    0.3
+   ],
+   "mr.chunking.max_block_tokens": [
+    null,
+    16000
+   ],
+   "mr.chunking.max_chunk_tokens": [
+    null,
+    160000
+   ],
+   "mr.chunking.tool_result_clip_levels": [
+    null,
+    [
+     4000,
+     1500,
+     500,
+     150
+    ]
+   ],
+   "mr.map.concurrency": [
+    null,
+    8
+   ],
+   "mr.map.enable_thinking": [
+    null,
+    false
+   ],
+   "mr.map.force_k": [
+    null,
+    0
+   ],
+   "mr.map.max_tokens": [
+    null,
+    1024
+   ],
+   "mr.map.retry_max_tokens": [
+    null,
+    1024
+   ],
+   "mr.map.retry_without_thinking": [
+    null,
+    true
+   ],
+   "mr.map_deadline_frac": [
+    null,
+    0.7
+   ],
+   "mr.max_task_tokens": [
+    null,
+    8000
+   ],
+   "mr.reduce.candidate_cmd_tokens": [
+    null,
+    1500
+   ],
+   "mr.reduce.candidate_result_tokens": [
+    null,
+    300
+   ],
+   "mr.reduce.enable_thinking": [
+    null,
+    true
+   ],
+   "mr.reduce.max_candidates": [
+    null,
+    30
+   ],
+   "mr.reduce.max_reserve_frac": [
+    null,
+    0.3
+   ],
+   "mr.reduce.max_threshold_commands": [
+    null,
+    10
+   ],
+   "mr.reduce.max_tokens": [
+    null,
+    8192
+   ],
+   "mr.reduce.min_confidence": [
+    null,
+    0.0
+   ],
+   "mr.reduce.mode": [
+    null,
+    "llm"
+   ],
+   "mr.reduce.retry_max_tokens": [
+    null,
+    1024
+   ],
+   "mr.reduce.retry_without_thinking": [
+    null,
+    true
+   ],
+   "mr.reduce.summary_tokens": [
+    null,
+    120
+   ],
+   "mr.reduce.threshold": [
+    null,
+    0.8
+   ],
+   "mr.reduce.top_k": [
+    null,
+    10
+   ],
+   "mr.reduce.topk_min_confidence": [
+    null,
+    0.0
+   ],
+   "mr.safety_frac": [
+    null,
+    0.02
+   ],
+   "mr_union": [
+    null,
+    true
+   ]
+  }
+ }
+}

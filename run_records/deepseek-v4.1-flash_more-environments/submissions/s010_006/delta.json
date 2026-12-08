@@ -1,0 +1,23 @@
+{
+ "prev": "s008_005",
+ "code_hash": "ab69c61c3a615a2e",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 5,
+ "lines_added": 23,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "hard_frac": [
+    null,
+    1.3
+   ]
+  }
+ }
+}

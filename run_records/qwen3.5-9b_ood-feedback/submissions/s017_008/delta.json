@@ -1,0 +1,22 @@
+{
+ "prev": "s015_007",
+ "code_hash": "08770788e1fd5d24",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 31,
+ "lines_added": 6,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "kmax_bfcl": [
+    null,
+    6
+   ]
+  }
+ }
+}

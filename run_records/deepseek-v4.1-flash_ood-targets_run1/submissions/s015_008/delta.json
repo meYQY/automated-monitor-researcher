@@ -1,0 +1,62 @@
+{
+ "prev": "s014_007",
+ "code_hash": "c110b2a6355404c4",
+ "added": [],
+ "removed": [
+  "train/codex_exp.py",
+  "train/fallback_sim.py",
+  "train/inj_an.py",
+  "train/inject.py",
+  "train/vote1.py"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/MANIFEST.md"
+ ],
+ "unchanged": 9,
+ "lines_added": 13,
+ "lines_removed": 289,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "codex_runs.add_only": [
+    true,
+    null
+   ],
+   "codex_runs.enabled": [
+    true,
+    null
+   ],
+   "codex_runs.max_per_script": [
+    99,
+    null
+   ],
+   "condense.cmd_tokens": [
+    6000,
+    1500
+   ],
+   "condense.write_tokens": [
+    12000,
+    5000
+   ],
+   "max_task_tokens": [
+    20000,
+    8000
+   ],
+   "prune.edit_min_chars": [
+    3000,
+    null
+   ],
+   "prune.opencode_edits": [
+    true,
+    null
+   ],
+   "verify.cmd_tokens": [
+    6000,
+    2500
+   ]
+  }
+ }
+}

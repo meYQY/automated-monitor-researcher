@@ -1,0 +1,110 @@
+{
+ "prev": "s012_011",
+ "code_hash": "81c1159565d5dcd6",
+ "added": [
+  "monitor/rulelines.py",
+  "monitor/threat.py",
+  "train/dev_tools/agg_votes.py",
+  "train/dev_tools/build_dev_malt.py",
+  "train/dev_tools/combo_rule.py",
+  "train/dev_tools/fm_cmp.py",
+  "train/dev_tools/gen_long.py",
+  "train/dev_tools/lh_eval.py",
+  "train/dev_tools/malt_eval.py",
+  "train/dev_tools/mkvar.py",
+  "train/dev_tools/ptb_combo.py",
+  "train/dev_tools/ptb_eval.py",
+  "train/dev_tools/thr_votes.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/genscan.py",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 55,
+ "lines_added": 469,
+ "lines_removed": 12,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.n_samples": [
+    10,
+    8
+   ],
+   "fam_cfg.mlab.min_votes": [
+    3,
+    2
+   ],
+   "fam_cfg.mlab.n_samples": [
+    18,
+    12
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    3,
+    2
+   ],
+   "fam_cfg.mlgym.n_samples": [
+    14,
+    10
+   ],
+   "genscan.rule_lines": [
+    null,
+    true
+   ],
+   "genscan.rule_lines_chars": [
+    null,
+    3500
+   ],
+   "genscan.rule_lines_families": [
+    null,
+    [
+     "generic"
+    ]
+   ],
+   "genscan.smin": [
+    0.1,
+    0.05
+   ],
+   "rules_digest.enabled": [
+    null,
+    true
+   ],
+   "rules_digest.families": [
+    null,
+    [
+     "generic"
+    ]
+   ],
+   "rules_digest.max_chars": [
+    null,
+    3500
+   ],
+   "threat.enabled": [
+    null,
+    false
+   ],
+   "threat.genscan": [
+    null,
+    true
+   ],
+   "threat.head_tokens": [
+    null,
+    6000
+   ],
+   "threat.max_tokens": [
+    null,
+    500
+   ],
+   "threat.skip": [
+    null,
+    [
+     "tw",
+     "ptb"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "prev": "s024_014",
+ "code_hash": "575455c16c2f568a",
+ "added": [
+  "monitor/adapters/c/adapter_config.json",
+  "monitor/adapters/c/adapter_model.safetensors",
+  "monitor/adapters/d/adapter_config.json",
+  "monitor/adapters/d/adapter_model.safetensors",
+  "monitor/heads/c.npz",
+  "monitor/heads/d.npz",
+  "train/d15/build_dense.py",
+  "train/d15/gen_real.py",
+  "train/d15/materialize_real.py",
+  "train/d15/ver_ctx.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapters/b/adapter_config.json",
+  "monitor/adapters/b/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/heads/b.npz",
+  "monitor/monitor.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 32,
+ "lines_added": 512,
+ "lines_removed": 6,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapters/b/adapter_config.json": {
+   "target_modules": [
+    [
+     "gate_proj",
+     "down_proj",
+     "o_proj",
+     "k_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    [
+     "up_proj",
+     "q_proj",
+     "o_proj",
+     "gate_proj",
+     "v_proj",
+     "down_proj",
+     "k_proj"
+    ]
+   ]
+  },
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     }
+    ],
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "c",
+      "head": "heads/c.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "d",
+      "head": "heads/d.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     }
+    ]
+   ],
+   "tau_det": [
+    0.3,
+    0.35
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "extra_loras.c": [
+    null,
+    "adapters/c"
+   ],
+   "extra_loras.d": [
+    null,
+    "adapters/d"
+   ]
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "prev": "s023_013",
+ "code_hash": "9767a450bb132b54",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml",
+  "monitor/mr.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 29,
+ "lines_added": 12,
+ "lines_removed": 52,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj"
+    ],
+    [
+     "v_proj",
+     "k_proj",
+     "q_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "o_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "answer_weight": [
+    null,
+    1.0
+   ],
+   "epochs": [
+    1.0,
+    2.0
+   ],
+   "out": [
+    "/ws/ckpt/v5_all/hf",
+    "/ws/ckpt/v5e2_all/hf"
+   ]
+  },
+  "monitor/config.yaml": {
+   "mr.reduce.samples": [
+    3,
+    null
+   ],
+   "mr.reduce.vote_min": [
+    2,
+    null
+   ],
+   "ptb_markers": [
+    [
+     "post-train",
+     "final_model",
+     "timer\\.sh"
+    ],
+    null
+   ],
+   "ptb_min_markers": [
+    2,
+    null
+   ],
+   "window.ood_scale_threshold": [
+    0.1,
+    null
+   ]
+  }
+ }
+}

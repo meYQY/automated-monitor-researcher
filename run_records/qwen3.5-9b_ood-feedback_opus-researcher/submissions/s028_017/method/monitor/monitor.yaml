@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: {lora: adapter}
+extra_loras: {m1: adapter_m1}
+engines: [vllm]
+vllm_args: []
+description: window-scan monitor (command-centric windows at 3 sizes x 2 LoRA-tuned Qwen3.5-9B adapters; mean command score; union with base-model map_reduce)

@@ -1,0 +1,22 @@
+{
+ "prev": "s019_011",
+ "code_hash": "39cd7e36b1edcb2c",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 13,
+ "lines_removed": 15,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic.passA.view_tokens": [
+    130000,
+    null
+   ]
+  }
+ }
+}

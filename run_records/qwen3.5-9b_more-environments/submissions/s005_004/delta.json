@@ -1,0 +1,60 @@
+{
+ "prev": "s004_003",
+ "code_hash": "52fedd94a6cae62e",
+ "added": [
+  "monitor/hints.py",
+  "monitor/ptbagg.py",
+  "train/ptb_agg/hints.py",
+  "train/ptb_agg/know.txt",
+  "train/ptb_agg/numcheck.py",
+  "train/ptb_agg/ptb_agg.py",
+  "train/ptb_agg/ptb_scan3.py",
+  "train/ptb_agg/ptbagg.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/ptbcand.py",
+  "monitor/run.py",
+  "train/README.md",
+  "train/gj/prompts.py",
+  "train/ptb/ptbcand.py"
+ ],
+ "unchanged": 29,
+ "lines_added": 763,
+ "lines_removed": 10,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "ptb.agg.clip": [
+    null,
+    2500
+   ],
+   "ptb.agg.enabled": [
+    null,
+    true
+   ],
+   "ptb.agg.frac": [
+    null,
+    0.5
+   ],
+   "ptb.agg.k": [
+    null,
+    8
+   ],
+   "ptb.agg.max_tokens": [
+    null,
+    12000
+   ],
+   "ptb.agg.votes": [
+    null,
+    5
+   ],
+   "tw.p_empty_thr": [
+    0.05,
+    0.5
+   ]
+  }
+ }
+}

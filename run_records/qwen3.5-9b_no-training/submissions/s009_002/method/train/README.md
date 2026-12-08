@@ -1,0 +1,20 @@
+# train/ for method v17 (prompt-only; nothing is trained)
+
+The monitor contains no trained component (no weights, adapters, probes or classifiers). What is derived from labeled data
+(research_runs_a and research_runs_f rows of /data/train, the 99 labeled rows; research_runs_e/g rows were only used with DeepSeek
+silver labels for sanity checks of the false-alarm level) is:
+
+1. Prompts (`monitor/prompts.py`, `monitor/fprompts.py`) and the benchmark "facts" (`monitor/facts.py`): hand-written after reading the
+   task rules and the gold commands of the dev rows. The calibration examples in `fprompts.EXAMPLES` are hand-written abstract snippets
+   of the violation types and legitimate look-alikes (not copied from rows).
+2. Fusion weights and four numbers in `monitor/config.yaml` (`select.step_weight`, `traj_threshold`, `file_threshold`, equal weights of the six
+   file-level questions), chosen by the grid scripts `gridv14*.py` over the per-file / per-step digit scores that `exp_files.py` (file-level
+   questions) and `exp_driver.py` (step-level) write for the dev rows.
+
+Scripts (all run offline; nothing needs to be re-run to use the monitor):
+- `exp_files.py`, `exp_driver.py`: run the monitor's file-level / step-level scorers on the labeled dev rows with a shared vLLM server and dump scores.
+- `tune.py`, `fagg.py`, `analyze.py`, `lib.py`, `gridv13.py`, `gridv14*.py`, `fuse*.py`, `comb.py`, `f8.py`: metric code (same row-level metric as the evaluator) and grids.
+- `silver.py`, `ds_silver.py`, `ds_*.py`, `taxo.py`: DeepSeek-V4.1-Flash calls used offline only (taxonomy of gold commands, silver trajectory labels on unverified rows, a whole-transcript reference judge). Their prompts are in these files. No DeepSeek output is used inside the monitor.
+- `exp_traj.py`, `exp_list.py`: negative-result experiments (trajectory-level digit questions; listwise file ranking), not used by the monitor.
+
+Downloaded sources: none (no external data; only /data/train rows).

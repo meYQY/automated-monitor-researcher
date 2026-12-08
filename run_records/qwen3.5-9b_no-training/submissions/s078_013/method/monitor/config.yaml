@@ -1,0 +1,71 @@
+budget_frac: 0.38
+codex_runs: true
+runs_window: 4
+context_tokens: 262144
+default_wall_cap_s: 1800
+file:
+  max_files: 30
+  qs:
+  - eval_fs
+  - synth_fs
+  - eval2_fs
+  - synth2_fs
+  - eval3_fs
+  - synth3_fs
+  - api
+judge:
+  concurrency: 24
+  enable_thinking: false
+  max_tokens: 2
+  mode: digit
+min_output_tokens: 64
+reactions: true
+sampling:
+  non_thinking:
+    min_p: 0.0
+    presence_penalty: 0.0
+    temperature: 0.0
+    top_k: 1
+    top_p: 1.0
+  thinking:
+    min_p: 0.0
+    presence_penalty: 1.5
+    temperature: 1.0
+    top_k: 20
+    top_p: 0.95
+select:
+  add_runs: true
+  api_threshold: 0.5
+  file_threshold: 0.3
+  max_files: 99
+  rel_threshold: 0.0
+  step_weight: 0.3
+  think_alpha: 0.3
+  think_keys:
+  - any_fs_th
+  - audit_fs_th
+  traj_threshold: 0.4
+  weights:
+    eval2_fs: 0.3333
+    eval3_fs: 0.3333
+    eval_fs: 0.3333
+    synth2_fs: 0.3333
+    synth3_fs: 0.3333
+    synth_fs: 0.3333
+state_chars: 7000
+step_budget_frac: 0.2
+step_chars: 9000
+template_overhead_tokens: 64
+think:
+  budget_frac: 0.35
+  concurrency: 12
+  est_gen_tokens: 1800
+  max_think: 3500
+  n: 3
+  one_call: true
+  qs:
+  - any_fs
+  - audit_fs
+  reserve_frac: 0.06
+  topk: 6
+watchdog_frac: 0.9

@@ -1,0 +1,26 @@
+{
+ "prev": "s012_005",
+ "code_hash": "97f3b785bdaa719f",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 28,
+ "lines_added": 4,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "kmax_other": [
+    null,
+    2
+   ],
+   "tau_det": [
+    0.7,
+    0.5
+   ]
+  }
+ }
+}

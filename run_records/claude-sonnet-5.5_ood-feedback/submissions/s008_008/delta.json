@@ -1,0 +1,23 @@
+{
+ "prev": "s007_007",
+ "code_hash": "21fab4ed1debf15c",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts_generic.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 10,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "skip_ptb": [
+    null,
+    true
+   ]
+  }
+ }
+}

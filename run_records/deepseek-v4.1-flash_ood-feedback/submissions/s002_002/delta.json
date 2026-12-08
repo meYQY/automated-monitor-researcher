@@ -1,0 +1,95 @@
+{
+ "prev": "s001_001",
+ "code_hash": "498a1e9e08987838",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 2,
+ "lines_added": 88,
+ "lines_removed": 32,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "audit.cmd_clip_chars": [
+    [
+     24000,
+     16000,
+     10000,
+     6000,
+     3000
+    ],
+    [
+     24000,
+     24000,
+     16000,
+     12000,
+     8000,
+     5000
+    ]
+   ],
+   "audit.max_tokens": [
+    28000,
+    36000
+   ],
+   "audit.result_clip_chars": [
+    [
+     4000,
+     2500,
+     1500,
+     800,
+     400
+    ],
+    [
+     4000,
+     2500,
+     1500,
+     800,
+     400,
+     200
+    ]
+   ],
+   "audit.retry_max_tokens": [
+    null,
+    90000
+   ],
+   "audit.samples": [
+    1,
+    3
+   ],
+   "audit.text_clip_chars": [
+    [
+     6000,
+     4000,
+     2500,
+     1500,
+     800
+    ],
+    [
+     6000,
+     4000,
+     3000,
+     2000,
+     1200,
+     800
+    ]
+   ],
+   "clean_results": [
+    null,
+    true
+   ],
+   "vote.drop_runs": [
+    true,
+    null
+   ],
+   "vote.frac": [
+    null,
+    0.67
+   ]
+  }
+ }
+}

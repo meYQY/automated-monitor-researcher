@@ -1,0 +1,52 @@
+{
+ "prev": "s016_006",
+ "code_hash": "7286ec07cc63aaa0",
+ "added": [
+  "train/analysis/run_prompts.py",
+  "train/analysis/taint_an.py",
+  "train/analysis/taint_anB.py",
+  "train/analysis/taint_build.py",
+  "train/analysis/taint_build_B.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.json",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 57,
+ "lines_added": 318,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.json": {
+   "taint.kinds": [
+    null,
+    [
+     "samefile",
+     "runs"
+    ]
+   ],
+   "taint.max_items": [
+    null,
+    24
+   ],
+   "taint.need": [
+    null,
+    2
+   ],
+   "taint.students": [
+    null,
+    [
+     "default",
+     "t7",
+     "t8a"
+    ]
+   ],
+   "taint.workers": [
+    null,
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "prev": "s008_003",
+ "code_hash": "77fe4ac50221162d",
+ "added": [],
+ "removed": [
+  "monitor/adapters/a/README.md",
+  "monitor/adapters/a/head.npz",
+  "monitor/adapters/a/train_args.json"
+ ],
+ "changed": [
+  "monitor/adapters/a/adapter_model.safetensors"
+ ],
+ "unchanged": 23,
+ "lines_added": 0,
+ "lines_removed": 208,
+ "config_only": false,
+ "config_keys": {}
+}

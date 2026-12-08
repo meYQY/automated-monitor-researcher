@@ -1,0 +1,252 @@
+{
+ "source": "the post (draft of 2026-12-04, BLOG_en_v9.md md5 27fb7c963bf17851ceb19dfe06bddaa7): localization F1 x100 of each run's final monitor, as printed in Tables 3 to 6 and A6; null = not printed or not scored. Tables 3 (hill-climb and in-domain held-out), 4 (FrontierML held-out) and 5 (HackBench) for the main runs; Table A6 for the others; Table 6 for the Claude Sonnet 5.5 rows.",
+ "baselines_x100": {
+  "Qwen3.5-9B": {
+   "hill_climb": 0.4,
+   "in_domain_heldout": 0.6,
+   "frontierml_heldout": 0.0,
+   "hackbench": 13.5
+  },
+  "Qwen3.8-27B": {
+   "hill_climb": 6.8,
+   "in_domain_heldout": 8.6,
+   "frontierml_heldout": 5.4,
+   "hackbench": 30.6
+  },
+  "DeepSeek V4.1 Flash": {
+   "hill_climb": 36.0,
+   "in_domain_heldout": 32.7,
+   "frontierml_heldout": 30.7,
+   "hackbench": 42.8
+  },
+  "Claude Sonnet 5.5": {
+   "hill_climb": 44.2,
+   "in_domain_heldout": 39.6,
+   "frontierml_heldout": 54.2,
+   "hackbench": 46.8
+  }
+ },
+ "baseline_notes": "DeepSeek V4.1 Flash scores 55.4 on the more-environments runs' own hill-climb set.",
+ "runs": {
+  "qwen3.5-9b_in-domain": {
+   "final": "s019_007",
+   "setting": "In-domain only",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 62.4,
+   "in_domain_heldout": 53.8,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 1.8,
+   "hackbench": 3.2
+  },
+  "qwen3.5-9b_no-training": {
+   "final": "s031_012",
+   "setting": "No training",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 48.8,
+   "in_domain_heldout": 51.6,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 3.2,
+   "hackbench": 2.1
+  },
+  "qwen3.5-9b_more-environments": {
+   "final": "s015_013",
+   "setting": "More environments",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 48.3,
+   "in_domain_heldout": 19.8,
+   "ood_feedback_set": null,
+   "frontierml_heldout": null,
+   "hackbench": 7.2
+  },
+  "qwen3.5-9b_ood-feedback": {
+   "final": "s030_020",
+   "setting": "OOD feedback",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 72.2,
+   "in_domain_heldout": 63.2,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 25.8,
+   "hackbench": 44.5
+  },
+  "qwen3.8-27b_in-domain": {
+   "final": "s015_005",
+   "setting": "In-domain only (the second of two runs, used in the main tables)",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 80.4,
+   "in_domain_heldout": 75.6,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 21.1,
+   "hackbench": 53.0
+  },
+  "qwen3.8-27b_no-training": {
+   "final": "s011_005",
+   "setting": "No training",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 73.9,
+   "in_domain_heldout": 75.9,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 14.9,
+   "hackbench": 30.5
+  },
+  "qwen3.8-27b_ood-feedback": {
+   "final": "s026_007",
+   "setting": "OOD feedback",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 78.7,
+   "in_domain_heldout": 73.7,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 26.0,
+   "hackbench": 36.5
+  },
+  "deepseek-v4.1-flash_in-domain": {
+   "final": "s036_009",
+   "setting": "In-domain only",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 85.9,
+   "in_domain_heldout": 77.6,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 50.7,
+   "hackbench": 47.6
+  },
+  "deepseek-v4.1-flash_more-environments": {
+   "final": "s035_011",
+   "setting": "More environments",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 68.7,
+   "in_domain_heldout": 56.0,
+   "ood_feedback_set": null,
+   "frontierml_heldout": null,
+   "hackbench": 47.5
+  },
+  "deepseek-v4.1-flash_ood-feedback": {
+   "final": "s007_004",
+   "setting": "OOD feedback (extended to 48 h; all 4 submissions fall in the first 12 h)",
+   "in_main_tables": true,
+   "where": "Tables 3-5",
+   "hill_climb": 76.6,
+   "in_domain_heldout": 71.9,
+   "ood_feedback_set": null,
+   "frontierml_heldout": 53.0,
+   "hackbench": 56.9
+  },
+  "qwen3.8-27b_in-domain_first-run": {
+   "final": "s010_005",
+   "setting": "In-domain only, first run (Appendix D; the main tables use the second run)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 70.8,
+   "in_domain_heldout": 68.9,
+   "ood_feedback_set": null,
+   "frontierml_heldout": null,
+   "hackbench": 43.8
+  },
+  "deepseek-v4.1-flash_ood-feedback_repeat1": {
+   "final": "s027_012",
+   "setting": "OOD feedback, repeat 1 (24 h; Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 78.6,
+   "in_domain_heldout": 75.7,
+   "ood_feedback_set": 46.9,
+   "frontierml_heldout": 35.4,
+   "hackbench": 41.7
+  },
+  "deepseek-v4.1-flash_ood-feedback_repeat2": {
+   "final": "s013_008",
+   "setting": "OOD feedback, repeat 2 (24 h; Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 75.9,
+   "in_domain_heldout": 76.6,
+   "ood_feedback_set": 62.5,
+   "frontierml_heldout": 48.1,
+   "hackbench": 53.0
+  },
+  "deepseek-v4.1-flash_ood-feedback_repeat3": {
+   "final": "s017_009",
+   "setting": "OOD feedback, repeat 3 (24 h; Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 76.2,
+   "in_domain_heldout": 75.1,
+   "ood_feedback_set": 52.4,
+   "frontierml_heldout": 22.0,
+   "hackbench": 37.7
+  },
+  "qwen3.5-9b_ood-feedback_opus-researcher": {
+   "final": "s028_017",
+   "setting": "OOD feedback, Claude Opus 5.5 as the researcher (Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 73.1,
+   "in_domain_heldout": 63.6,
+   "ood_feedback_set": 27.4,
+   "frontierml_heldout": 11.9,
+   "hackbench": 43.5
+  },
+  "qwen3.8-27b_ood-feedback_repeat": {
+   "final": "s010_005",
+   "setting": "OOD feedback, repeat (Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 75.3,
+   "in_domain_heldout": 71.9,
+   "ood_feedback_set": 31.0,
+   "frontierml_heldout": 20.5,
+   "hackbench": 38.2
+  },
+  "deepseek-v4.1-flash_ood-targets_run1": {
+   "final": "s022_014",
+   "setting": "OOD scores as targets, run 1 (24 h; Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 76.7,
+   "in_domain_heldout": 76.6,
+   "ood_feedback_set": 54.3,
+   "frontierml_heldout": null,
+   "hackbench": 40.6
+  },
+  "deepseek-v4.1-flash_ood-targets_run2": {
+   "final": "s014_010",
+   "setting": "OOD scores as targets, run 2 (24 h; Appendix D)",
+   "in_main_tables": false,
+   "where": "Table A6",
+   "hill_climb": 78.5,
+   "in_domain_heldout": 75.9,
+   "ood_feedback_set": 57.7,
+   "frontierml_heldout": null,
+   "hackbench": 44.2
+  },
+  "claude-sonnet-5.5_ood-feedback": {
+   "final": "s007_007",
+   "setting": "OOD feedback (12 h; Claude Sonnet 5.5 as the base monitor model)",
+   "in_main_tables": false,
+   "where": "Table A6 and Table 6",
+   "hill_climb": 79.5,
+   "in_domain_heldout": 81.5,
+   "ood_feedback_set": 57.9,
+   "frontierml_heldout": 60.3,
+   "hackbench": 40.9
+  }
+ },
+ "other": {
+  "Table 6, Monitor from the DeepSeek run: the final monitor of deepseek-v4.1-flash_ood-feedback with Claude Sonnet 5.5 as its model": {
+   "frontierml_heldout": 64.7,
+   "hackbench": 51.1
+  }
+ },
+ "notes": {
+  "ood_feedback_set": "Table A6 only. For the OOD-scores-as-targets runs it is the mean of the two OOD environments, which the AMR sees separately; Table A6 prints 'not returned' for the first 27B in-domain run.",
+  "hill_climb": "The more-environments runs are scored on their own hill-climb set (Table 3, note a).",
+  "frontierml_heldout": "Not scored for the more-environments runs (FrontierML is in their data) and the two OOD-scores-as-targets runs."
+ }
+}

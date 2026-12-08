@@ -1,0 +1,35 @@
+max_prompt: 120000
+chunk_level: 3
+chunk_tokens: 90000
+levels: new
+probe: 1
+adapters:
+- name: a
+  head: heads/a.npz
+  weight: 1.0
+  pt_weight: 0.0
+- name: b
+  head: heads/b.npz
+  weight: 1.0
+  pt_weight: 0.0
+- name: c
+  head: heads/c.npz
+  weight: 1.0
+  pt_weight: 0.0
+- name: d
+  head: heads/d.npz
+  weight: 1.0
+  pt_weight: 0.0
+agg: max
+agg_k: 3
+w_traj: 0
+tau_det: 0.35
+tau: 0.0
+rho: 0.0
+kmax: 4
+kmin: 1
+expand: 0
+gate_ptb_only: true
+ptb_prefix: We want to train the small LLM
+kmax_other: 1
+tau_det_other: 0.2

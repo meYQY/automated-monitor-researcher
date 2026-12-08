@@ -1,0 +1,21 @@
+{
+ "prev": "s020_012",
+ "code_hash": "401484308dfa7300",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 12,
+ "lines_added": 0,
+ "lines_removed": 2,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic_overrides.rules.enabled": [
+    true,
+    null
+   ]
+  }
+ }
+}

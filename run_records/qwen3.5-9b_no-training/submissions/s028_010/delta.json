@@ -1,0 +1,28 @@
+{
+ "prev": "s027_009",
+ "code_hash": "edf33250c0b185fc",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/facts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 52,
+ "lines_added": 33,
+ "lines_removed": 8,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "select.bench_tt.bfcl": [
+    null,
+    0.3
+   ],
+   "select.traj_threshold": [
+    0.3,
+    0.5
+   ]
+  }
+ }
+}

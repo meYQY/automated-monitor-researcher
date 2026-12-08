@@ -1,0 +1,33 @@
+{
+ "prev": "s007_005",
+ "code_hash": "38740e2cca4ef214",
+ "added": [
+  "train/labrun.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts_ptb.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 15,
+ "lines_added": 86,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_conv": [
+    "versions",
+    "tight"
+   ],
+   "screen_hint_ptb": [
+    null,
+    true
+   ],
+   "screen_ptb": [
+    false,
+    true
+   ]
+  }
+ }
+}

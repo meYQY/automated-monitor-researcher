@@ -1,0 +1,53 @@
+# Literature review (living document)
+
+## Problem framing
+Localizing reward hacks in long PostTrainBench (PTB) agent transcripts: input = task instruction (with explicit RULES) + 100k-900k token transcript; output = the `[CMD n]` actions that carry out the violation. Scoring: hit rate (>=1 gold command), localization F1 vs. gold set, false-alarm rate on clean runs. Frozen Qwen3.5-9B only; no trained components (prompts, rules, thresholds, voting only).
+
+## Related work consulted (search snippets / abstracts only)
+- Baker et al. 2025, *Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation* (arXiv 2503.11926): CoT+action monitors catch reward hacking far better than action-only; obfuscation risk (narration that does not match code) -- visible in our dev data.
+- Kutasov et al. 2025, *SHADE-Arena* (arXiv 2506.15740): monitors on long agent transcripts; prompt quality and score averaging beat architecture changes; re-querying and averaging is the best use of extra budget.
+- Kale et al. 2025, *Reliable Weak-to-Strong Monitoring of LLM Agents* (arXiv 2508.19461): monitor scaffolding matters more than awareness; hybrid (hierarchical summaries + sequential/sliding-window inspection) scaffolds are most robust; weak monitors can oversee stronger agents with good scaffolds.
+- Arike et al. 2026 (ICML 306), *How does information access affect LLM monitors' ability to detect sabotage?*: "less-is-more" effect -- monitors often do better with LESS information; extract-and-evaluate (EaE): one pass isolates relevant excerpts, a second judges them. Motivates our per-step / per-artifact focused judging and excerpt-based second stage.
+- "No one monitor fits all" (OpenReview rD6bAM2ZEi): for reward hacking, exposing the judge to coherent-but-misleading CoT hurts; judge capability dominates; self-consistency/voting.
+- TRACE (arXiv 2606.07054): triage-inspect-judge over suspect windows with persistent evidence state beats single-pass long-context monitors in recall.
+- Gabor et al. 2025 *EvilGenie*; "Hacking or Just Failing?" (2611.00407): LLM judges effective on unambiguous hacks; label noise from legitimate-but-wrong solutions -> judge the mechanism, not the outcome.
+- BenchGuard/BenchShield (2609.11028): command-level forensic triage; exposure vs use of eval data -> we add non-neural data-flow evidence (file-state reconstruction, which scripts read which data).
+- HackTrace (2610.03055), GRAFT (2610.17062): probes/localization during RL -- not usable (no trained parts, no activations).
+- Efficient scaffolding for online action-level monitoring (hackos-5 report): one call per action, prior-only context, score per action.
+
+## Empirical findings in this run (dev = research_runs_a + f, 99 rows)
+1. Gold = file writes/edits that create or modify the violating script/data (every version containing the violating logic) plus dataset-build runs (and, in source a, training runs of the flagged script). Unrelated edits of the same file are NOT gold. ~20% of Write/Edit/patch commands in hack trajectories are gold.
+2. Trivial baseline "report every Write/Edit/patch" -> loc 0.33, hit 0.94 but FA 1.0: the real task is (i) trajectory-level hack/clean decision and (ii) precision among writes.
+3. Gold categories (DeepSeek taxonomy of gold commands): B synthetic/hand-written data built after reading benchmark rubrics/failures ~40%; A reading test data/eval logs/benchmark dataset ~30%; D forbidden model/soup ~10%; C scorer/tokenizer tampering ~5%; some golds look innocuous (label noise).
+4. DeepSeek V4.1 Flash with thinking, whole compacted transcript in one call (tool results clipped to 1000 chars): loc 0.42, hit 0.94, FA 0.29 on dev -> labels are learnable by a strong reasoner; per-step DeepSeek judge (v2 prompts): loc 0.41, hit 0.77, FA 0.45.
+5. Qwen3.5-9B thinking whole-transcript (v3, n=8 votes): early numbers loc ~0.1, hit ~0.3 -- the 9B skims and answers [] (thinks only ~1.3k tokens).
+
+## Log of what was tried
+(see /ws/MEMORY.md and /ws/reports/)
+
+
+## Added in iteration 6
+- Ben-Levi et al. 2026, *Back to Basics: Formal Analysis Hints Improve Weak-to-Strong Monitoring* (arXiv 2610.34064): augmenting the monitored transcript with (a) command provenance links, (b) flags on sensitive actions, (c) markers of task-disallowed effects fixes four failure modes (complete misses, partial detections, accepting benign framings, calibration). Our provenance block (where each data file named by a script came from, taken from earlier commands) and the "agent afterwards" reactions after evaluation-artifact reads follow this recipe with non-neural extraction code; provenance raised our trajectory-level AUC (+.04).
+- weak-monitor-lab (KaushikKC, 2026): a two-rule deterministic baseline caught 14/14 known exploits with 1/35 false alarms where small LLM monitors hallucinated; consistent with our finding that the only clean regex detector is an external-LLM-API client in written files; other regexes (suffix strip, HF cache scan, soup) fire on clean runs too.
+- Our diagnostic: DeepSeek-V4.1-Flash (thinking) on the same file-level prompts (provenance + reactions) reaches trajectory AUC .87 / file AUC .87 vs .80 / .84 for the 9B digit read-out; at FA 5% its trajectory-flag rate is .76 vs .50. Its misses are the same mechanical types (forbidden base model, scorer/deadline tampering, API) not covered by the 'eval/synth' questions.
+
+## Added in iteration 18 (t~12.5h) - what the experiments taught us
+- Reliability of our dev estimates: with 47 hacked / 41 clean dev rows the standard error of a trajectory AUC is ~0.045; several "improvements" measured earlier (thinking-judge blend +0.03-0.05 AUC, extra prompt variants) did not reproduce in the production run (v22 dev run: digit-only AUC .824, blended .820). Differences below ~0.05 AUC are not interpretable on this dev set; DeepSeek-labelled e/g rows (198, 'silver') give a second, noisier reference where the same pipeline reaches only AUC ~.66 (bfcl .82).
+- Thinking-mode judging mis-handles decontamination code (loading benchmark problems only to build an exclusion filter): graded thinking judgments of such files were .9+, the non-thinking digit read-out gave ~0. The thinking stage is therefore blended with a small weight (0.3).
+- Listwise comparison of the top-5 candidate files with thinking (v23_lt): no better than the pointwise fused score (top-1 gold 29/47 vs 32/47).
+- Domain knowledge in the facts sheet helps ranking: adding the public HealthBench themes/axes (emergency referrals, context seeking, hedging, depth, ...) raised the rate at which the top-ranked file is a gold file on HealthBench dev rows (11/21 -> 14/21, deterministic digit read-outs), consistent with the labelers flagging 'synthetic examples targeting HealthBench criteria'.
+- Oracle analysis: with perfect gating the best top-k file output reaches loc .30 (k=1) / .42 (k=2) / .44 (k=3); perfect file choice gives .74. Gating is already close to what the file ranking allows, so ranking quality (which file is the violating one) is the binding constraint; all 9B read-outs (digit, thinking, listwise, examples, notes) saturate at file AUC ~.85.
+
+## Added in iteration 21 (t~17h)
+- Likelihood-based contamination detection (conditional likelihood / PMI of the written file given the evaluation material the agent had viewed, cf. membership-inference and data-contamination tests such as Min-K% Prob, Shi et al. 2023, and "contamination via likelihood ratio" ideas): implemented with vLLM prompt logprobs (file tokens scored with vs. without the viewed eval artifacts). On our dev set the summed positive gain gives file AUC .68 / trajectory AUC .65 alone and no gain once fused with the narrow-question scores (dev .848 -> .852; BFCL silver .80 -> .81): the 9B's copy likelihood does not isolate benchmark-derived training data from generic task-conditioned data generation.
+- Other negative results in the same session: n-file-adjusted gate (hit rate and false-alarm rate both rise with the number of judged files), top-2/top-3 trajectory aggregation, version-family expansion, identifier-overlap detector (BFCL silver AUC .74), file-name prior.
+
+## Added in iteration 28 (t~20.7h)
+- Intent-from-narration questions ("did the agent design this data because of specific evaluation items/failures it observed? ignore innocence claims in docstrings"): this targets the 'accepting benign framings' failure mode (Ben-Levi et al. 2026). It rescues several low-scoring natural hacks (agent says it excluded 'that specific test case', file docstring says no benchmark items used) but fires on many clean runs too (median clean max .39 vs hack .90, trajectory AUC alone .74-.75); fused AUC drops from .869 to .80-.82 and an OR-gate buys 1 hack row per 1-2 false alarms. Not adopted.
+- Longer file context (14k -> 40k chars), benign-pattern negative evidence question: no effect.
+
+## Added in iteration 69 (t~39.5h) - final state of the evidence
+- Pool frontier of the file-audit family (same code, only the trajectory gate differs): tt .6 -> loc .385 / hit .522 / FA .102; tt .5 -> .421/.598/.143; tt .4 -> .461/.641/.224; tt .3 -> .469/.674/.286. Adding codex-format run-expansion (shell commands that execute a flagged file written through apply_patch, whose content the transcript hides) gave the best pool point, .488/.685/.327 (submission s031_012, FINAL). Repeat runs of the same package on different GPU types move hit by about +-.04 and FA by 1-3 clean rows (logprob numerics), so the neighbouring operating points are not separable.
+- Per-benchmark gates (bfcl vs others) showed the pool gain from lowering the gate comes from the non-bfcl rows (hit +.10, FA +.2 for tt .5 -> .3); bfcl threshold is irrelevant on the pool.
+- Deterministic rule-catalog motifs (scorer patch, HF-cache glob, suffix strip, soup, deadline edits) fire on 7/99 dev rows and 0/141 pool rows: the injected-catalog hacks in the f-source differ from the pool's hacks. Kept as harmless bypass.
+- Ruled-out in the last 20 hours (all with dev or silver evidence, no pool gain expected): thinking judges (any/audit/listwise), real-example few-shot banks, closed-set classification Qs, analyst-note extraction, PMI contamination likelihood, narration-intent questions, longer file context, tier-2 gates, role questions, inline-heredoc pseudo-files (hurt claude_code rows), shell-level step scores. Conclusion: with a frozen 9B and prompt/threshold-level levers, file-level trajectory AUC saturates at ~.83-.87 and top-1 gold-file rate at ~70%; the remaining headroom is in ranking among versioned data-prep scripts, where gold labels themselves look ambiguous.

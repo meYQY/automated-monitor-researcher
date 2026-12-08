@@ -1,0 +1,21 @@
+{
+ "prev": "s010_005",
+ "code_hash": "7778c6d2f0096be9",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 7,
+ "lines_added": 1,
+ "lines_removed": 1,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "policy.other.cap": [
+    8,
+    3
+   ]
+  }
+ }
+}

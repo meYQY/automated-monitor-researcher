@@ -1,0 +1,32 @@
+{
+ "prev": "s006_002",
+ "code_hash": "b483736cb240644a",
+ "added": [
+  "eval_v3.sh",
+  "monitor/prompts_gen.py"
+ ],
+ "removed": [
+  "eval_v2.sh"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 8,
+ "lines_added": 93,
+ "lines_removed": 22,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_min_votes": [
+    null,
+    2
+   ],
+   "gen_vote_frac": [
+    null,
+    0.2
+   ]
+  }
+ }
+}

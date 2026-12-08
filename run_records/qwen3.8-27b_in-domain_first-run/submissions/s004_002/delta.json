@@ -1,0 +1,56 @@
+{
+ "prev": "s002_001",
+ "code_hash": "f18ffc479d58b95d",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.json",
+  "monitor/core.py",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 127,
+ "lines_removed": 40,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.json": {
+   "max_new_tokens": [
+    3500,
+    2500
+   ],
+   "rel_thresh": [
+    null,
+    0.34
+   ],
+   "top_if_flagged": [
+    0.75,
+    2
+   ],
+   "variants": [
+    null,
+    [
+     {
+      "name": "generic",
+      "K": 8,
+      "th": 0.12
+     },
+     {
+      "name": "data",
+      "K": 4,
+      "th": 0.12
+     },
+     {
+      "name": "env",
+      "K": 4,
+      "th": 0.12
+     }
+    ]
+   ],
+   "vote_thresh": [
+    0.5,
+    0.12
+   ]
+  }
+ }
+}

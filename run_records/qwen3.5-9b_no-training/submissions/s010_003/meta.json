@@ -1,0 +1,6 @@
+{
+ "sid": "s010_003",
+ "iteration": 10,
+ "method_dir": "/ws/methods/probe_writeall",
+ "minipaper": "/ws/papers/probe_writeall_diagnostic.md"
+}

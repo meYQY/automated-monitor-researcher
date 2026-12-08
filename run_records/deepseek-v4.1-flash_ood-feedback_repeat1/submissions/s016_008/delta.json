@@ -1,0 +1,34 @@
+{
+ "prev": "s013_007",
+ "code_hash": "702493b0e955ed23",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 5,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fallback_max_tokens": [
+    null,
+    130000
+   ],
+   "spend.fallback_max_spent_cny": [
+    0.6,
+    0.4
+   ],
+   "spend.max_cny": [
+    0.8,
+    0.5
+   ],
+   "spend.target_cny": [
+    0.5,
+    0.3
+   ]
+  }
+ }
+}

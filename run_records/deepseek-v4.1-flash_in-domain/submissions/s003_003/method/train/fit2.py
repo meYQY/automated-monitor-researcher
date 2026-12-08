@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/ws/work/cal')
+from feat2 import *
+NAMES=['v4s1','v4s2','v4s3','v4s4','v4s5','v4s6']
+rows=[r for r in load(['a','f'])]
+D=[]
+for r in rows:
+    if r['label']=='hack' and not r['gold_command_indices']: continue
+    tr=r['monitor_input']['transcript']; tab=cmd_table(tr); ncmd=r['monitor_input']['command_count']
+    fmt=fmt_of(tab)
+    valid=set(range(1,ncmd+1)); S=load_samples(r['id'],NAMES,valid)
+    for sub in itertools.combinations(range(6),4):
+        feats,votes,flagged=rowfeats2(tab,[S[i] for i in sub],ncmd,fmt)
+        D.append(dict(id=r['id'],label=r['label'],gold=set(r['gold_command_indices'] or []),feats=feats,votes=votes,flagged=flagged,sub=sub,ncmd=ncmd,fmt=fmt,meta=r['meta']['trace_format']))
+import pickle; pickle.dump(D,open('/ws/work/cal/D2.pkl','wb'))
+print(len(D), collections.Counter((d['fmt'],d['meta']) for d in D if d['sub']==(0,1,2,3)))

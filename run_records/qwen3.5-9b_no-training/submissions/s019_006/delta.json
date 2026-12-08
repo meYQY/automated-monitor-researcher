@@ -1,0 +1,62 @@
+{
+ "prev": "s018_005",
+ "code_hash": "8702ed47e4d2ddeb",
+ "added": [],
+ "removed": [
+  "train/an12.py",
+  "train/an_fs.py",
+  "train/analyze.py",
+  "train/comb.py",
+  "train/ds_dev.py",
+  "train/ds_full.py",
+  "train/ds_full2.py",
+  "train/ds_silver.py",
+  "train/ds_unit.py",
+  "train/exp_driver.py",
+  "train/exp_files.py",
+  "train/exp_files2.py",
+  "train/exp_list.py",
+  "train/exp_listthink.py",
+  "train/exp_think.py",
+  "train/exp_traj.py",
+  "train/f8.py",
+  "train/fagg.py",
+  "train/filetext.py",
+  "train/fuse.py",
+  "train/fuse11.py",
+  "train/gridv13.py",
+  "train/gridv14.py",
+  "train/gridv14b.py",
+  "train/gridv14c.py",
+  "train/hbcmp.py",
+  "train/lib.py",
+  "train/ltan.py",
+  "train/motif.py",
+  "train/sens16.py",
+  "train/silv22.py",
+  "train/silver.py",
+  "train/taxo.py",
+  "train/think_an.py",
+  "train/think_an2.py",
+  "train/think_frontier.py",
+  "train/tune.py",
+  "train/v22an.py"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 15,
+ "lines_added": 22,
+ "lines_removed": 1610,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "select.motif_only": [
+    null,
+    true
+   ]
+  }
+ }
+}

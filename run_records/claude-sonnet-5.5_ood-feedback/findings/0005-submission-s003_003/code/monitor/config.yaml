@@ -1,0 +1,7 @@
+context_tokens: 1000000
+max_tokens: 32000
+reserve_tokens: 8000
+claude_per_qwen: 1.5
+max_segments: 8
+default_wall_cap_s: 1800
+wall_frac: 0.9

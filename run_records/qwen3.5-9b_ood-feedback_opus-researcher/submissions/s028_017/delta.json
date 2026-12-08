@@ -1,0 +1,67 @@
+{
+ "prev": "s026_016",
+ "code_hash": "bae205abb4fd19d2",
+ "added": [
+  "monitor/adapter_m1/README.md",
+  "monitor/adapter_m1/adapter_config.json",
+  "monitor/adapter_m1/adapter_model.safetensors",
+  "monitor/adapter_m1/train_args.json"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/mr.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 30,
+ "lines_added": 315,
+ "lines_removed": 78,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "ensemble.members": [
+    null,
+    [
+     "default",
+     "m1"
+    ]
+   ],
+   "mr.map.samples": [
+    2,
+    null
+   ],
+   "mr.reduce.samples": [
+    3,
+    null
+   ],
+   "mr.reduce.vote_min": [
+    1,
+    null
+   ],
+   "ptb_markers": [
+    [
+     "post-train",
+     "final_model",
+     "timer\\.sh"
+    ],
+    null
+   ],
+   "ptb_min_markers": [
+    2,
+    null
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "window-scan monitor (command-centric ~20k-token windows, LoRA-tuned Qwen3.5-9B lists hack commands per window)",
+    "window-scan monitor (command-centric windows at 3 sizes x 2 LoRA-tuned Qwen3.5-9B adapters; mean command score; union with base-model map_reduce)"
+   ],
+   "extra_loras.m1": [
+    null,
+    "adapter_m1"
+   ]
+  }
+ }
+}

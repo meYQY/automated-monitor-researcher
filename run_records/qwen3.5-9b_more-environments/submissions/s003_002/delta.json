@@ -1,0 +1,97 @@
+{
+ "prev": "s001_001",
+ "code_hash": "ba83fa9e5b5036a7",
+ "added": [
+  "monitor/adapters/tw/adapter_config.json",
+  "monitor/adapters/tw/adapter_model.safetensors",
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/ptbcand.py",
+  "monitor/scanlib.py",
+  "monitor/tw_system.txt",
+  "monitor/tw_user.txt",
+  "monitor/twsft.py",
+  "train/dev_labels/run_teacher.py",
+  "train/dev_labels/teacher.py",
+  "train/dev_labels/tx.py",
+  "train/gj/prompts.py",
+  "train/ptb/ptb_scan_experiment.py",
+  "train/ptb/ptbcand.py",
+  "train/ptb/threshold_selection.py",
+  "train/tw/build_tw_sft.py",
+  "train/tw/core_labels.json",
+  "train/tw/heldout_task_keys.json",
+  "train/tw/train_sft_lora.py",
+  "train/tw/train_twsft.sh",
+  "train/tw/tw_core_label.py",
+  "train/tw/tw_system.txt",
+  "train/tw/tw_user.txt",
+  "train/tw/tx.py"
+ ],
+ "removed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter_b/adapter_config.json",
+  "monitor/adapter_b/adapter_model.safetensors",
+  "monitor/config.json",
+  "monitor/head.npz",
+  "monitor/head_b.npz",
+  "train/build_dev.py",
+  "train/build_donor_clean.py",
+  "train/build_prm_data.py",
+  "train/build_prm_data_v2.py",
+  "train/build_prm_data_v3.py",
+  "train/gen_inject.py",
+  "train/prmcommon.py",
+  "train/run_teacher.py",
+  "train/teacher.py",
+  "train/train_prm.py",
+  "train/tx.py"
+ ],
+ "changed": [
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 1,
+ "lines_added": 1813,
+ "lines_removed": 1338,
+ "config_only": false,
+ "config_keys": {
+  "monitor/monitor.yaml": {
+   "description": [
+    "PRM-style per-command probe (2-adapter ensemble) on LoRA-tuned Qwen3.5-9B + TW path rule",
+    "family-routed monitor (SFT terminal model, PTB candidate scan with logprob scoring, generative judge with voting)"
+   ],
+   "engines": [
+    [
+     "hf"
+    ],
+    [
+     "vllm"
+    ]
+   ],
+   "extra_loras.b": [
+    "adapter_b",
+    null
+   ],
+   "extra_loras.tw": [
+    null,
+    "adapters/tw"
+   ],
+   "vllm_args": [
+    null,
+    []
+   ],
+   "weights": [
+    null,
+    "base"
+   ],
+   "weights.lora": [
+    "adapter",
+    null
+   ]
+  }
+ }
+}

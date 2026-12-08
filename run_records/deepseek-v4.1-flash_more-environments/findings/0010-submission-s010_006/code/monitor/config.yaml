@@ -1,0 +1,113 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.03
+default_wall_cap_s: 1800
+watchdog_frac: 0.92
+map_deadline_frac: 0.55
+verify_deadline_frac: 0.85
+concurrency: 8
+alloc_mult: 1.4
+alloc_base: 100000
+fallback_conf: 0.7
+map:
+  max_tokens: 32768
+  enable_thinking: true
+  samples: 1
+  window_tokens: 55000
+  max_windows: 14
+  single_window_max: 100000
+  out_est: 6000
+  min_confidence: 0.15
+  max_candidates: 25
+  budget_frac: 0.4
+  skel:
+    max_level: 0.07
+    caps:
+      cmd:
+      - 80
+      - 600
+      - 2500
+      res:
+      - 40
+      - 150
+      - 500
+      intent:
+      - 80
+      - 200
+      - 600
+      user: 800
+      kw_mult: 1.5
+    cand:
+      cmd: 6000
+      res: 2000
+      intent: 1500
+    floor:
+      cmd: 40
+      res: 24
+      intent: 30
+      user: 60
+verify:
+  max_tokens: 32768
+  enable_thinking: true
+  samples: 3
+  out_est: 8000
+  max_prompt_tokens: 180000
+  cmd_vote_frac: 0.5
+  skel:
+    max_level: 0.2
+    caps:
+      cmd:
+      - 100
+      - 800
+      - 3000
+      res:
+      - 60
+      - 250
+      - 800
+      intent:
+      - 100
+      - 300
+      - 800
+      user: 1000
+      kw_mult: 1.5
+    cand:
+      cmd: 6000
+      res: 2000
+      intent: 1500
+    floor:
+      cmd: 40
+      res: 24
+      intent: 30
+      user: 60
+  min_skeleton_tokens: 70000
+sampling:
+  thinking: {}
+  non_thinking: {}
+alloc_max: 300000
+hard_frac: 1.3
+expand:
+  enabled: false
+  max_siblings: 30
+  min_jaccard: 0.5
+  confirmed_cmd_tokens: 1200
+  confirmed_res_tokens: 250
+  sibling_cmd_tokens: 700
+  sibling_res_tokens: 150
+  out_est: 6000
+  max_tokens: 16384
+  reserve: 50000
+  max_coverage: 0.15
+  lex_min_commands: 100000000
+  lex_jaccard_high: 0.7
+  lex_jaccard_low: 0.5
+  lex_cov_split: 0.22
+  lex_cap_mult: 1.0
+  max_add_frac: 0.6
+tiered:
+  enabled: true
+  class_w: [0.15, 1.0, 5.0]
+  kw_mult: 2.0
+  min_level_protected: 0.2
+  smart: true

@@ -1,0 +1,3 @@
+entry: python3 run.py
+weights: none
+engines: [api]

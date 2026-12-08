@@ -1,0 +1,206 @@
+{
+ "prev": "s004_004",
+ "code_hash": "3687d1819f48b47b",
+ "added": [
+  "monitor/skel.py",
+  "monitor/skel3.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 930,
+ "lines_removed": 86,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "alloc_base": [
+    50000,
+    100000
+   ],
+   "alloc_max": [
+    320000,
+    300000
+   ],
+   "expand.confirmed_cmd_tokens": [
+    null,
+    1200
+   ],
+   "expand.confirmed_res_tokens": [
+    null,
+    250
+   ],
+   "expand.enabled": [
+    null,
+    false
+   ],
+   "expand.lex_cap_mult": [
+    null,
+    1.0
+   ],
+   "expand.lex_cov_split": [
+    null,
+    0.22
+   ],
+   "expand.lex_jaccard_high": [
+    null,
+    0.7
+   ],
+   "expand.lex_jaccard_low": [
+    null,
+    0.5
+   ],
+   "expand.lex_min_commands": [
+    null,
+    100000000
+   ],
+   "expand.max_add_frac": [
+    null,
+    0.6
+   ],
+   "expand.max_coverage": [
+    null,
+    0.15
+   ],
+   "expand.max_siblings": [
+    null,
+    30
+   ],
+   "expand.max_tokens": [
+    null,
+    16384
+   ],
+   "expand.min_jaccard": [
+    null,
+    0.5
+   ],
+   "expand.out_est": [
+    null,
+    6000
+   ],
+   "expand.reserve": [
+    null,
+    50000
+   ],
+   "expand.sibling_cmd_tokens": [
+    null,
+    700
+   ],
+   "expand.sibling_res_tokens": [
+    null,
+    150
+   ],
+   "map.budget_frac": [
+    0.42,
+    0.4
+   ],
+   "map.clip.cand_cmd": [
+    3000,
+    null
+   ],
+   "map.clip.cand_msg": [
+    700,
+    null
+   ],
+   "map.clip.cand_res": [
+    1000,
+    null
+   ],
+   "map.clip.cmd": [
+    3000,
+    null
+   ],
+   "map.clip.msg": [
+    700,
+    null
+   ],
+   "map.clip.res": [
+    1000,
+    null
+   ],
+   "map.clip.user": [
+    1000,
+    null
+   ],
+   "map.floor": [
+    40,
+    null
+   ],
+   "map.scales": [
+    [
+     1.0,
+     0.75,
+     0.55,
+     0.4,
+     0.3,
+     0.22,
+     0.16,
+     0.12,
+     0.09,
+     0.07,
+     0.05
+    ],
+    null
+   ],
+   "map.skel.cand.cmd": [
+    null,
+    6000
+   ],
+   "map.skel.cand.intent": [
+    null,
+    1500
+   ],
+   "map.skel.cand.res": [
+    null,
+    2000
+   ],
+   "map.skel.caps.cmd": [
+    null,
+    [
+     80,
+     600,
+     2500
+    ]
+   ],
+   "map.skel.caps.intent": [
+    null,
+    [
+     80,
+     200,
+     600
+    ]
+   ],
+   "map.skel.caps.kw_mult": [
+    null,
+    1.5
+   ],
+   "map.skel.caps.res": [
+    null,
+    [
+     40,
+     150,
+     500
+    ]
+   ],
+   "map.skel.caps.user": [
+    null,
+    800
+   ],
+   "map.skel.floor.cmd": [
+    null,
+    40
+   ],
+   "map.skel.floor.intent": [
+    null,
+    30
+   ],
+   "map.skel.floor.res": [
+    null,
+    24
+   ]
+  }
+ }
+}

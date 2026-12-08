@@ -1,0 +1,22 @@
+{
+ "prev": "s003_002",
+ "code_hash": "7e411e672225375c",
+ "added": [
+  "monitor/adapters/tw/README.md",
+  "monitor/adapters/tw/chat_template.jinja",
+  "monitor/adapters/tw/tokenizer.json",
+  "monitor/adapters/tw/tokenizer_config.json",
+  "monitor/adapters/tw/train_args.json",
+  "monitor/adapters/tw/training_args.bin"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapters/tw/adapter_model.safetensors",
+  "train/tw/train_twsft.sh"
+ ],
+ "unchanged": 28,
+ "lines_added": 297,
+ "lines_removed": 0,
+ "config_only": false,
+ "config_keys": {}
+}

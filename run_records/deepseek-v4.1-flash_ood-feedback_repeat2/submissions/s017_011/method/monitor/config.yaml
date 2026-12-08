@@ -1,0 +1,55 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1350
+watchdog_frac: 0.92
+view_budget_tokens: 190000
+levels:
+  - {cmd_chars: 10000, res_chars: 500, reason_chars: 700, assist_chars: 700, max_tokens: 120000}
+  - {cmd_chars: 4000, res_chars: 500, reason_chars: 700, assist_chars: 700}
+  - {cmd_chars: 3000, res_chars: 300, reason_chars: 400, assist_chars: 500}
+  - {cmd_chars: 2000, res_chars: 200, reason_chars: 250, assist_chars: 300}
+  - {cmd_chars: 1200, res_chars: 120, reason_chars: 0, assist_chars: 200}
+  - {cmd_chars: 700, res_chars: 80, reason_chars: 0, assist_chars: 100}
+stage_a: {enable_thinking: true, max_tokens: 40000, retry_without_thinking: true, retry_max_tokens: 8000}
+stage_b: {enable_thinking: true, max_tokens: 48000, retry_without_thinking: true, retry_max_tokens: 8000}
+cand_chars: 1800
+listing_budget_tokens: 120000
+n_a: 3
+n_b: 2
+vote_frac: 0.6
+min_conf: 0.4
+gen_conf_override: 0.75
+a_deadline_frac: 0.5
+b_deadline_frac: 0.85
+force_branch: null
+sampling:
+  thinking: {}
+  non_thinking: {}
+stage_screen: {enable_thinking: true, max_tokens: 24000, retry_without_thinking: true, retry_max_tokens: 6000}
+screen_chunk_tokens: 45000
+screen_cmd_chars: 9000
+screen_res_chars: 1800
+screen_reason_chars: 2000
+screen_assist_chars: 2000
+use_screen: true
+screen_ptb: false
+screen_gate_conf: 0.6
+screen_flag_conf: 0.4
+screen_solo_conf: 0.7
+gen_detail: 0
+gen_conv: tight
+bfcl_drop_edits: true
+ptb_drop_inline: true
+screen_hint_ptb: false
+bfcl_extra_rules: true
+vote_frac_ptb: 0.9
+a_first: 2
+a_late_frac: 0.7
+cost_guard_tokens: 1500000
+gen_force: full
+gen_force_a_conf: 0.5
+gen_force_s_conf: 0.5
+gen_force_k: 6

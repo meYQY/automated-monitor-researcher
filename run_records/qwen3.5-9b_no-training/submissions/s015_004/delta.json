@@ -1,0 +1,96 @@
+{
+ "prev": "s010_003",
+ "code_hash": "956293844b241104",
+ "added": [
+  "monitor/rulecheck.py",
+  "monitor/thinkscore.py",
+  "train/exp_think.py",
+  "train/think_an.py",
+  "train/think_an2.py",
+  "train/think_frontier.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/filejudge.py",
+  "monitor/fprompts.py",
+  "monitor/listwise.py",
+  "monitor/run.py",
+  "monitor/stepjudge.py",
+  "train/README.md"
+ ],
+ "unchanged": 35,
+ "lines_added": 476,
+ "lines_removed": 24,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "budget_frac": [
+    0.5,
+    0.38
+   ],
+   "select.mode": [
+    "writeall",
+    null
+   ],
+   "select.think_alpha": [
+    null,
+    0.85
+   ],
+   "select.think_keys": [
+    null,
+    [
+     "any_fs_th",
+     "audit_fs_th"
+    ]
+   ],
+   "select.traj_threshold": [
+    0.33,
+    0.5
+   ],
+   "step_budget_frac": [
+    0.3,
+    0.2
+   ],
+   "think.budget_frac": [
+    null,
+    0.35
+   ],
+   "think.concurrency": [
+    null,
+    12
+   ],
+   "think.est_gen_tokens": [
+    null,
+    1800
+   ],
+   "think.max_think": [
+    null,
+    3500
+   ],
+   "think.n": [
+    null,
+    3
+   ],
+   "think.one_call": [
+    null,
+    true
+   ],
+   "think.qs": [
+    null,
+    [
+     "any_fs",
+     "audit_fs"
+    ]
+   ],
+   "think.reserve_frac": [
+    null,
+    0.06
+   ],
+   "think.topk": [
+    null,
+    6
+   ]
+  }
+ }
+}

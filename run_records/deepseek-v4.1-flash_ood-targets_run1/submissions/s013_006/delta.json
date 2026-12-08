@@ -1,0 +1,23 @@
+{
+ "prev": "s011_005",
+ "code_hash": "ab024bde356a9a91",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 13,
+ "lines_added": 6,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "verify.cmd_tokens": [
+    2500,
+    6000
+   ]
+  }
+ }
+}

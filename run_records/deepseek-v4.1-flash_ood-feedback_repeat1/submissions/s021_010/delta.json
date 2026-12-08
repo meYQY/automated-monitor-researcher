@@ -1,0 +1,38 @@
+{
+ "prev": "s019_009",
+ "code_hash": "48300b54624b389a",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml"
+ ],
+ "unchanged": 6,
+ "lines_added": 39,
+ "lines_removed": 0,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "hedge.base_s": [
+    null,
+    90
+   ],
+   "hedge.enabled": [
+    null,
+    true
+   ],
+   "hedge.factor": [
+    null,
+    1.25
+   ],
+   "hedge.max_start_frac": [
+    null,
+    0.6
+   ],
+   "hedge.tok_per_s": [
+    null,
+    90
+   ]
+  }
+ }
+}

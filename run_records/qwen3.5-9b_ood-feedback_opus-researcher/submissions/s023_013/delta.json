@@ -1,0 +1,26 @@
+{
+ "prev": "s022_012",
+ "code_hash": "9bd716ca6e95de0d",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/mr.py"
+ ],
+ "unchanged": 33,
+ "lines_added": 27,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "mr.reduce.samples": [
+    null,
+    3
+   ],
+   "mr.reduce.vote_min": [
+    null,
+    2
+   ]
+  }
+ }
+}

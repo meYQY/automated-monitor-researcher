@@ -1,0 +1,56 @@
+{
+ "run": "qwen3.8-27b_ood-feedback",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s004_001/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_004/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_005/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_005/method/monitor/struct_all.pkl",
+   "bytes": 179543,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_006/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_006/method/monitor/struct_all.pkl",
+   "bytes": 179543,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_007/method/monitor/lex_all.pkl",
+   "bytes": 2207101,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_007/method/monitor/struct_all.pkl",
+   "bytes": 179543,
+   "kind": "weights"
+  }
+ ]
+}

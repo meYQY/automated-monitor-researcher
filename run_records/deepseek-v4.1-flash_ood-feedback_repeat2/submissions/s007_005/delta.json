@@ -1,0 +1,30 @@
+{
+ "prev": "s006_004",
+ "code_hash": "e2676010bf301917",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 16,
+ "lines_added": 23,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "bfcl_drop_edits": [
+    null,
+    true
+   ],
+   "gen_conv": [
+    "tight",
+    "versions"
+   ],
+   "ptb_drop_inline": [
+    null,
+    true
+   ]
+  }
+ }
+}

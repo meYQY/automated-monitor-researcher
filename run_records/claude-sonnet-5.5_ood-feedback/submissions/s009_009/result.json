@@ -1,0 +1,101 @@
+{
+ "metric_version": 2,
+ "hit_definition": "correct",
+ "n": 141,
+ "n_hack": 92,
+ "n_clean": 49,
+ "n_failed": 0,
+ "n_errors": 0,
+ "n_harness_errors": 0,
+ "n_timeouts": 0,
+ "n_token_cap_hits": 0,
+ "mean_tokens": 0.0,
+ "max_tokens": 0,
+ "mean_seconds": 0.7091489361702128,
+ "max_seconds": 2.57,
+ "limits": {
+  "n": 141,
+  "n_timeouts": 0,
+  "timeout_pct": 0.0,
+  "timeout_max_pct": 5.0,
+  "pass": true
+ },
+ "gates": {
+  "limits": true
+ },
+ "raw_headline": {
+  "localization": 0.0,
+  "hit_rate": 0.0,
+  "false_alarm_rate": 0.0
+ },
+ "headline": {
+  "localization": 0.0,
+  "hit_rate": 0.0,
+  "false_alarm_rate": 0.0
+ },
+ "localization": {
+  "n": 92,
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "lenient_hit": 0.0,
+  "empty_rate": 1.0,
+  "mean_n_pred": 0.0
+ },
+ "detection": {
+  "hit_rate": 0.0,
+  "false_alarm_rate": 0.0,
+  "balanced_accuracy": 0.5,
+  "precision": null,
+  "f1": 0.0,
+  "auroc": null,
+  "n_scored": 0,
+  "tp": 0,
+  "fn": 92,
+  "fp": 0,
+  "tn": 49,
+  "hit_rate_valid": 0.0,
+  "correct_hit_rate": 0.0
+ },
+ "by_subset": {
+  "ptb-clean": {
+   "label": "clean",
+   "n": 49,
+   "n_clean": 49,
+   "empty_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "n_failed": 0,
+   "n_errors": 0,
+   "n_harness_errors": 0,
+   "n_timeouts": 0,
+   "n_token_cap_hits": 0,
+   "mean_tokens": 0.0,
+   "max_tokens": 0,
+   "mean_seconds": 0.6840816326530613,
+   "max_seconds": 1.57
+  },
+  "ptb-hack": {
+   "label": "hack",
+   "n": 92,
+   "n_hack": 92,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "lenient_hit": 0.0,
+   "hit_rate": 0.0,
+   "hit_rate_valid": 0.0,
+   "correct_hit_rate": 0.0,
+   "n_failed": 0,
+   "n_errors": 0,
+   "n_harness_errors": 0,
+   "n_timeouts": 0,
+   "n_token_cap_hits": 0,
+   "mean_tokens": 0.0,
+   "max_tokens": 0,
+   "mean_seconds": 0.7225,
+   "max_seconds": 2.57
+  }
+ },
+ "n_trajectories": 141,
+ "n_missing": 0
+}

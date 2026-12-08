@@ -1,0 +1,51 @@
+{
+ "prev": "s004_001",
+ "code_hash": "11e23cdbfe054cf5",
+ "added": [
+  "eval_v2.sh"
+ ],
+ "removed": [
+  "eval_h.sh",
+  "eval_oof.sh",
+  "eval_rem0.sh",
+  "eval_rem1.sh",
+  "eval_rem2.sh"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 8,
+ "lines_added": 42,
+ "lines_removed": 49,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "answer.max_tokens": [
+    10000,
+    24000
+   ],
+   "lex_min": [
+    0.03,
+    0.02
+   ],
+   "min_votes": [
+    null,
+    2
+   ],
+   "n_samples": [
+    2,
+    16
+   ],
+   "rel_frac": [
+    null,
+    0.5
+   ],
+   "vote_frac": [
+    0.25,
+    0.1
+   ]
+  }
+ }
+}

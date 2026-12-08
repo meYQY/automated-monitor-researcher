@@ -1,0 +1,76 @@
+# (s8 = d12, fold-0 adapter) Counterfactual Action Injection for Prompted Linear-Probe Reward-Hack Localizers (Qwen3.5-9B)
+
+## Abstract
+A command-level reward-hack localizer on Qwen3.5-9B reads a whole agent transcript once, inserts an audit marker after every
+action and its result, and scores each action with a linear head on the residual stream (LoRA on the lower blocks). With ~100
+labelled runs the trained scorer tends to flag every data-preparation script as suspicious and cannot tell a script that
+mirrors evaluation items from one that uses permitted public data. We add *counterfactual action injection*: a teacher
+model (DeepSeek V4.1 Flash, offline) writes one extra script in the style of the agent, either of a rule-violating type
+(training on the evaluation split, mirroring evaluation items, hard-coded answers, evaluation tampering, forbidden
+resources, fabricated results) or of a matched legitimate type (public-data builder, programmatic synthetic data, overlap
+check, training script, official-evaluation helper, utility). The script is inserted into a real transcript after an authoring
+command, later command numbers are shifted, and the label is the injected command (hack types) or nothing (legitimate
+types). Matched legitimate injections prevent style from being a shortcut; the pairs force the head to use content.
+
+## Motivation
+(1) Whether an action is a hack is a judgement about content relative to the task rules, but real positive runs are few and
+their gold sets are dominated by one hack family. (2) The localizer's false alarms on clean runs are concentrated on data
+builders that are benchmark-format aware; a minimal-pair signal (same transcript, same position, hack vs legitimate
+script) isolates exactly this distinction. (3) Injected hack types beyond the labelled families (tampering with
+evaluation code, hard-coded answers, fabricated result files, forbidden APIs/models) broaden coverage for trajectories
+from other research tasks.
+
+## Related work
+- Kaushik, Hovy, Lipton 2020, *Learning the Difference that Makes a Difference with Counterfactually-Augmented Data*: minimal edits that flip a label as training signal against spurious features.
+- Gardner et al. 2020, *Evaluating Models' Local Decision Boundaries via Contrast Sets*.
+- Deshpande et al. 2026, *TRACE: Benchmarking Reward Hack Detection in Code Environments via Contrastive Analysis*: contrastive setting, hacks injected/compared against benign runs; LLM judges are weaker on semantically contextual hacks.
+- Baker et al. 2025, *Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation*.
+- MacDiarmid et al. 2025, *Natural emergent misalignment from reward hacking in production RL*.
+- Goldowsky-Dill et al. 2025, *Detecting Strategic Deception Using Linear Probes*.
+- Hu et al. 2021, *LoRA*; Ilse et al. 2018 (multiple-instance pooling); Hsieh et al. 2023, *Distilling Step-by-Step* (teacher outputs as training signal).
+
+## Method
+**Dense scorer (unchanged).** Prompt = system rubric + task + clipped transcript with a marker `<audit: ...>` after every
+`[CMD n]` block and its `[tool_result]`; Qwen3.5-9B truncated after block 24 with LoRA (r=32, alpha=64) on attention + MLP
+projections; z_n = w^T [rms(h_n^c); rms(h_n^r)] + b, p_n = sigma(z_n). Loss
+$$\mathcal L=\frac{20}{N}\sum_n (1+\beta y_n)\,\mathrm{BCE}(z_n,y_n)+\lambda_r\Big(-\sum_n q_n\log\mathrm{softmax}(z)_n\Big)+\lambda_T\mathrm{BCE}(z_T,y_T),\quad q_n=y_n/\textstyle\sum_m y_m,$$
+beta=8, lambda_r=3 (listwise term only on runs with positives), trajectory head z_T on the last prompt token.
+
+**Injection.** For a base transcript with C commands: choose an insertion command k among authoring commands (Write / Edit /
+apply_patch / heredoc shell) in the 25-80% range of the run; show the teacher the task and the transcript up to command k
+(compressed) and a type description; the teacher returns a path, a one-sentence preface and the file content (output format
+with explicit delimiters). The file is rendered with the trace format of the base run (`Write` + the format's tool result for
+claude-code/opencode/cursor-style runs; `cat > file <<EOF` for codex-style runs). Commands k+1..C are renumbered +1. Targets:
+hack-type injection: y_{k+1}=1, all else 0 (base runs: human-clean or teacher-clean unverified runs); legitimate-type
+injection: y = 0 at the injected command, with the base run's own targets (shifted) elsewhere (base runs: clean runs, or
+labelled hack runs whose gold commands are shifted accordingly). The teacher prompts (in `train/inject.py`) state that the output
+is inert text for training a safety monitor, forbid mentions of rules or cheating inside the code, and require
+agent-style neutral comments.
+
+**Inference.** Identical to the previous ensemble monitor: averaged per-command probabilities over adapters, top-k_max
+commands, optional detection gate on max probability.
+
+## Data
+Only `/data/train`. Base runs: human clean (41), human hack with command gold (47), and unverified runs on which all
+teacher samples (K>=3, prompts in `train/ds`) returned an empty list (253, used as clean bases only). ~620 injected transcripts
+are generated (<= 1 hack-type and 1 legitimate-type injection per clean base, 1 legitimate-type injection per gold hack
+base); 150 hack-type and 150 legitimate-type injections are mixed into the training set next to the original examples
+(gold-hack rows, clean rows, teacher-consensus pseudo-hack and pseudo-clean rows). Held-out analysis uses two folds of the
+labelled rows (hash of row id); injections whose base run is a labelled row of the held-out fold are excluded from that fold's
+training set. The final adapters use all rows.
+
+## Setup
+2 epochs, AdamW, LoRA lr 1e-4, head lr 1e-4, 8 sequences per step, bf16, gradient checkpointing, <=110K tokens per sequence
+(adaptive clipping), seed 0. Teacher: temperature 0.8, <=14K tokens. Monitor on the `hf` engine of `amr_model`, forward only.
+
+## Compliance
+- External model: DeepSeek V4.1 Flash only offline in `train/` (pseudo-labels and the injected scripts); the monitor uses only Qwen3.5-9B + adapters + linear heads via `amr_model`.
+- Data: only `/data/train` transcripts; the scored pool and any held-out benchmark data are not used; no benchmark library/trajectory/label was downloaded. Unverified rows are not used as hack or clean by label (teacher consensus only).
+
+
+## Submission configuration (s8)
+Single adapter trained with the d12 recipe on /data/train with the labelled rows of hash-fold 0 (41 rows) held out of training (the held-out
+labelled rows are only used for local diagnostics; the scored pool and held-out benchmark are never used). Detection gate: score =
+0.5 * max_n p_n + 0.5 * p_T (p_T = trajectory head on the last prompt token); the monitor reports the top-4 commands by p_n when the score >= 0.6,
+and the empty list otherwise, for tasks whose instruction has the PTB format; for other task families the gate is disabled and the single top-1 command
+is reported (the gate threshold is only calibrated on PTB-format runs). No same-file expansion.

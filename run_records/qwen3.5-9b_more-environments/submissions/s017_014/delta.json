@@ -1,0 +1,26 @@
+{
+ "prev": "s015_013",
+ "code_hash": "d8a3ab49b7731a19",
+ "added": [
+  "train/dev_tools/build_dev_fa.py",
+  "train/dev_tools/final_thr.py",
+  "train/dev_tools/gj_contrib.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 71,
+ "lines_added": 83,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "genscan.frac": [
+    0.8,
+    0.6
+   ]
+  }
+ }
+}

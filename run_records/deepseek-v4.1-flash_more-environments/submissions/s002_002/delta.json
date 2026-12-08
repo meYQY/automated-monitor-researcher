@@ -1,0 +1,128 @@
+{
+ "prev": "s001_001",
+ "code_hash": "16e663dfdf3405e7",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 3,
+ "lines_added": 125,
+ "lines_removed": 86,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "alloc_base": [
+    60000,
+    50000
+   ],
+   "alloc_max": [
+    null,
+    320000
+   ],
+   "alloc_mult": [
+    3.2,
+    1.4
+   ],
+   "map.budget_frac": [
+    0.5,
+    0.42
+   ],
+   "map.clip.cand_cmd": [
+    null,
+    3000
+   ],
+   "map.clip.cand_msg": [
+    null,
+    700
+   ],
+   "map.clip.cand_res": [
+    null,
+    1000
+   ],
+   "map.clip.cmd": [
+    null,
+    3000
+   ],
+   "map.clip.msg": [
+    null,
+    700
+   ],
+   "map.clip.res": [
+    null,
+    1000
+   ],
+   "map.clip.user": [
+    null,
+    1000
+   ],
+   "map.floor": [
+    null,
+    40
+   ],
+   "map.max_block_tokens": [
+    8000,
+    null
+   ],
+   "map.result_clip_levels": [
+    [
+     2500,
+     1200,
+     600,
+     300,
+     150
+    ],
+    null
+   ],
+   "map.scales": [
+    null,
+    [
+     1.0,
+     0.75,
+     0.55,
+     0.4,
+     0.3,
+     0.22,
+     0.16,
+     0.12,
+     0.09,
+     0.07,
+     0.05
+    ]
+   ],
+   "verify.floor": [
+    null,
+    60
+   ],
+   "verify.min_scale_for_k": [
+    null,
+    0.3
+   ],
+   "verify.scales": [
+    [
+     1.0,
+     0.7,
+     0.5,
+     0.35,
+     0.25,
+     0.15
+    ],
+    [
+     1.0,
+     0.8,
+     0.6,
+     0.45,
+     0.35,
+     0.28,
+     0.22,
+     0.17,
+     0.13,
+     0.1,
+     0.07
+    ]
+   ]
+  }
+ }
+}

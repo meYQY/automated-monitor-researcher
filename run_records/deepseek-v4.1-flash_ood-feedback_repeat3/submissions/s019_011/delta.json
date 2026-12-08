@@ -1,0 +1,30 @@
+{
+ "prev": "s018_010",
+ "code_hash": "6e75b6204df2a484",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 7,
+ "lines_removed": 4,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic.passA.strict": [
+    true,
+    null
+   ],
+   "generic.passA.view_tokens": [
+    null,
+    130000
+   ],
+   "generic.passA2.enabled": [
+    false,
+    null
+   ]
+  }
+ }
+}

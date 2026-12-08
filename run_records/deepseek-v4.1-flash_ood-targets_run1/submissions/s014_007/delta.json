@@ -1,0 +1,42 @@
+{
+ "prev": "s013_006",
+ "code_hash": "5880e6d2ec30604f",
+ "added": [
+  "train/inj_an.py",
+  "train/inject.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/MANIFEST.md"
+ ],
+ "unchanged": 13,
+ "lines_added": 158,
+ "lines_removed": 7,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "condense.cmd_tokens": [
+    1500,
+    6000
+   ],
+   "condense.write_tokens": [
+    5000,
+    12000
+   ],
+   "max_task_tokens": [
+    8000,
+    20000
+   ],
+   "prune.edit_min_chars": [
+    null,
+    3000
+   ],
+   "prune.opencode_edits": [
+    null,
+    true
+   ]
+  }
+ }
+}

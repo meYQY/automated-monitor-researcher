@@ -1,0 +1,40 @@
+{
+ "prev": "s002_002",
+ "code_hash": "6e4eb57f0eeb3b40",
+ "added": [
+  "monitor/postproc.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/outline.py",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 1,
+ "lines_added": 192,
+ "lines_removed": 98,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "claude_per_qwen": [
+    1.4,
+    1.5
+   ],
+   "compress_limits": [
+    [
+     24000,
+     12000,
+     6000,
+     3000
+    ],
+    null
+   ],
+   "samples": [
+    1,
+    null
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "prev": "s005_005",
+ "code_hash": "bff47149f4c9ff27",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/postproc.py",
+  "monitor/prompts_generic.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 5,
+ "lines_added": 15,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "skip_ptb": [
+    null,
+    true
+   ]
+  }
+ }
+}

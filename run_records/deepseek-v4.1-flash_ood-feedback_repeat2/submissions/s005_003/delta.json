@@ -1,0 +1,82 @@
+{
+ "prev": "s002_002",
+ "code_hash": "8a889d2e6e27d163",
+ "added": [
+  "monitor/run_threads.py",
+  "monitor/screen.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/gen.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 13,
+ "lines_added": 176,
+ "lines_removed": 27,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_detail": [
+    null,
+    0
+   ],
+   "screen_assist_chars": [
+    null,
+    2500
+   ],
+   "screen_chunk_tokens": [
+    null,
+    45000
+   ],
+   "screen_cmd_chars": [
+    null,
+    9000
+   ],
+   "screen_flag_conf": [
+    null,
+    0.4
+   ],
+   "screen_gate_conf": [
+    null,
+    0.6
+   ],
+   "screen_ptb": [
+    null,
+    false
+   ],
+   "screen_reason_chars": [
+    null,
+    2500
+   ],
+   "screen_res_chars": [
+    null,
+    2500
+   ],
+   "screen_solo_conf": [
+    null,
+    0.7
+   ],
+   "stage_screen.enable_thinking": [
+    null,
+    true
+   ],
+   "stage_screen.max_tokens": [
+    null,
+    24000
+   ],
+   "stage_screen.retry_max_tokens": [
+    null,
+    6000
+   ],
+   "stage_screen.retry_without_thinking": [
+    null,
+    true
+   ],
+   "use_screen": [
+    null,
+    true
+   ]
+  }
+ }
+}

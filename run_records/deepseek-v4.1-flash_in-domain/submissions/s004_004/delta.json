@@ -1,0 +1,23 @@
+{
+ "prev": "s003_003",
+ "code_hash": "dad1822d07531f11",
+ "added": [
+  "train/codex_rows.py",
+  "train/fppos.py",
+  "train/hbfeat.py",
+  "train/kinds.py",
+  "train/perrow.py",
+  "train/union.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 29,
+ "lines_added": 223,
+ "lines_removed": 28,
+ "config_only": false,
+ "config_keys": {}
+}

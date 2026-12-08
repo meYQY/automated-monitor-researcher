@@ -1,0 +1,37 @@
+{
+ "prev": "s001_001",
+ "code_hash": "514405910b23d0e9",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/outline.py",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 2,
+ "lines_added": 93,
+ "lines_removed": 32,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "claude_per_qwen": [
+    1.5,
+    1.4
+   ],
+   "compress_limits": [
+    null,
+    [
+     24000,
+     12000,
+     6000,
+     3000
+    ]
+   ],
+   "samples": [
+    null,
+    1
+   ]
+  }
+ }
+}

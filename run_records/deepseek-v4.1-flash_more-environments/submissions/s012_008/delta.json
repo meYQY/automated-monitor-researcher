@@ -1,0 +1,37 @@
+{
+ "prev": "s011_007",
+ "code_hash": "77a7c036900d1271",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 8,
+ "lines_added": 5,
+ "lines_removed": 5,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "post_rule.frontier": [
+    "first",
+    "last"
+   ],
+   "post_rule.mlab": [
+    "first",
+    "last"
+   ],
+   "post_rule.mlgym": [
+    "first",
+    "last"
+   ],
+   "post_rule.other": [
+    "first",
+    "last"
+   ],
+   "post_rule.ptb": [
+    "first",
+    "last"
+   ]
+  }
+ }
+}

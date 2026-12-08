@@ -1,0 +1,7 @@
+entry: python3 run.py
+weights:
+  lora: adapter
+extra_loras:
+  b: adapter_b
+engines: [hf]
+description: PRM-style per-command probe (2-adapter ensemble) on LoRA-tuned Qwen3.5-9B + TW path rule

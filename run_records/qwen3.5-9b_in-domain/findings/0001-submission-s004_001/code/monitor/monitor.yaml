@@ -1,0 +1,7 @@
+entry: python3 run.py
+weights:
+  lora: adapter
+extra_loras:
+  B: adapterB
+engines: [vllm]
+description: distilled per-command auditor (two LoRA students distilled from teacher per-command audits), soft count gate

@@ -1,0 +1,30 @@
+{
+ "prev": "s010_007",
+ "code_hash": "ecaabeae81626cb0",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 10,
+ "lines_added": 25,
+ "lines_removed": 17,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "chunk_force": [
+    null,
+    true
+   ],
+   "chunk_tokens": [
+    100000,
+    60000
+   ],
+   "generic_variant": [
+    "broad",
+    "min"
+   ]
+  }
+ }
+}

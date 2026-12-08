@@ -1,0 +1,132 @@
+{
+ "prev": "s009_008",
+ "code_hash": "8b00ad44328828e7",
+ "added": [
+  "monitor/genscan.py",
+  "train/exp8/gen_inject.py",
+  "train/exp8/gen_long.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 53,
+ "lines_added": 554,
+ "lines_removed": 8,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "budget.enabled": [
+    null,
+    true
+   ],
+   "budget.est_out": [
+    null,
+    4500
+   ],
+   "budget.min_room_abs": [
+    null,
+    24000
+   ],
+   "budget.min_room_frac": [
+    null,
+    0.4
+   ],
+   "fam_cfg.generic.lenses": [
+    null,
+    true
+   ],
+   "fam_cfg.generic.min_votes": [
+    null,
+    2
+   ],
+   "fam_cfg.generic.n_samples": [
+    null,
+    8
+   ],
+   "fam_cfg.generic.prior": [
+    null,
+    true
+   ],
+   "fam_cfg.generic.verify": [
+    null,
+    true
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    1,
+    2
+   ],
+   "fam_cfg.mlgym.prior": [
+    "strong",
+    true
+   ],
+   "genscan.cmd_chars": [
+    null,
+    1800
+   ],
+   "genscan.frac": [
+    null,
+    0.8
+   ],
+   "genscan.gj_cap_frac": [
+    null,
+    0.8
+   ],
+   "genscan.k": [
+    null,
+    10
+   ],
+   "genscan.max_tokens": [
+    null,
+    9000
+   ],
+   "genscan.maxcand": [
+    null,
+    1500
+   ],
+   "genscan.per": [
+    null,
+    1100
+   ],
+   "genscan.res_chars": [
+    null,
+    600
+   ],
+   "genscan.scan_frac": [
+    null,
+    0.35
+   ],
+   "genscan.smin": [
+    null,
+    0.1
+   ],
+   "genscan.solo_thr": [
+    null,
+    0.9
+   ],
+   "genscan.votes": [
+    null,
+    5
+   ],
+   "genscan.workers": [
+    null,
+    32
+   ],
+   "route.frontier": [
+    "gj",
+    "gscan_gj"
+   ],
+   "route.generic": [
+    "gj",
+    "gscan_gj"
+   ],
+   "route.mlgym": [
+    "gj",
+    "gscan_gj"
+   ]
+  }
+ }
+}

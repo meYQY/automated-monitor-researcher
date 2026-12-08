@@ -1,0 +1,39 @@
+Bootstrap: docker
+From: vllm/vllm-openai:v0.32.0-x86_64-cu129
+
+%post
+    set -e
+    # Pin the vLLM image's inference stack. (nvidia-* cannot be pinned: the image ships nccl 2.30.7 while torch's
+    # metadata declares 2.29.7, so pip "repairs" it; we restore the image's version afterwards.)
+    NCCL=$(python3 -m pip show nvidia-nccl-cu12 | awk '/^Version/{print $2}')
+    python3 -m pip freeze | grep -v -E " @ |^-e " | grep -i -E "^(torch|vllm|transformers|triton|numpy|tokenizers|safetensors|huggingface.hub|flashinfer|xformers|accelerate)==" > /opt/constraints.txt
+    grep -i -E "^(torch|transformers|vllm|nvidia-nccl|torchcodec)==" /opt/constraints.txt || true
+    python3 -m pip install --no-cache-dir --break-system-packages -c /opt/constraints.txt \
+        "peft>=0.17" "trl>=0.24" "datasets>=3" scikit-learn scipy pandas pyarrow rank-bm25 pyyaml \
+        flash-linear-attention bitsandbytes einops sentencepiece matplotlib jsonlines tqdm
+    # Qwen3.5's linear-attention layers in HF transformers: fused conv kernels (else the slow torch fallback); built from
+    # source against the image's torch (cu129, sm_80 + sm_90). The post's runs used an older build of this image with the
+    # same kernels added as a layer (amr_conv1d_layer.def, then amr_label_layer.def): the same packages.
+    CAUSAL_CONV1D_FORCE_BUILD=TRUE TORCH_CUDA_ARCH_LIST="8.0;9.0" MAX_JOBS=16 \
+        python3 -m pip install --no-cache-dir --break-system-packages --no-build-isolation --no-deps "causal-conv1d==1.7.0"
+    # The cu129 image ships a torchcodec built against CUDA 13 (libnvrtc.so.13), and vLLM imports it for Qwen3.5's
+    # multimodal registry even with --language-model-only. PyPI's wheel is CUDA 13 too; use the CPU build.
+    TC=$(python3 -m pip show torchcodec | awk '/^Version/{print $2}' | cut -d+ -f1)
+    python3 -m pip install --no-cache-dir --break-system-packages --no-deps --force-reinstall \
+        --index-url https://download.pytorch.org/whl/cpu "torchcodec==$TC+cpu"
+    python3 -m pip install --no-cache-dir --break-system-packages --no-deps --force-reinstall "nvidia-nccl-cu12==$NCCL"
+    python3 -c "import torchcodec.decoders; print('torchcodec ok')"
+    python3 -c "import causal_conv1d; print('causal_conv1d', causal_conv1d.__version__)"
+    python3 -c "import peft, trl, datasets, sklearn, fla, torch, transformers, vllm; print('peft', peft.__version__, 'trl', trl.__version__, 'datasets', datasets.__version__, 'fla', fla.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'vllm', vllm.__version__)"
+    python3 -m pip list 2>/dev/null | grep -i -E "^(nvidia-nccl-cu12|torchcodec|fsspec) "
+    mkdir -p /opt/amr/lib /model /ws /monitor /run/amr
+
+%environment
+    export PYTHONPATH=/opt/amr/lib${PYTHONPATH:+:$PYTHONPATH}
+    export AMR_MODEL_PATH=/model
+    export HF_HUB_OFFLINE=1
+    export TOKENIZERS_PARALLELISM=false
+
+%labels
+    Name amr
+    Base vllm/vllm-openai:v0.32.0-x86_64-cu129

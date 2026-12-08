@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: v1 prompt-only Qwen3.8-27B, compressed transcript, K thinking samples, vote

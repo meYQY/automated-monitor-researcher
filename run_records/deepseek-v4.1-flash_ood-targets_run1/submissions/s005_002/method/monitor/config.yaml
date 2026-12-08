@@ -1,0 +1,38 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1800
+watchdog_frac: 0.9
+concurrency: 6
+n_samples: 1
+min_votes: 1
+min_confidence: 0.0
+chunk_tokens: 150000
+scan_deadline_s: 1300
+condense:
+  result_tokens: 700
+  cmd_tokens: 1500
+  write_tokens: 5000
+  prose_tokens: 1500
+scan:
+  enable_thinking: true
+  max_tokens: 32768
+  retry_without_thinking: false
+sampling:
+  thinking: {}
+  non_thinking: {}
+verify_deadline_s: 900
+verify:
+  enabled: true
+  enable_thinking: true
+  max_tokens: 24000
+  retry_without_thinking: false
+  lineage: true
+  max_clusters: 6
+  max_candidates: 40
+  cmd_tokens: 2500
+  result_tokens: 250
+  context_tokens: 500
+  min_confidence: 0.0

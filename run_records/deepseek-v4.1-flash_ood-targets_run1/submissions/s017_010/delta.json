@@ -1,0 +1,29 @@
+{
+ "prev": "s016_009",
+ "code_hash": "9bae2fff97c2ebff",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 12,
+ "lines_added": 3,
+ "lines_removed": 1,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic_overrides.adaptive.votes_for_3_generic": [
+    null,
+    2
+   ],
+   "generic_overrides.verify.enabled": [
+    null,
+    false
+   ],
+   "generic_overrides.verify.lineage": [
+    false,
+    null
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "prev": null,
+ "code_hash": "fdb8041f75520724",
+ "added": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "monitor/view.py",
+  "train/README.md",
+  "train/prompts_teacher_C.py",
+  "train/teacher_run.py"
+ ],
+ "removed": [],
+ "changed": [],
+ "unchanged": 0,
+ "lines_added": null,
+ "lines_removed": null,
+ "config_only": false,
+ "config_keys": {}
+}

@@ -1,0 +1,15 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 6000
+safety_frac: 0.02
+default_wall_cap_s: 1800
+watchdog_frac: 0.92
+max_view_tokens: 170000
+n_samples: 1
+vote_min: 1
+max_tokens: 32000
+expand: true
+sampling:
+  thinking: {}
+  non_thinking: {}

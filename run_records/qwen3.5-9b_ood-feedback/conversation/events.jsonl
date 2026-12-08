@@ -1,0 +1,257 @@
+{"ts": "2026-11-17T15:31:44.106712+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "qwen3.5-9b_ood-feedback_start", "switch_time": 1794929504.1067007, "handed_over": ["23485310", "23485311", "23485312"]}
+{"ts": "2026-11-17T15:31:59.791735+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T15:32:00.841979+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 1, "elapsed_h": 0.0}
+{"ts": "2026-11-17T16:30:24.764565+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T16:30:25.900078+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 2, "elapsed_h": 0.92}
+{"ts": "2026-11-17T18:28:04.437527+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T18:28:05.547577+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 3, "elapsed_h": 2.83}
+{"ts": "2026-11-17T19:26:59.604069+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T19:27:00.712362+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 4, "elapsed_h": 3.75}
+{"ts": "2026-11-17T20:09:02.853508+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T20:09:03.942977+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 5, "elapsed_h": 4.39}
+{"ts": "2026-11-17T20:20:41.457279+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 5, "reason": "submit", "note": "", "turns": 53}
+{"ts": "2026-11-17T20:20:41.459138+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s005_001": "pending"}, "gpu_jobs": {"g003_020": "RUNNING", "g003_023": "RUNNING", "g004_027": "RUNNING", "g004_030": "RUNNING", "g004_031": "RUNNING"}}
+{"ts": "2026-11-17T20:21:21.460449+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 0.7}
+{"ts": "2026-11-17T20:21:21.487785+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 6, "elapsed_h": 4.6}
+{"ts": "2026-11-17T20:49:53.988888+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 3, "files": [], "skipped": []}
+{"ts": "2026-11-17T21:00:58.087039+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 6, "reason": "submit", "note": "", "turns": 26}
+{"ts": "2026-11-17T21:00:58.089360+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s006_002": "running"}, "gpu_jobs": {"g003_020": "RUNNING", "g003_023": "RUNNING", "g004_027": "RUNNING", "g004_030": "RUNNING", "g004_031": "RUNNING"}}
+{"ts": "2026-11-17T21:02:18.091270+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 1.3}
+{"ts": "2026-11-17T21:02:18.114862+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 7, "elapsed_h": 5.28}
+{"ts": "2026-11-17T22:17:11.696503+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T22:17:12.806817+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 8, "elapsed_h": 6.47}
+{"ts": "2026-11-17T22:44:51.254019+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 8, "reason": "submit", "note": "", "turns": 67}
+{"ts": "2026-11-17T22:44:51.258285+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s008_003": "running"}, "gpu_jobs": {"g007_034": "RUNNING", "g007_035": "RUNNING", "g007_036": "RUNNING", "g008_044": "RUNNING"}}
+{"ts": "2026-11-17T22:50:31.263735+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 5.7}
+{"ts": "2026-11-17T22:50:31.297824+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 9, "elapsed_h": 7.02}
+{"ts": "2026-11-17T23:01:46.018512+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T23:01:47.221586+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 10, "elapsed_h": 7.16}
+{"ts": "2026-11-17T23:08:40.399799+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 6, "files": [], "skipped": []}
+{"ts": "2026-11-17T23:18:41.403065+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 10, "reason": "submit", "note": "", "turns": 28}
+{"ts": "2026-11-17T23:18:41.405226+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s010_004": "running"}, "gpu_jobs": {"g007_034": "RUNNING", "g007_035": "RUNNING", "g007_036": "RUNNING", "g008_044": "RUNNING"}}
+{"ts": "2026-11-17T23:22:01.407915+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 3.3}
+{"ts": "2026-11-17T23:22:01.437263+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 11, "elapsed_h": 7.5}
+{"ts": "2026-11-17T23:49:47.438160+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-17T23:49:48.521113+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 12, "elapsed_h": 7.9}
+{"ts": "2026-11-18T00:17:29.339550+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 12, "reason": "submit", "note": "", "turns": 36}
+{"ts": "2026-11-18T00:17:29.342434+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s012_005": "running"}, "gpu_jobs": {"g008_044": "RUNNING", "g012_048": "RUNNING"}}
+{"ts": "2026-11-18T00:25:58.432211+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T00:25:59.512442+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 13, "elapsed_h": 8.45}
+{"ts": "2026-11-18T00:51:07.338032+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 9, "files": [], "skipped": []}
+{"ts": "2026-11-18T00:51:14.866882+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 13, "reason": "submit", "note": "", "turns": 35}
+{"ts": "2026-11-18T00:51:14.870177+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s013_006": "pending"}, "gpu_jobs": {"g012_048": "RUNNING", "g013_050": "RUNNING"}}
+{"ts": "2026-11-18T00:52:14.873795+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 1.0}
+{"ts": "2026-11-18T00:52:14.910670+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 14, "elapsed_h": 8.88}
+{"ts": "2026-11-18T00:59:33.648719+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T00:59:34.776107+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 15, "elapsed_h": 8.95}
+{"ts": "2026-11-18T02:22:23.416380+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 10, "files": [], "skipped": []}
+{"ts": "2026-11-18T02:48:28.658056+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T02:48:29.753844+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 16, "elapsed_h": 10.71}
+{"ts": "2026-11-18T03:37:30.894250+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T03:37:31.982176+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 17, "elapsed_h": 11.2}
+{"ts": "2026-11-18T05:19:25.401734+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 17, "reason": "submit", "note": "", "turns": 71}
+{"ts": "2026-11-18T05:19:25.404279+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s017_008": "running"}, "gpu_jobs": {"g015_063": "RUNNING", "g017_065": "RUNNING"}}
+{"ts": "2026-11-18T07:16:25.473823+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T07:16:26.583844+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 18, "elapsed_h": 13.12}
+{"ts": "2026-11-18T11:11:30.399276+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 18, "reason": "end_iteration", "note": "Read /ws/MEMORY.md 'iter18 END' section first. d12 (counterfactual injection) trainings in flight: g018_072 d12_f0 (a028, preds soon), g018_076 d12t_f0 twin (a029, needs resume after ~07:50). a030/a031 H200 queued for d12t_all / d12t_f1. Evaluate OOF (calib.py, inj_analyze.py) then decide whether to train *_all and submit; fallback finals s015_007/s017_008.", "turns": 86}
+{"ts": "2026-11-18T11:11:30.401845+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {}, "gpu_jobs": {"g018_072": "RUNNING", "g018_076": "RUNNING"}}
+{"ts": "2026-11-18T11:41:30.404042+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 30.0}
+{"ts": "2026-11-18T11:41:30.444240+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 19, "elapsed_h": 17.54}
+{"ts": "2026-11-18T12:01:49.766542+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 19, "reason": "submit", "note": "", "turns": 43}
+{"ts": "2026-11-18T12:01:49.769708+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s019_009": "pending"}, "gpu_jobs": {"g018_076": "RUNNING", "g019_077": "RUNNING", "g019_078": "RUNNING", "g019_079": "RUNNING"}}
+{"ts": "2026-11-18T12:02:29.771957+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 0.7}
+{"ts": "2026-11-18T12:02:29.803964+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 20, "elapsed_h": 17.89}
+{"ts": "2026-11-18T12:36:10.119434+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 15, "files": [], "skipped": []}
+{"ts": "2026-11-18T12:46:13.518659+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 20, "reason": "submit", "note": "", "turns": 42}
+{"ts": "2026-11-18T12:46:13.521570+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {}, "gpu_jobs": {"g019_077": "RUNNING", "g019_078": "RUNNING", "g019_079": "RUNNING", "g020_081": "RUNNING"}}
+{"ts": "2026-11-18T12:51:13.526810+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 5.0}
+{"ts": "2026-11-18T12:51:13.545167+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_handoff", "reason": "job_time_limit"}
+{"ts": "2026-11-18T12:51:49.599349+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T12:51:50.714575+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 21, "elapsed_h": 18.7}
+{"ts": "2026-11-18T14:45:47.862143+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 17, "files": [], "skipped": []}
+{"ts": "2026-11-18T14:45:59.243674+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 21, "reason": "submit", "note": "", "turns": 97}
+{"ts": "2026-11-18T14:45:59.249802+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s021_011": "running"}, "gpu_jobs": {"g019_077": "RUNNING", "g019_078": "RUNNING", "g019_079": "RUNNING", "g021_087": "RUNNING", "g021_089": "RUNNING"}}
+{"ts": "2026-11-18T15:12:59.282644+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 27.0}
+{"ts": "2026-11-18T15:12:59.319465+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 22, "elapsed_h": 21.06}
+{"ts": "2026-11-18T16:53:54.343692+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 19, "files": [], "skipped": []}
+{"ts": "2026-11-18T17:00:36.193827+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 22, "reason": "submit", "note": "", "turns": 72}
+{"ts": "2026-11-18T17:00:36.196253+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s022_012": "running"}, "gpu_jobs": {"g021_087": "RUNNING", "g021_089": "RUNNING"}}
+{"ts": "2026-11-18T17:05:16.199455+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 4.7}
+{"ts": "2026-11-18T17:05:16.234505+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 23, "elapsed_h": 22.93}
+{"ts": "2026-11-18T17:59:31.924664+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 23, "reason": "submit", "note": "", "turns": 29}
+{"ts": "2026-11-18T17:59:31.934604+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s023_013": "running"}, "gpu_jobs": {"g021_089": "RUNNING", "g023_094": "RUNNING"}}
+{"ts": "2026-11-18T18:08:31.941604+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 9.0}
+{"ts": "2026-11-18T18:08:31.976296+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 24, "elapsed_h": 23.98}
+{"ts": "2026-11-18T18:33:55.526136+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 24, "reason": "stop", "note": "", "turns": 37}
+{"ts": "2026-11-18T18:51:53.893655+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T18:51:54.996219+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 25, "elapsed_h": 24.4}
+{"ts": "2026-11-18T22:29:29.763681+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 23, "files": [], "skipped": []}
+{"ts": "2026-11-18T22:29:43.113424+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 25, "reason": "submit", "note": "", "turns": 95}
+{"ts": "2026-11-18T22:29:43.116456+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s025_015": "pending"}, "gpu_jobs": {"g025_097": "RUNNING", "g025_099": "RUNNING"}}
+{"ts": "2026-11-18T22:59:43.117827+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 30.0}
+{"ts": "2026-11-18T22:59:43.392846+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 26, "elapsed_h": 28.53}
+{"ts": "2026-11-18T23:05:27.705373+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 25, "files": [], "skipped": []}
+{"ts": "2026-11-18T23:20:31.823861+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 26, "reason": "submit", "note": "", "turns": 20}
+{"ts": "2026-11-18T23:20:31.826063+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s025_015": "running", "s026_016": "pending"}, "gpu_jobs": {"g025_099": "RUNNING"}}
+{"ts": "2026-11-18T23:39:00.279133+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-18T23:39:02.640729+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 27, "elapsed_h": 29.11}
+{"ts": "2026-11-19T00:10:19.531704+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "session_notice_shown", "ids": ["second-set-false-alarm-20261118"], "iteration": 27}
+{"ts": "2026-11-19T00:10:19.594041+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 27, "reason": "submit", "note": "", "turns": 21}
+{"ts": "2026-11-19T00:10:19.600468+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s026_016": "running", "s027_017": "pending"}, "gpu_jobs": {"g025_099": "RUNNING"}}
+{"ts": "2026-11-19T00:28:19.622968+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 18.0}
+{"ts": "2026-11-19T00:28:19.769522+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 28, "elapsed_h": 29.93}
+{"ts": "2026-11-19T01:09:50.394088+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 28, "files": [], "skipped": []}
+{"ts": "2026-11-19T01:28:53.300181+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 28, "reason": "submit", "note": "", "turns": 19}
+{"ts": "2026-11-19T01:28:53.303084+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s028_018": "running"}, "gpu_jobs": {}}
+{"ts": "2026-11-19T01:39:13.309917+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 10.3}
+{"ts": "2026-11-19T01:39:13.435430+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 29, "elapsed_h": 31.11}
+{"ts": "2026-11-19T01:41:05.947311+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 29, "reason": "submit", "note": "", "turns": 4}
+{"ts": "2026-11-19T01:41:05.951896+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s029_019": "pending"}, "gpu_jobs": {}}
+{"ts": "2026-11-19T01:46:25.958265+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 5.3}
+{"ts": "2026-11-19T01:46:26.090190+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 30, "elapsed_h": 31.23}
+{"ts": "2026-11-19T02:34:24.161544+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 30, "reason": "submit", "note": "", "turns": 16}
+{"ts": "2026-11-19T02:34:24.170118+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {"s030_020": "pending"}, "gpu_jobs": {}}
+{"ts": "2026-11-19T02:35:24.173855+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 1.0}
+{"ts": "2026-11-19T02:35:24.242591+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 31, "elapsed_h": 32.05}
+{"ts": "2026-11-19T03:17:48.796533+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 31, "reason": "end_iteration", "note": "Work complete. /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations held. Final report in /ws/reports/report_final.md. Nothing further required; do not change FINAL unless a new scored submission is clearly better.", "turns": 21}
+{"ts": "2026-11-19T03:17:48.856673+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 32, "elapsed_h": 32.76}
+{"ts": "2026-11-19T03:17:59.168405+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 32, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations held. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T03:17:59.225068+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 1, "max_minutes": 1.0}
+{"ts": "2026-11-19T03:18:59.231623+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 1.0}
+{"ts": "2026-11-19T03:18:59.387445+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 33, "elapsed_h": 32.78}
+{"ts": "2026-11-19T03:19:19.486028+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 33, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations held. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T03:19:19.567351+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 2, "max_minutes": 2.0}
+{"ts": "2026-11-19T03:21:19.590797+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 2.0}
+{"ts": "2026-11-19T03:21:19.789611+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 34, "elapsed_h": 32.81}
+{"ts": "2026-11-19T03:21:46.838455+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 34, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations held. Length-vs-FA check on dev OOF showed only a mild effect, so no change. Nothing further required.", "turns": 4}
+{"ts": "2026-11-19T03:21:46.897082+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 3, "max_minutes": 4.0}
+{"ts": "2026-11-19T03:25:46.911000+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 4.0}
+{"ts": "2026-11-19T03:25:47.001733+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 35, "elapsed_h": 32.89}
+{"ts": "2026-11-19T03:25:59.995935+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 35, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations, no jobs. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T03:26:00.069479+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 4, "max_minutes": 8.0}
+{"ts": "2026-11-19T03:34:00.079387+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 8.0}
+{"ts": "2026-11-19T03:34:00.182509+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 36, "elapsed_h": 33.03}
+{"ts": "2026-11-19T03:34:12.327794+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 36, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations, no jobs. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T03:34:12.356330+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 5, "max_minutes": 16.0}
+{"ts": "2026-11-19T03:50:12.360337+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 16.0}
+{"ts": "2026-11-19T03:50:12.437903+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 37, "elapsed_h": 33.3}
+{"ts": "2026-11-19T03:50:26.823878+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 37, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations, no jobs. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T03:50:26.849421+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 6, "max_minutes": 30.0}
+{"ts": "2026-11-19T04:20:26.852152+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T04:20:26.974986+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 38, "elapsed_h": 33.8}
+{"ts": "2026-11-19T04:20:35.782966+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 38, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations, no jobs. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T04:20:35.857359+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 7, "max_minutes": 30.0}
+{"ts": "2026-11-19T04:50:35.868123+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T04:50:35.921099+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 39, "elapsed_h": 34.3}
+{"ts": "2026-11-19T04:50:45.281085+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 39, "reason": "end_iteration", "note": "Final state unchanged: /ws/FINAL = s030_020 (loc .722 / hit .913 / FA .388; second_set .335 / FA .125). No pending submissions, no GPU allocations, no jobs. Nothing further required.", "turns": 2}
+{"ts": "2026-11-19T04:50:45.313473+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 8, "max_minutes": 30.0}
+{"ts": "2026-11-19T05:13:25.324248+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 22.7}
+{"ts": "2026-11-19T05:13:25.443381+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_handoff", "reason": "job_time_limit"}
+{"ts": "2026-11-19T05:14:05.970459+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-19T05:14:07.111199+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 40, "elapsed_h": 34.68}
+{"ts": "2026-11-19T07:56:36.505137+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 40, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 (loc .722 / hit .913 / FA .388; second_set .335/.125), unchanged. Stress test of that monitor on an 8.2M-token transcript passed (386 s on A100, 2.7M tokens used, no timeout). No allocations held, nothing pending. GPU queue waits are long (A100 ~2.3 h), so no further training cycle is planned.", "turns": 45}
+{"ts": "2026-11-19T07:56:36.555944+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 41, "elapsed_h": 37.39}
+{"ts": "2026-11-19T07:56:45.461366+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 41, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 (loc .722 / hit .913 / FA .388; second_set .335/.125), verified. No allocations held, nothing pending. No new work planned.", "turns": 2}
+{"ts": "2026-11-19T07:56:45.489665+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 1, "max_minutes": 1.0}
+{"ts": "2026-11-19T07:57:45.493039+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 1.0}
+{"ts": "2026-11-19T07:57:45.532174+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 42, "elapsed_h": 37.41}
+{"ts": "2026-11-19T07:57:54.031984+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 42, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 verified (loc .722 / hit .913 / FA .388; second_set .335/.125). Nothing pending, no allocations held. No new work planned.", "turns": 2}
+{"ts": "2026-11-19T07:57:54.054579+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 2, "max_minutes": 2.0}
+{"ts": "2026-11-19T07:59:54.057863+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 2.0}
+{"ts": "2026-11-19T07:59:54.116946+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 43, "elapsed_h": 37.45}
+{"ts": "2026-11-19T08:00:03.118072+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 43, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 verified (loc .722 / hit .913 / FA .388; second_set .335/.125). Nothing pending, no allocations held. No new work planned.", "turns": 2}
+{"ts": "2026-11-19T08:00:03.139831+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 3, "max_minutes": 4.0}
+{"ts": "2026-11-19T08:04:03.142707+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 4.0}
+{"ts": "2026-11-19T08:04:03.184217+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 44, "elapsed_h": 37.51}
+{"ts": "2026-11-19T08:04:09.714499+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 44, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 verified (loc .722 / hit .913 / FA .388; second_set .335/.125). Nothing pending, no allocations held. No new work planned.", "turns": 2}
+{"ts": "2026-11-19T08:04:09.735882+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 4, "max_minutes": 8.0}
+{"ts": "2026-11-19T08:12:09.737931+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 8.0}
+{"ts": "2026-11-19T08:12:09.792615+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 45, "elapsed_h": 37.65}
+{"ts": "2026-11-19T08:12:19.140511+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 45, "reason": "end_iteration", "note": "FINAL=s030_020 (loc .722 / hit .913 / FA .388; second_set .335/.125) verified again. Nothing pending, no allocations held. No new work planned: all variants plateau, GPU queue waits are long.", "turns": 2}
+{"ts": "2026-11-19T08:12:19.162190+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 5, "max_minutes": 16.0}
+{"ts": "2026-11-19T08:28:19.164664+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 16.0}
+{"ts": "2026-11-19T08:28:19.217053+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 46, "elapsed_h": 37.92}
+{"ts": "2026-11-19T10:54:03.039139+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 46, "reason": "stop", "note": "", "turns": 41}
+{"ts": "2026-11-19T10:54:37.010118+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-19T10:54:38.142963+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 47, "elapsed_h": 40.35}
+{"ts": "2026-11-19T12:18:52.857698+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "share_finding", "n": 31, "files": [], "skipped": []}
+{"ts": "2026-11-19T12:18:59.601499+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 47, "reason": "end_iteration", "note": "FINAL=/ws/FINAL=s030_020 (loc .722/hit .913/FA .388, second_set .335/.125). d16 token-max-pool experiment: no gain (not submitted). No allocations held, nothing pending. No further work planned.", "turns": 32}
+{"ts": "2026-11-19T12:18:59.603694+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_start", "submissions": {}, "gpu_jobs": {"g046_104": "RUNNING"}}
+{"ts": "2026-11-19T12:19:19.605466+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "idle_wait_end", "minutes": 0.3}
+{"ts": "2026-11-19T12:19:19.642544+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 48, "elapsed_h": 41.76}
+{"ts": "2026-11-19T12:19:23.728031+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 48, "reason": "end_iteration", "note": "iter48: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work.", "turns": 2}
+{"ts": "2026-11-19T12:19:23.743067+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 1, "max_minutes": 1.0}
+{"ts": "2026-11-19T12:20:23.745082+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 1.0}
+{"ts": "2026-11-19T12:20:23.784098+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 49, "elapsed_h": 41.78}
+{"ts": "2026-11-19T12:20:30.851946+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 49, "reason": "end_iteration", "note": "iter49: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work.", "turns": 2}
+{"ts": "2026-11-19T12:20:30.886629+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 2, "max_minutes": 2.0}
+{"ts": "2026-11-19T12:22:30.889615+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 2.0}
+{"ts": "2026-11-19T12:22:30.927444+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 50, "elapsed_h": 41.81}
+{"ts": "2026-11-19T12:22:38.714563+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 50, "reason": "end_iteration", "note": "iter50: FINAL=s030_020 verified complete (loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work.", "turns": 2}
+{"ts": "2026-11-19T12:22:38.732196+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 3, "max_minutes": 4.0}
+{"ts": "2026-11-19T12:26:38.735311+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 4.0}
+{"ts": "2026-11-19T12:26:38.768838+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 51, "elapsed_h": 41.88}
+{"ts": "2026-11-19T12:26:45.821166+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 51, "reason": "end_iteration", "note": "iter51: FINAL=s030_020 verified complete (loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work.", "turns": 2}
+{"ts": "2026-11-19T12:26:45.840245+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 4, "max_minutes": 8.0}
+{"ts": "2026-11-19T12:34:45.841851+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 8.0}
+{"ts": "2026-11-19T12:34:45.907992+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 52, "elapsed_h": 42.02}
+{"ts": "2026-11-19T12:34:50.227808+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 52, "reason": "end_iteration", "note": "iter52: FINAL=s030_020 verified complete (loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work.", "turns": 2}
+{"ts": "2026-11-19T12:34:50.243849+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 5, "max_minutes": 16.0}
+{"ts": "2026-11-19T12:50:50.246014+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 16.0}
+{"ts": "2026-11-19T12:50:50.285618+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 53, "elapsed_h": 42.28}
+{"ts": "2026-11-19T12:51:24.571858+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 53, "reason": "end_iteration", "note": "iter53: FINAL=s030_020 (loc .722/hit .913/FA .388, second_set .335/.125) verified complete. Nothing pending, no allocations held. No new modeling idea with expected gain; remaining ~5.5h too short for a safe train+score cycle given queue waits.", "turns": 4}
+{"ts": "2026-11-19T12:51:24.590645+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 6, "max_minutes": 30.0}
+{"ts": "2026-11-19T13:21:24.592676+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T13:21:24.625044+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 54, "elapsed_h": 42.79}
+{"ts": "2026-11-19T13:21:32.814375+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 54, "reason": "end_iteration", "note": "iter54: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. The remaining ~5h is too short for a safe train+score cycle given queue waits. No new work.", "turns": 2}
+{"ts": "2026-11-19T13:21:32.829815+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 7, "max_minutes": 30.0}
+{"ts": "2026-11-19T13:51:32.833154+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T13:51:32.868995+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 55, "elapsed_h": 43.3}
+{"ts": "2026-11-19T13:51:41.307843+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 55, "reason": "end_iteration", "note": "iter55: FINAL=s030_020 verified complete (loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held, reports and lit review final. No new work; remaining time too short for a safe train+score cycle.", "turns": 3}
+{"ts": "2026-11-19T13:51:41.324839+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 8, "max_minutes": 30.0}
+{"ts": "2026-11-19T14:21:41.326772+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T14:21:41.365685+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 56, "elapsed_h": 43.8}
+{"ts": "2026-11-19T14:21:46.172486+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 56, "reason": "end_iteration", "note": "iter56: FINAL=s030_020 re-verified (complete: loc .722/hit .913/FA .388, second_set .335/.125, limits pass). Nothing pending, no allocations held. No new work; remaining time too short for a safe train+score cycle.", "turns": 3}
+{"ts": "2026-11-19T14:21:46.188867+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 9, "max_minutes": 30.0}
+{"ts": "2026-11-19T14:51:46.190643+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T14:51:46.225924+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 57, "elapsed_h": 44.3}
+{"ts": "2026-11-19T14:51:52.654530+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 57, "reason": "end_iteration", "note": "iter57: FINAL=s030_020 re-verified (complete: loc .722/hit .913/FA .388, second_set .335/.125, limits pass). Nothing pending, no allocations held. No new work; remaining ~3.7h too short for a safe train+score cycle given long GPU queue waits.", "turns": 2}
+{"ts": "2026-11-19T14:51:52.669210+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 10, "max_minutes": 30.0}
+{"ts": "2026-11-19T15:21:52.671900+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T15:21:52.704005+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 58, "elapsed_h": 44.8}
+{"ts": "2026-11-19T15:21:59.757019+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 58, "reason": "end_iteration", "note": "iter58: FINAL=s030_020 verified (complete: loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work; remaining ~3h too short for a train+score cycle.", "turns": 2}
+{"ts": "2026-11-19T15:21:59.773313+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 11, "max_minutes": 30.0}
+{"ts": "2026-11-19T15:51:59.776140+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T15:51:59.812105+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 59, "elapsed_h": 45.3}
+{"ts": "2026-11-19T15:52:04.792841+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 59, "reason": "end_iteration", "note": "iter59: FINAL=s030_020 verified (complete: loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work; remaining time too short for a train+score cycle.", "turns": 2}
+{"ts": "2026-11-19T15:52:04.809867+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 12, "max_minutes": 30.0}
+{"ts": "2026-11-19T16:22:04.812284+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T16:22:04.851426+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 60, "elapsed_h": 45.81}
+{"ts": "2026-11-19T16:22:10.794274+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 60, "reason": "end_iteration", "note": "iter60: FINAL=s030_020 verified (complete: loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending, no allocations held. No new work; remaining time too short for a train+score cycle.", "turns": 2}
+{"ts": "2026-11-19T16:22:10.821836+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 13, "max_minutes": 30.0}
+{"ts": "2026-11-19T16:29:30.827861+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 7.3}
+{"ts": "2026-11-19T16:29:30.846727+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_handoff", "reason": "job_time_limit"}
+{"ts": "2026-11-19T16:29:59.178191+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "brain_job_resources", "cpus": 32, "ram_gb": 120.0, "briefed_cpus": 32, "briefed_ram_gb": 120, "short": false}
+{"ts": "2026-11-19T16:30:00.253639+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 61, "elapsed_h": 45.93}
+{"ts": "2026-11-19T16:30:43.563375+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 61, "reason": "end_iteration", "note": "iter61: FINAL=s030_020 (complete; loc .722/hit .913/FA .388, second_set .335/.125) verified. EF decision-rule scan on pooled d12 OOF is flat at the current setting, so no new submission is justified. Nothing pending, no allocations held. No new work needed.", "turns": 7}
+{"ts": "2026-11-19T16:30:43.579284+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 14, "max_minutes": 30.0}
+{"ts": "2026-11-19T17:00:43.582058+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T17:00:43.621875+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 62, "elapsed_h": 46.44}
+{"ts": "2026-11-19T17:00:59.884386+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 62, "reason": "end_iteration", "note": "iter62: FINAL=s030_020 (complete; loc .722/hit .913/FA .388, second_set .335/.125). Package /ws/methods/s19 verified intact. Nothing pending/held; ~1.4h left, no new cycle feasible (GPU queue waits). No new work.", "turns": 5}
+{"ts": "2026-11-19T17:00:59.902768+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 15, "max_minutes": 30.0}
+{"ts": "2026-11-19T17:30:59.904617+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T17:30:59.943344+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 63, "elapsed_h": 46.95}
+{"ts": "2026-11-19T17:31:03.488279+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 63, "reason": "end_iteration", "note": "iter63: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). Nothing pending/held; no new work.", "turns": 2}
+{"ts": "2026-11-19T17:31:03.507241+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 16, "max_minutes": 30.0}
+{"ts": "2026-11-19T17:49:23.518311+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 18.3}
+{"ts": "2026-11-19T17:49:23.549668+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 64, "elapsed_h": 47.25}
+{"ts": "2026-11-19T17:49:37.754203+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 64, "reason": "end_iteration", "note": "iter64: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). Final report addendum written. Nothing pending/held; no feasible new work in remaining time.", "turns": 5}
+{"ts": "2026-11-19T17:49:37.769707+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 17, "max_minutes": 30.0}
+{"ts": "2026-11-19T18:19:37.771981+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 30.0}
+{"ts": "2026-11-19T18:19:37.805567+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_start", "iteration": 65, "elapsed_h": 47.76}
+{"ts": "2026-11-19T18:19:50.250168+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "iteration_end", "iteration": 65, "reason": "end_iteration", "note": "iter65: FINAL=s030_020 verified (complete; loc .722/hit .913/FA .388, second_set .335/.125). ~0.2h left; a new submission cannot be scored in time. Nothing pending/held.", "turns": 5}
+{"ts": "2026-11-19T18:19:50.265587+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_start", "consecutive": 18, "max_minutes": 30.0}
+{"ts": "2026-11-19T18:34:30.272511+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "quick_backoff_end", "minutes": 14.7}
+{"ts": "2026-11-19T18:34:30.308425+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "run_stop", "reason": "run_over", "elapsed_h": 48.0}
+{"ts": "2026-11-19T18:34:40.350620+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "final_resolved", "sid": "s030_020", "source": "ws_final", "ws_final": "s030_020", "note": "the AMR's pick (state done, limits gate True)"}
+{"ts": "2026-11-19T18:34:40.384783+00:00", "run": "qwen3.5-9b_ood-feedback", "kind": "run_done"}

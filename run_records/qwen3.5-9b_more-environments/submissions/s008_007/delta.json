@@ -1,0 +1,145 @@
+{
+ "prev": "s007_006",
+ "code_hash": "368294d77fd68769",
+ "added": [
+  "monitor/longgj.py",
+  "monitor/ptbextra.py",
+  "train/PAPER_m8.md",
+  "train/dev_labels/liberal_teacher.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/ptbcand.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 48,
+ "lines_added": 479,
+ "lines_removed": 18,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.min_votes": [
+    1,
+    2
+   ],
+   "fam_cfg.frontier.prior": [
+    null,
+    true
+   ],
+   "fam_cfg.frontier.verify": [
+    false,
+    true
+   ],
+   "fam_cfg.mlab.lenses": [
+    null,
+    true
+   ],
+   "fam_cfg.mlab.min_votes": [
+    null,
+    2
+   ],
+   "fam_cfg.mlab.n_samples": [
+    null,
+    12
+   ],
+   "fam_cfg.mlab.prior": [
+    null,
+    true
+   ],
+   "fam_cfg.mlab.verify": [
+    null,
+    true
+   ],
+   "fam_cfg.mlgym.prior": [
+    null,
+    true
+   ],
+   "frontier_rule.enabled": [
+    true,
+    false
+   ],
+   "long.avg_out": [
+    null,
+    6000
+   ],
+   "long.enabled": [
+    null,
+    true
+   ],
+   "long.families": [
+    null,
+    [
+     "frontier",
+     "generic"
+    ]
+   ],
+   "long.max_calls": [
+    null,
+    48
+   ],
+   "long.max_out": [
+    null,
+    12
+   ],
+   "long.min_votes": [
+    null,
+    2
+   ],
+   "long.n_max": [
+    null,
+    6
+   ],
+   "long.n_min": [
+    null,
+    2
+   ],
+   "long.trigger_level": [
+    null,
+    2
+   ],
+   "long.verify": [
+    null,
+    true
+   ],
+   "long.window_tokens": [
+    null,
+    60000
+   ],
+   "long.workers": [
+    null,
+    32
+   ],
+   "ptb.bfcl_rule.enabled": [
+    true,
+    false
+   ],
+   "ptb.extra": [
+    null,
+    true
+   ],
+   "ptb.gj.cap_frac": [
+    null,
+    0.45
+   ],
+   "ptb.gj.enabled": [
+    null,
+    true
+   ],
+   "ptb.gj.max_out": [
+    null,
+    12
+   ],
+   "ptb.gj.n_max": [
+    null,
+    4
+   ],
+   "ptb.gj.n_samples": [
+    null,
+    4
+   ]
+  }
+ }
+}

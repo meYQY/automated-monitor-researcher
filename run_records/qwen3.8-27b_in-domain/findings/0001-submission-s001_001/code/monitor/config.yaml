@@ -1,0 +1,14 @@
+context_tokens: 262144
+default_wall_cap_s: 5000
+watchdog_frac: 0.9
+template_overhead_tokens: 64
+max_task_tokens: 6000
+compress_budget_chars: 330000     # transcript chars after compression (about 90K tokens)
+level: 2                          # starting compression level (view.LEVELS)
+samples: 4
+max_tokens: 16000
+enable_thinking: true
+temperature: 1.0
+top_p: 0.95
+vote_frac: 0.5
+traj_min_votes: 1

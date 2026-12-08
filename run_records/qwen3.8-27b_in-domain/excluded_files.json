@@ -1,0 +1,146 @@
+{
+ "run": "qwen3.8-27b_in-domain",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_a/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_b/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_b/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_c/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_c/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s002_002/method/monitor/adapter_c/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_003/method/monitor/adapter_a/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_003/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_004/method/monitor/adapter_a/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_004/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_004/method/monitor/adapter_c/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_004/method/monitor/adapter_d/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_a/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_c/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_d/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_e/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_005/method/monitor/adapter_f/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_a/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_c/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_d/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_e/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_f/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_g/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_g/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s024_006/method/monitor/adapter_g/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  }
+ ]
+}

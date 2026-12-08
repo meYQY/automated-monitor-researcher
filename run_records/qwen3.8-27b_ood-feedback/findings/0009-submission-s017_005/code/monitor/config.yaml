@@ -1,0 +1,68 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+min_transcript_tokens: 2000
+max_task_tokens: 8000
+default_wall_cap_s: 1200
+watchdog_frac: 0.9
+truncation:
+  max_block_tokens: 32000
+  tool_result_clip_levels:
+  - 8000
+  - 2000
+  - 500
+  - 150
+  head_frac: 0.3
+answer:
+  enable_thinking: true
+  max_tokens: 24000
+  retry_without_thinking: true
+  retry_max_tokens: 1024
+sampling:
+  thinking:
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5
+  non_thinking:
+    temperature: 0.7
+    top_p: 0.9
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+n_samples: 16
+vote_frac: 0.1
+authoring_filter: true
+compact_levels:
+- - 3500
+  - 800
+  - 900
+- - 2500
+  - 500
+  - 600
+- - 1800
+  - 300
+  - 400
+- - 1000
+  - 150
+  - 300
+n_cand: 8
+extra_levels:
+- [700, 100, 200]
+- [400, 50, 120]
+- [250, 0, 80]
+fallback_k: 0
+lex_min: 0.02
+min_votes: 2
+rel_frac: 0.5
+force_path: null
+gen_min_votes: 2
+gen_vote_frac: 0.2
+gate_bypass: true
+bypass_auth_frac: 0.6
+bypass_eval_frac: 0.2
+gen_hints: none
+gen_prompt: gen
+run_filter: false
+bypass_mut_frac: 0.7

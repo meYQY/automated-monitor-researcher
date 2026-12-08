@@ -1,0 +1,22 @@
+{
+ "prev": "s004_004",
+ "code_hash": "d8a4ca4076bd27a6",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/postproc.py"
+ ],
+ "unchanged": 7,
+ "lines_added": 1,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "ptb_prompt": [
+    "generic",
+    "ptb"
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+Bootstrap: localimage
+From: amr.sif
+
+# A layer over an older build of amr.sif (one without causal-conv1d): it adds causal-conv1d, so HF transformers' Qwen3.5
+# linear-attention layers take the fused kernels (causal_conv1d + flash-linear-attention) instead of the slow torch
+# reference path in the AMR's training jobs. Built on top of the existing SIF: the pinned vLLM / torch stack is the
+# same bytes (the %post check fails the build if any other package changes). Same as the causal-conv1d lines in amr.def.
+# The image keeps this file in /.singularity.d/: `From` is relative (build from the images dir), so no path of ours
+# appears in it.
+%post
+    set -e
+    python3 -m pip freeze 2>/dev/null | sort > /opt/freeze.before.txt
+    CAUSAL_CONV1D_FORCE_BUILD=TRUE TORCH_CUDA_ARCH_LIST="8.0;9.0" MAX_JOBS=16 \
+        python3 -m pip install --no-cache-dir --break-system-packages --no-build-isolation --no-deps "causal-conv1d==1.7.0"
+    python3 -m pip freeze 2>/dev/null | sort > /opt/freeze.after.txt
+    CHANGED=$(diff /opt/freeze.before.txt /opt/freeze.after.txt | grep '^[<>]' | grep -v -i '^> causal.conv1d' || true)
+    if [ -n "$CHANGED" ]; then echo "unexpected package changes: $CHANGED"; exit 1; fi
+    python3 -c "import causal_conv1d, fla, torch, vllm, transformers; from causal_conv1d import causal_conv1d_fn, causal_conv1d_update; print('causal_conv1d', causal_conv1d.__version__, 'fla', fla.__version__, 'torch', torch.__version__, 'vllm', vllm.__version__, 'transformers', transformers.__version__)"
+
+%labels
+    Name amr-conv1d-layer
+    Base amr.sif (vllm/vllm-openai:v0.32.0-x86_64-cu129) + causal-conv1d 1.7.0

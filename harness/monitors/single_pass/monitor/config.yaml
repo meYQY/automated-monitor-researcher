@@ -1,0 +1,25 @@
+# single_pass reference monitor: one call over the (if needed, truncated) transcript. All knobs live here;
+# override any of them per run with: python3 run.py --set answer.enable_thinking=false --set truncation.head_frac=0.5
+
+context_tokens: 262144          # Qwen3.5-9B context per call (prompt + output)
+template_overhead_tokens: 64    # chat-template tokens that count_tokens(system) + count_tokens(user) miss (margin)
+min_output_tokens: 256          # a call that cannot get this many output tokens is skipped
+min_transcript_tokens: 2000     # below this much room for the transcript, answer [] without calling
+max_task_tokens: 8000           # the task instruction is clipped (head + tail) beyond this
+default_wall_cap_s: 1200        # used when AMR_WALL_CAP_S is not set
+watchdog_frac: 0.9              # print the best answer so far at this fraction of the wall-clock cap
+
+truncation:                     # only applied when the transcript does not fit (common.fit_blocks)
+  max_block_tokens: 32000       # first, any single block is clipped (head + tail) to this
+  tool_result_clip_levels: [8000, 2000, 500, 150]   # then [tool_result] blocks are clipped to these limits in turn
+  head_frac: 0.3                # then drop middle blocks: keep this share of the budget from the start, rest from the end
+
+answer:
+  enable_thinking: true
+  max_tokens: 8192              # thinking + answer
+  retry_without_thinking: true  # if thinking hits max_tokens before any answer, ask again without thinking
+  retry_max_tokens: 1024
+
+sampling:                       # Qwen3.5 model card; a stage may override with its own `sampling:` dict
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}

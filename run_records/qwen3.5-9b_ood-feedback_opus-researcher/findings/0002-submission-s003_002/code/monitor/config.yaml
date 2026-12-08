@@ -1,0 +1,37 @@
+# window-scan monitor
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 64
+max_task_tokens: 6000
+safety_frac: 0.03
+default_wall_cap_s: 1800
+watchdog_frac: 0.92
+deadline_frac: 0.85
+lora: default            # "default" = the package adapter (or base if weights: base); "none" = base model
+
+view:
+  cmd_tokens: 12000      # a [CMD n] block is clipped (head + tail) beyond this
+  result_tokens: 300     # its tool output
+  pre_tokens: 300        # agent reasoning/messages right before it
+  prov_tokens: 0         # cross-window provenance context per window (0 = off)
+  prov_cmd_tokens: 600   # per earlier command shown
+
+window:
+  tokens: 20000          # view tokens per call
+  passes: 1              # >1: extra passes with shifted window boundaries
+  concurrency: 8
+  enable_thinking: false
+  max_tokens: 512
+  score_nonempty: false
+  force_threshold: 0.2 # greedy empty but P(non-empty) >= this -> use the forced non-empty list
+  force_log_threshold: null  # only log the forced list (offline threshold sweeps)
+  sampling: {temperature: 0.0, top_p: 1.0, top_k: -1, presence_penalty: 0.0}
+
+min_votes: 1
+propagate_same_file: false   # add later writes/edits of a flagged file
+propagate_siblings: false    # ... and later Writes of versioned copies (x.py -> x_v2.py)
+nonempty_threshold: null
+
+sampling:
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}

@@ -1,0 +1,30 @@
+{
+ "prev": "s016_011",
+ "code_hash": "9dacfeffe2af69a5",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 10,
+ "lines_added": 74,
+ "lines_removed": 31,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "agree_samples": [
+    null,
+    1
+   ],
+   "generic_filter": [
+    true,
+    null
+   ],
+   "generic_filter_drop_mod": [
+    false,
+    null
+   ]
+  }
+ }
+}

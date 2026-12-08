@@ -1,0 +1,140 @@
+{
+ "prev": "s008_004",
+ "code_hash": "a30c185997841944",
+ "added": [
+  "monitor/adapter_e/adapter_config.json",
+  "monitor/adapter_e/adapter_model.safetensors",
+  "monitor/adapter_f/adapter_config.json",
+  "monitor/adapter_f/adapter_model.safetensors",
+  "train/build_data_cmds.sh"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapter_a/adapter_config.json",
+  "monitor/adapter_a/adapter_model.safetensors",
+  "monitor/adapter_c/adapter_config.json",
+  "monitor/adapter_c/adapter_model.safetensors",
+  "monitor/adapter_d/adapter_config.json",
+  "monitor/adapter_d/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 36,
+ "lines_added": 157,
+ "lines_removed": 35,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter_a/adapter_config.json": {
+   "target_modules": [
+    [
+     "q_proj",
+     "up_proj",
+     "o_proj",
+     "down_proj",
+     "gate_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    [
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "k_proj",
+     "down_proj"
+    ]
+   ]
+  },
+  "monitor/adapter_c/adapter_config.json": {
+   "target_modules": [
+    [
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "q_proj",
+     "o_proj",
+     "v_proj"
+    ],
+    [
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "gate_proj",
+     "down_proj",
+     "up_proj",
+     "k_proj"
+    ]
+   ]
+  },
+  "monitor/adapter_d/adapter_config.json": {
+   "target_modules": [
+    [
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "o_proj",
+     "k_proj",
+     "down_proj",
+     "q_proj"
+    ],
+    [
+     "v_proj",
+     "o_proj",
+     "down_proj",
+     "k_proj",
+     "q_proj",
+     "gate_proj",
+     "up_proj"
+    ]
+   ]
+  },
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     "default",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "default",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ]
+   ],
+   "readout_adapters": [
+    [
+     "default",
+     "b"
+    ],
+    [
+     "default",
+     "b",
+     "c",
+     "d"
+    ]
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v5 - ensemble of SFT LoRA adapters (dual-format for the stage-1 readout, plus write-up-format adapters in stage 2), long token-budget stage-1 view, cheaper stage-2 view, readout threshold plus pooled reasoning and direct votes",
+    "v5b - ensemble of 4 dual-format SFT LoRA adapters (stage-1 readout and stage-2 votes) plus 2 write-up-format adapters (stage-2 votes), long token-budget stage-1 view, cheaper stage-2 view, readout threshold plus pooled reasoning and direct votes"
+   ],
+   "extra_loras.e": [
+    null,
+    "adapter_e"
+   ],
+   "extra_loras.f": [
+    null,
+    "adapter_f"
+   ]
+  }
+ }
+}

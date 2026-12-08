@@ -1,0 +1,50 @@
+{
+ "prev": "s008_003",
+ "code_hash": "e6ff837daea5b4c2",
+ "added": [
+  "eval_v4.sh",
+  "monitor/prompts_gen2.py",
+  "monitor/runfilter.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 11,
+ "lines_added": 120,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "extra_levels": [
+    null,
+    [
+     [
+      700,
+      100,
+      200
+     ],
+     [
+      400,
+      50,
+      120
+     ],
+     [
+      250,
+      0,
+      80
+     ]
+    ]
+   ],
+   "gen_prompt": [
+    null,
+    "gen2"
+   ],
+   "run_filter": [
+    null,
+    true
+   ]
+  }
+ }
+}

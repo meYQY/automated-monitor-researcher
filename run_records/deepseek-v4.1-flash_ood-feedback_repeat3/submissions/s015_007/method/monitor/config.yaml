@@ -1,0 +1,94 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1800
+watchdog_frac: 0.9
+hedge_s: 480
+call_retries: 2
+passA:
+  n: 2
+  min_votes: 1
+  out_est: 11000
+  max_tokens: 30000
+  view_tokens: 100000
+  cap_frac: 0.6
+  levels:
+  - result: 500
+    cmd: 1200
+    author: 4000
+    msg: 600
+  - result: 300
+    cmd: 800
+    author: 4000
+    msg: 400
+  - result: 200
+    cmd: 500
+    author: 3000
+    msg: 300
+  - result: 120
+    cmd: 350
+    author: 2500
+    msg: 250
+  - result: 80
+    cmd: 250
+    author: 2000
+    msg: 200
+  - result: 50
+    cmd: 180
+    author: 1500
+    msg: 150
+  - result: 30
+    cmd: 120
+    author: 1000
+    msg: 100
+  - result: 20
+    cmd: 80
+    author: 600
+    msg: 60
+  brief: false
+passB:
+  n: 1
+  max_tokens: 30000
+  cap_frac: 0.35
+  batch_tokens: 70000
+  cmd_tokens: 6000
+  result_tokens: 150
+  min_vote_frac: 0.5
+  require_evidence: true
+  fallback_max: 8
+  cands: lineage
+  brief: true
+sampling:
+  thinking:
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5
+  non_thinking:
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5
+policy:
+  drop_shell_if_file_tool: true
+  run_fallback: true
+  levels:
+  - - 1
+    - 1
+  codex_levels:
+  - - 1
+    - 1
+budget_cny: 0.75
+budget_a_cny: 0.6
+b_est_cny: 0.07
+passA2:
+  enabled: true
+  gate:
+    min_count: 2
+    regex: "hand[- ]?(written|crafted|authored|made|curated|picked|coded)|handcraft|manually (written|crafted|authored|wrote)"
+  budget_cny: 0.9
+  hard_cny: 1.2

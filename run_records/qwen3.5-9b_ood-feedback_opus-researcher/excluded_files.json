@@ -1,0 +1,101 @@
+{
+ "run": "qwen3.5-9b_ood-feedback_opus-researcher",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s002_001/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s003_002/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_003/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_004/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s007_005/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s011_006/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 320924856,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_007/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_008/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s016_009/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_010/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s021_011/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s022_012/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_014/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_017/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_017/method/monitor/adapter_m1/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_018/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  }
+ ]
+}

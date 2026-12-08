@@ -1,0 +1,3 @@
+{"window_tokens": 56000, "traj_thresh": 0.6, "cmd_thresh": 0.4, "rel_frac": 0.5, "max_cmds": 40,
+ "tw_rule": true,
+ "models": [{"lora": "default", "head": "head.npz"}, {"lora": "b", "head": "head_b.npz"}]}

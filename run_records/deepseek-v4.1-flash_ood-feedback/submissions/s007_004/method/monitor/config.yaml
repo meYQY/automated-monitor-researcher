@@ -1,0 +1,25 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1800
+watchdog_frac: 0.9
+audit:
+  budget_tokens: 175000          # target size of the rendered transcript in one audit call
+  window_overlap_commands: 12
+  result_clip_chars: [4000, 2500, 1500, 800, 400, 200]
+  cmd_clip_chars: [24000, 24000, 16000, 12000, 8000, 5000]
+  text_clip_chars: [6000, 4000, 3000, 2000, 1200, 800]
+  max_tokens: 36000
+  retry_max_tokens: 90000
+  samples: 3
+  concurrency: 3
+  system: c
+vote:
+  min_votes: 1
+  frac: 0.67
+clean_results: true
+sampling:
+  thinking: {temperature: 1.0, top_p: 0.95}
+  non_thinking: {temperature: 0.7, top_p: 0.8}

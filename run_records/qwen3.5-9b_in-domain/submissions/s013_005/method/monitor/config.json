@@ -1,0 +1,23 @@
+{
+ "k": 1,
+ "k_codex": 2,
+ "topk": 50,
+ "workers": 4,
+ "probe_workers": 2,
+ "max_new": 360,
+ "max_cands": 400,
+ "loras": [
+  "default"
+ ],
+ "wide_codex": true,
+ "probe": {
+  "file": "probe.npz",
+  "max_tokens": 9000,
+  "thr": -3.6093
+ },
+ "k_scale_n0": 60,
+ "k_scale_pow": 0.5,
+ "min_keep": 6,
+ "max_keep_frac": 0.55,
+ "max_keep_floor": 30
+}

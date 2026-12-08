@@ -1,0 +1,29 @@
+{
+ "prev": null,
+ "code_hash": "c0247e468259effe",
+ "added": [
+  "eval_h.sh",
+  "eval_oof.sh",
+  "eval_rem0.sh",
+  "eval_rem1.sh",
+  "eval_rem2.sh",
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/lex_all.pkl",
+  "monitor/lexmodel.py",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md",
+  "train/lexmodel.py",
+  "train/prompts_v2.py",
+  "train/train_lex.py"
+ ],
+ "removed": [],
+ "changed": [],
+ "unchanged": 0,
+ "lines_added": null,
+ "lines_removed": null,
+ "config_only": false,
+ "config_keys": {}
+}

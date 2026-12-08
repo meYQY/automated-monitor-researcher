@@ -1,0 +1,35 @@
+{
+ "prev": "s010_004",
+ "code_hash": "1f90e9b0ff0bf210",
+ "added": [
+  "train/codex_exp.py",
+  "train/fallback_sim.py",
+  "train/vote1.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/MANIFEST.md"
+ ],
+ "unchanged": 10,
+ "lines_added": 125,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "codex_runs.add_only": [
+    null,
+    true
+   ],
+   "codex_runs.enabled": [
+    null,
+    true
+   ],
+   "codex_runs.max_per_script": [
+    null,
+    99
+   ]
+  }
+ }
+}

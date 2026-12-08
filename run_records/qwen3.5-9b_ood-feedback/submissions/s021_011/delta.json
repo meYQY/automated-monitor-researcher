@@ -1,0 +1,64 @@
+{
+ "prev": "s020_010",
+ "code_hash": "9a56e63c0b6432e2",
+ "added": [
+  "monitor/adapters/b/adapter_config.json",
+  "monitor/adapters/b/adapter_model.safetensors",
+  "monitor/heads/b.npz",
+  "train/d13/gen_edit.py",
+  "train/d13/inject_edit.py",
+  "train/d13/mat_edit.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/dense.py",
+  "monitor/monitor.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 27,
+ "lines_added": 425,
+ "lines_removed": 46,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0
+     }
+    ],
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 1.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 1.0
+     }
+    ]
+   ],
+   "tau_det": [
+    0.45,
+    0.6
+   ],
+   "tau_det_other": [
+    0.5,
+    null
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "extra_loras.b": [
+    null,
+    "adapters/b"
+   ]
+  }
+ }
+}

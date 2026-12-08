@@ -1,0 +1,22 @@
+{
+ "prev": "s021_010",
+ "code_hash": "9ba19f4a0e713cef",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 21,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "policy.ptb.tool_filter": [
+    null,
+    true
+   ]
+  }
+ }
+}

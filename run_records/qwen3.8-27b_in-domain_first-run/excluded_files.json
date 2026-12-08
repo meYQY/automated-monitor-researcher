@@ -1,0 +1,36 @@
+{
+ "run": "qwen3.8-27b_in-domain_first-run",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s006_003/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_003/method/monitor/adapter/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s006_003/method/monitor/adapter/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_005/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 637610624,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_005/method/monitor/adapter/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s010_005/method/monitor/adapter/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 1024
+default_wall_cap_s: 1500
+watchdog_frac: 0.92
+call_deadline_frac: 0.78      # stop waiting for model calls after this fraction of the wall cap
+safety_frac: 0.04             # keep this fraction of the token cap unused
+prompt_budget_tokens: 150000  # max (exact) tokens of one audit prompt text
+window_overlap_blocks: 6
+max_traj_tokens: 400000     # spend bound per trajectory (all audits of one window)
+k_samples: 2                  # independent audits per window
+max_tokens: 32000             # per audit call: reasoning + answer
+vote_min: 2                   # a command needs this many votes (of the audits that flagged anything)
+flag_min: 2                   # an audit window is flagged when at least this many audits return commands
+sampling:
+  thinking: {}
+  non_thinking: {}
+hedge_after_s: 540        # a call without answer after this many seconds is repeated once (hung request)
+extra_audits: 2           # more audits when a window is flagged by fewer than flag_min of its first audits (but by some)
+extra_min_left_s: 420
+closure: true
+traj_budget_tokens: 480000   # planned total tokens per trajectory (all audits); extras only run when they fit
+extra_budget_tokens: 800000   # audits that resolve an ambiguous window may use up to this many tokens per trajectory

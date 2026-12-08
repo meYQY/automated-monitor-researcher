@@ -1,0 +1,86 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.03
+default_wall_cap_s: 1800
+watchdog_frac: 0.92
+map_deadline_frac: 0.55
+verify_deadline_frac: 0.85
+concurrency: 8
+alloc_mult: 2.4
+alloc_base: 100000
+fallback_conf: 0.7
+map:
+  max_tokens: 32768
+  enable_thinking: true
+  samples: 1
+  window_tokens: 55000
+  max_windows: 14
+  single_window_max: 100000
+  out_est: 6000
+  min_confidence: 0.15
+  max_candidates: 25
+  budget_frac: 0.28
+  scales:
+  - 3.0
+  - 2.0
+  - 1.4
+  - 1.0
+  - 0.75
+  - 0.55
+  - 0.4
+  - 0.3
+  - 0.22
+  - 0.16
+  - 0.12
+  - 0.09
+  - 0.07
+  - 0.05
+  clip:
+    cmd: 3000
+    res: 1000
+    msg: 700
+    user: 1000
+    cand_cmd: 3000
+    cand_res: 1000
+    cand_msg: 700
+  floor: 40
+verify:
+  max_tokens: 32768
+  enable_thinking: true
+  samples: 5
+  out_est: 9000
+  max_prompt_tokens: 180000
+  cmd_vote_frac: 0.4
+  scales:
+  - 3.0
+  - 2.0
+  - 1.4
+  - 1.0
+  - 0.8
+  - 0.6
+  - 0.45
+  - 0.35
+  - 0.28
+  - 0.22
+  - 0.17
+  - 0.13
+  - 0.1
+  - 0.07
+  clip:
+    cmd: 1500
+    res: 250
+    msg: 600
+    user: 800
+    cand_cmd: 6000
+    cand_res: 2000
+    cand_msg: 1500
+  floor: 60
+  min_scale_for_k: 0.3
+  first_batch: 3
+  hack_vote_frac: 0.4
+sampling:
+  thinking: {}
+  non_thinking: {}
+alloc_max: 450000

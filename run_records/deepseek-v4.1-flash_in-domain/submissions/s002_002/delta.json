@@ -1,0 +1,64 @@
+{
+ "prev": "s001_001",
+ "code_hash": "155cb3523def4c59",
+ "added": [
+  "monitor/select_cmds.py",
+  "train/closure2.py",
+  "train/cv.py",
+  "train/feat.py",
+  "train/feat2.py",
+  "train/fit.py",
+  "train/fit2.py",
+  "train/rules.py",
+  "train/seq.py",
+  "train/single.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md",
+  "train/devrun.py",
+  "train/exp1.py"
+ ],
+ "unchanged": 12,
+ "lines_added": 559,
+ "lines_removed": 44,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "closure": [
+    null,
+    true
+   ],
+   "extra_audits": [
+    null,
+    2
+   ],
+   "extra_min_left_s": [
+    null,
+    420
+   ],
+   "hedge_after_s": [
+    null,
+    540
+   ],
+   "k_samples": [
+    4,
+    2
+   ],
+   "max_traj_tokens": [
+    520000,
+    400000
+   ],
+   "prompt_budget_tokens": [
+    212000,
+    150000
+   ],
+   "traj_budget_tokens": [
+    null,
+    480000
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "prev": "s011_006",
+ "code_hash": "6379f33f657f9207",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml"
+ ],
+ "unchanged": 29,
+ "lines_added": 14,
+ "lines_removed": 13,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "q_proj",
+     "o_proj",
+     "up_proj",
+     "in_proj_qkv",
+     "down_proj",
+     "k_proj",
+     "out_proj",
+     "v_proj",
+     "gate_proj",
+     "in_proj_z"
+    ],
+    [
+     "q_proj",
+     "v_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj",
+     "k_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "data": [
+    "/ws/data/sft/v5_all.jsonl",
+    "/ws/data/sft/v6_all.jsonl"
+   ],
+   "data_stats.n": [
+    1840,
+    3095
+   ],
+   "data_stats.pos": [
+    792,
+    1156
+   ],
+   "data_stats.tokens": [
+    33326204,
+    56781991
+   ],
+   "out": [
+    "/ws/ckpt/v5g_all/hf",
+    "/ws/ckpt/v6_all/hf"
+   ],
+   "target_modules": [
+    "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj",
+    "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+   ]
+  },
+  "monitor/config.yaml": {
+   "window.scale_threshold": [
+    null,
+    0.2
+   ]
+  }
+ }
+}

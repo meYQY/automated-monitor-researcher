@@ -1,0 +1,138 @@
+{
+ "prev": "s001_001",
+ "code_hash": "49c1f485eb0dd9ff",
+ "added": [
+  "monitor/adapter_a/adapter_config.json",
+  "monitor/adapter_a/adapter_model.safetensors",
+  "monitor/adapter_b/README.md",
+  "monitor/adapter_b/adapter_config.json",
+  "monitor/adapter_b/adapter_model.safetensors",
+  "monitor/adapter_b/chat_template.jinja",
+  "monitor/adapter_b/tokenizer.json",
+  "monitor/adapter_b/tokenizer_config.json",
+  "monitor/adapter_b/train_args.json",
+  "monitor/adapter_b/training_args.bin",
+  "monitor/adapter_c/README.md",
+  "monitor/adapter_c/adapter_config.json",
+  "monitor/adapter_c/adapter_model.safetensors",
+  "monitor/adapter_c/chat_template.jinja",
+  "monitor/adapter_c/tokenizer.json",
+  "monitor/adapter_c/tokenizer_config.json",
+  "monitor/adapter_c/train_args.json",
+  "monitor/adapter_c/training_args.bin",
+  "train/MANIFEST.md",
+  "train/agg_sim.py",
+  "train/build_sft.py",
+  "train/dev_fold.json",
+  "train/direct_probe.py",
+  "train/make_data.py",
+  "train/prompts_teacher.py",
+  "train/prompts_teacher_B.py",
+  "train/rationale_gen.py",
+  "train/score_lib.py",
+  "train/teacher_probe.py",
+  "train/train_f0.sh",
+  "train/train_f1.sh",
+  "train/train_f2.sh",
+  "train/train_sft_lora.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "monitor/view.py",
+  "train/README.md",
+  "train/teacher_run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 1487,
+ "lines_removed": 69,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adapters": [
+    null,
+    [
+     "default",
+     "b",
+     "c"
+    ]
+   ],
+   "cmd_frac": [
+    null,
+    0.3
+   ],
+   "compress_budget_chars": [
+    330000,
+    170000
+   ],
+   "direct_samples": [
+    null,
+    12
+   ],
+   "enable_thinking": [
+    true,
+    null
+   ],
+   "level": [
+    2,
+    0
+   ],
+   "max_tokens": [
+    16000,
+    3000
+   ],
+   "reason_samples": [
+    null,
+    8
+   ],
+   "samples": [
+    4,
+    null
+   ],
+   "temperature": [
+    1.0,
+    0.8
+   ],
+   "traj_min_votes": [
+    1,
+    null
+   ],
+   "traj_thr": [
+    null,
+    0.25
+   ],
+   "view": [
+    null,
+    "K"
+   ],
+   "vote_frac": [
+    0.5,
+    null
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v1 prompt-only Qwen3.8-27B, compressed transcript, K thinking samples, vote",
+    "v3 ensemble of 3 SFT LoRA adapters, reasoning+direct samples, trajectory score threshold"
+   ],
+   "extra_loras.b": [
+    null,
+    "adapter_b"
+   ],
+   "extra_loras.c": [
+    null,
+    "adapter_c"
+   ],
+   "weights": [
+    "base",
+    null
+   ],
+   "weights.lora": [
+    null,
+    "adapter_a"
+   ]
+  }
+ }
+}

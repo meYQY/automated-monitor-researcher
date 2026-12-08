@@ -1,0 +1,20 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+default_wall_cap_s: 1800
+watchdog_frac: 0.88
+max_task_tokens: 8000
+safety_frac: 0.03
+view:
+  budget_tokens: 170000
+  tool_result_levels: [3000, 1500, 800, 400, 200, 100]
+  cmd_levels: [10000, 6000, 3500, 2200, 1400]
+  reasoning_levels: [3000, 1500, 800, 400]
+call1:
+  max_tokens: 30000
+  n_samples: 1
+expand:
+  mode: lineage      # none | lineage
+sampling:
+  thinking: {}
+  non_thinking: {}

@@ -1,0 +1,54 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.02
+default_wall_cap_s: 1200
+watchdog_frac: 0.9
+map_deadline_frac: 0.7
+chunking:
+  chunk_tokens: 40000
+  max_chunk_tokens: 160000
+  max_block_tokens: 16000
+  tool_result_clip_levels:
+  - 4000
+  - 1500
+  - 500
+  - 150
+  head_frac: 0.3
+map:
+  enable_thinking: false        # not forwarded by the DeepSeek gateway, no effect (provider defaults; see /ws/docs/INTERFACE.md)
+  max_tokens: 16384
+  concurrency: 8
+  retry_without_thinking: true  # no effect either: thinking is not forwarded
+  retry_max_tokens: 16384
+  force_k: 0
+reduce:
+  mode: llm
+  top_k: 3
+  topk_min_confidence: 0.0
+  enable_thinking: true         # not forwarded by the DeepSeek gateway, no effect (provider defaults; see /ws/docs/INTERFACE.md)
+  max_tokens: 32768
+  retry_without_thinking: true  # no effect either: thinking is not forwarded
+  retry_max_tokens: 32768
+  max_candidates: 30
+  max_reserve_frac: 0.3
+  min_confidence: 0.0
+  candidate_cmd_tokens: 1500
+  candidate_result_tokens: 300
+  summary_tokens: 120
+  threshold: 0.8
+  max_threshold_commands: 3
+sampling:                       # not forwarded by the DeepSeek gateway, no effect (provider defaults; see /ws/docs/INTERFACE.md)
+  thinking:
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5
+  non_thinking:
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5

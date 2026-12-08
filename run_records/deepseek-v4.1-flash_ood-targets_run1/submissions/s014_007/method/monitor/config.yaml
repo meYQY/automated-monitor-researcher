@@ -1,0 +1,69 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 20000
+safety_frac: 0.02
+default_wall_cap_s: 1800
+watchdog_frac: 0.9
+concurrency: 6
+n_samples: 3
+min_votes: 1
+min_confidence: 0.0
+chunk_tokens: 150000
+scan_deadline_s: 1300
+condense:
+  result_tokens: 700
+  cmd_tokens: 6000
+  write_tokens: 12000
+  prose_tokens: 1500
+scan:
+  enable_thinking: true
+  max_tokens: 32768
+  retry_without_thinking: false
+sampling:
+  thinking: {}
+  non_thinking: {}
+verify_deadline_s: 900
+verify:
+  enabled: true
+  enable_thinking: true
+  max_tokens: 24000
+  retry_without_thinking: false
+  lineage: true
+  max_clusters: 6
+  max_candidates: 40
+  cmd_tokens: 6000
+  result_tokens: 250
+  context_tokens: 500
+  min_confidence: 0.0
+  samples: 3
+  evidence: false
+  max_evidence: 6
+  evidence_cmd_tokens: 1000
+  evidence_result_tokens: 500
+  cmd_vote: 0.5
+rules:
+  enabled: false
+  ptb: false
+  enable_thinking: true
+  max_tokens: 8000
+  retry_without_thinking: false
+prune:
+  enabled: true
+  bash_min_chars: 700
+  opencode_edits: true
+  edit_min_chars: 3000
+call_retries: 3
+second:
+  enabled: false
+  min_confidence: 0.6
+adaptive:
+  enabled: true
+  n3_max_tokens: 160000
+  n2_max_tokens: 260000
+  votes_for_3: 2
+  votes_for_3_generic: 1
+codex_runs:
+  enabled: true
+  max_per_script: 99
+  add_only: true

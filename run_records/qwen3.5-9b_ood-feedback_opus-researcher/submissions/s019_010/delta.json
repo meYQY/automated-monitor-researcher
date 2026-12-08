@@ -1,0 +1,99 @@
+{
+ "prev": "s016_009",
+ "code_hash": "39018db0d9054701",
+ "added": [
+  "train/cfg_w12k.yaml",
+  "train/cfg_w30k.yaml"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 27,
+ "lines_added": 106,
+ "lines_removed": 21,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "gate_proj",
+     "k_proj",
+     "down_proj",
+     "v_proj",
+     "o_proj",
+     "q_proj"
+    ],
+    [
+     "up_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "answer_weight": [
+    1.0,
+    null
+   ],
+   "data": [
+    "/ws/data/sft/v9_all.jsonl",
+    "/ws/data/sft/v5_all.jsonl"
+   ],
+   "data_stats.n": [
+    2623,
+    1840
+   ],
+   "data_stats.pos": [
+    1203,
+    792
+   ],
+   "data_stats.tokens": [
+    47207584,
+    33326204
+   ],
+   "out": [
+    "/ws/ckpt/v9_all/hf",
+    "/ws/ckpt/v5_all/hf"
+   ]
+  },
+  "monitor/config.yaml": {
+   "window.scale_offsets": [
+    null,
+    [
+     0,
+     0,
+     0,
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "window.scales": [
+    [
+     20000,
+     30000,
+     12000
+    ],
+    [
+     20000,
+     30000,
+     12000,
+     20000,
+     30000,
+     12000
+    ]
+   ]
+  }
+ }
+}

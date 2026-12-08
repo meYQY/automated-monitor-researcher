@@ -1,0 +1,108 @@
+{
+ "prev": "s021_011",
+ "code_hash": "512b5ea607371e95",
+ "added": [
+  "monitor/judge.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapters/a/adapter_config.json",
+  "monitor/adapters/a/adapter_model.safetensors",
+  "monitor/adapters/b/adapter_config.json",
+  "monitor/adapters/b/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/heads/a.npz",
+  "monitor/heads/b.npz",
+  "monitor/run.py"
+ ],
+ "unchanged": 29,
+ "lines_added": 132,
+ "lines_removed": 13,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapters/a/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "q_proj",
+     "gate_proj",
+     "down_proj"
+    ],
+    [
+     "down_proj",
+     "up_proj",
+     "v_proj",
+     "o_proj",
+     "q_proj",
+     "gate_proj",
+     "k_proj"
+    ]
+   ]
+  },
+  "monitor/adapters/b/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "gate_proj"
+    ],
+    [
+     "gate_proj",
+     "down_proj",
+     "o_proj",
+     "k_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ]
+   ]
+  },
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 1.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 1.0
+     }
+    ],
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     }
+    ]
+   ],
+   "tau_det": [
+    0.6,
+    0.45
+   ],
+   "w_traj": [
+    0.5,
+    0
+   ]
+  }
+ }
+}

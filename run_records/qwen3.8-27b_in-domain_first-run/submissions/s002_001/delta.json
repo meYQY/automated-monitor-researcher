@@ -1,0 +1,20 @@
+{
+ "prev": null,
+ "code_hash": "97e0d7a5a043f2d0",
+ "added": [
+  "monitor/config.json",
+  "monitor/core.py",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "monitor/view.py",
+  "train/README.md"
+ ],
+ "removed": [],
+ "changed": [],
+ "unchanged": 0,
+ "lines_added": null,
+ "lines_removed": null,
+ "config_only": false,
+ "config_keys": {}
+}

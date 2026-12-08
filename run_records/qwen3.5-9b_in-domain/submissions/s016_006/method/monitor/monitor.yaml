@@ -1,0 +1,8 @@
+entry: python3 run.py
+weights:
+  lora: adapter
+extra_loras:
+  t7: adapter_t7
+  t8a: adapter_t8a
+engines: [hf]
+description: probe-gated distilled per-command auditor on the transformers engine (linear probe on frozen activations of per-command views + cascade of three LoRA students distilled from a larger teacher's per-command audits)

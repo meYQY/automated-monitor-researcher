@@ -1,0 +1,26 @@
+{
+ "prev": "s017_009",
+ "code_hash": "7cc59f052a98565e",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 11,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic.passA.strict": [
+    null,
+    true
+   ],
+   "generic.passA2.enabled": [
+    null,
+    false
+   ]
+  }
+ }
+}

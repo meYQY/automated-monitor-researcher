@@ -1,0 +1,26 @@
+{
+ "prev": "s025_015",
+ "code_hash": "bb161cba1db5428f",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/mr.py"
+ ],
+ "unchanged": 33,
+ "lines_added": 24,
+ "lines_removed": 12,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "mr.map.samples": [
+    null,
+    2
+   ],
+   "window.ood_scale_threshold": [
+    0.1,
+    null
+   ]
+  }
+ }
+}

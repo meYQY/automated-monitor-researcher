@@ -1,0 +1,23 @@
+{
+ "prev": "s005_003",
+ "code_hash": "c26db1bf7e963aad",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts_gen.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 15,
+ "lines_added": 26,
+ "lines_removed": 1,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_conv": [
+    null,
+    "tight"
+   ]
+  }
+ }
+}

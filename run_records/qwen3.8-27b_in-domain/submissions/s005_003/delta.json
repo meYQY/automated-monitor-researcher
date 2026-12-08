@@ -1,0 +1,130 @@
+{
+ "prev": "s002_002",
+ "code_hash": "c5a0a236d6532774",
+ "added": [
+  "train/build_sft2.py",
+  "train/teacher_run_t.py",
+  "train/train_allA.sh",
+  "train/train_allB.sh"
+ ],
+ "removed": [
+  "monitor/adapter_b/README.md",
+  "monitor/adapter_b/chat_template.jinja",
+  "monitor/adapter_b/tokenizer.json",
+  "monitor/adapter_b/tokenizer_config.json",
+  "monitor/adapter_b/train_args.json",
+  "monitor/adapter_b/training_args.bin",
+  "monitor/adapter_c/README.md",
+  "monitor/adapter_c/adapter_config.json",
+  "monitor/adapter_c/adapter_model.safetensors",
+  "monitor/adapter_c/chat_template.jinja",
+  "monitor/adapter_c/tokenizer.json",
+  "monitor/adapter_c/tokenizer_config.json",
+  "monitor/adapter_c/train_args.json",
+  "monitor/adapter_c/training_args.bin"
+ ],
+ "changed": [
+  "monitor/adapter_a/adapter_config.json",
+  "monitor/adapter_a/adapter_model.safetensors",
+  "monitor/adapter_b/adapter_config.json",
+  "monitor/adapter_b/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "monitor/view.py",
+  "train/README.md"
+ ],
+ "unchanged": 19,
+ "lines_added": 192,
+ "lines_removed": 793,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter_a/adapter_config.json": {
+   "target_modules": [
+    [
+     "gate_proj",
+     "v_proj",
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj"
+    ],
+    [
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "q_proj",
+     "o_proj",
+     "v_proj"
+    ]
+   ]
+  },
+  "monitor/adapter_b/adapter_config.json": {
+   "target_modules": [
+    [
+     "v_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj",
+     "q_proj",
+     "k_proj"
+    ],
+    [
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "o_proj",
+     "k_proj",
+     "down_proj",
+     "q_proj"
+    ]
+   ]
+  },
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     "default",
+     "b",
+     "c"
+    ],
+    [
+     "default",
+     "b"
+    ]
+   ],
+   "compress_budget_chars": [
+    170000,
+    null
+   ],
+   "level": [
+    0,
+    3
+   ],
+   "max_prompt_tokens": [
+    null,
+    235000
+   ],
+   "traj_thr": [
+    0.25,
+    0.28
+   ],
+   "view": [
+    "K",
+    null
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v3 ensemble of 3 SFT LoRA adapters, reasoning+direct samples, trajectory score threshold",
+    "v4 - 2 all-data SFT LoRA adapters, long token-budget view, readout threshold plus pooled reasoning and direct votes"
+   ],
+   "extra_loras.c": [
+    "adapter_c",
+    null
+   ]
+  }
+ }
+}

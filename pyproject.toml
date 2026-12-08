@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]   # the SPDX license string and license-files need 77+
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automated-monitor-researcher"
+version = "0.1.0"
+description = "AMR harness: an automated researcher builds a reward-hacking monitor, submits it for isolated scoring, and is tested on held-out data."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Qiyang Yao" }, { name = "Xinpeng Wang" }]   # New York University
+dependencies = ["pyyaml>=6", "httpx"]   # httpx: the monitor libraries' HTTP client (amr_model)
+
+[project.urls]
+Repository = "https://github.com/meYQY/automated-monitor-researcher"
+Dataset = "https://huggingface.co/datasets/QiyangYao/amr-reward-hacking-trajectories"
+
+[project.optional-dependencies]
+# the AMR's agent loop and web tools (host side)
+brain = ["anthropic>=0.40", "requests", "huggingface_hub", "pypdf", "beautifulsoup4"]
+# inside the container image (harness/image/amr.def): vLLM, transformers, PEFT, TRL
+monitor = ["vllm", "transformers", "peft", "trl", "datasets"]
+test = ["pytest"]
+# data_tools/: the upstream downloads and converters (Parquet, zstd archives)
+data = ["requests", "pyarrow", "zstandard"]
+
+[tool.setuptools]
+# the in-container libraries; the driver, evaluator and scoring scripts run from the source tree
+package-dir = { "" = "harness/lib" }
+packages = ["amr_eval", "amr_model", "amr_render", "amr_sandbox", "amr_tools"]
+
+[tool.pytest.ini_options]
+# run ./run_tests.sh for every group (each group runs in its own process); plain `pytest` runs the driver tests
+testpaths = ["harness/driver/tests"]

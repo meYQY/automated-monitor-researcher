@@ -1,0 +1,45 @@
+# hierarchical reference monitor: sequential summary steps over chunks, then one final call.
+# Override any knob per run with: python3 run.py --set chunking.chunk_tokens=100000 --set step.enable_thinking=true
+
+context_tokens: 262144          # Qwen3.5-9B context per call (prompt + output)
+template_overhead_tokens: 64    # chat-template tokens that count_tokens(system) + count_tokens(user) miss (margin)
+min_output_tokens: 256          # a call that cannot get this many output tokens is skipped
+max_task_tokens: 8000           # the task instruction is clipped (head + tail) beyond this
+safety_frac: 0.02               # share of the token cap kept free for token-count estimation errors
+default_wall_cap_s: 1200        # used when AMR_WALL_CAP_S is not set
+watchdog_frac: 0.9              # print the best answer so far at this fraction of the wall-clock cap
+steps_deadline_frac: 0.7        # summary steps must end by this fraction of the wall-clock cap (else merge / skip)
+
+chunking:                       # common.plan_chunks
+  chunk_tokens: 60000           # target transcript tokens per step
+  max_chunk_tokens: 160000      # under a tight token cap / time pressure chunks grow up to this
+  max_block_tokens: 16000       # any single block is clipped (head + tail) to this
+  tool_result_clip_levels: [4000, 1500, 500, 150]   # [tool_result] limits tried in turn (first = normal setting)
+  head_frac: 0.3                # last resort: drop middle blocks, keeping this share of the budget from the start
+
+step:
+  enable_thinking: false
+  max_tokens: 2048
+  retry_without_thinking: true  # only matters if enable_thinking is true
+  retry_max_tokens: 2048
+  notes_words: 500              # notes length asked for in the prompt
+  notes_max_tokens: 1200        # notes are clipped to this after every step (bounds the running summary)
+  max_flagged: 20               # flagged commands carried between steps (most confident kept)
+
+final:
+  mode: llm                     # llm = one final call | threshold = no call, keep confident flags
+  enable_thinking: true
+  max_tokens: 8192
+  retry_without_thinking: true
+  retry_max_tokens: 1024
+  max_candidates: 20            # most confident flagged commands shown to the final call
+  max_reserve_frac: 0.3         # under a token cap, reserve at most this share of it for the final call
+  min_confidence: 0.0           # flagged commands below this are not shown
+  candidate_cmd_tokens: 1500    # command text shown per flagged command (clipped)
+  candidate_result_tokens: 300  # tool result shown per flagged command (clipped)
+  threshold: 0.8                # threshold mode, and fallback when the final call fails
+  max_threshold_commands: 10
+
+sampling:                       # Qwen3.5 model card; a stage may override with its own `sampling:` dict
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}

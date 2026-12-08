@@ -1,0 +1,48 @@
+{
+ "prev": "s008_007",
+ "code_hash": "2e510089b7dbb7ac",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 53,
+ "lines_added": 31,
+ "lines_removed": 7,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.min_votes": [
+    2,
+    1
+   ],
+   "fam_cfg.frontier.prior": [
+    true,
+    "strong"
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    2,
+    1
+   ],
+   "fam_cfg.mlgym.prior": [
+    true,
+    "strong"
+   ],
+   "fam_cfg.tw.n_samples": [
+    16,
+    24
+   ],
+   "ptb.gj.min_votes": [
+    null,
+    1
+   ],
+   "ptb.gj.prior": [
+    null,
+    "ptb"
+   ]
+  }
+ }
+}

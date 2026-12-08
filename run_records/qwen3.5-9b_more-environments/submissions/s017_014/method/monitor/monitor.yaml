@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: base
+extra_loras: {tw: adapters/tw}
+engines: [vllm]
+vllm_args: []
+description: family-routed monitor (SFT terminal model, PTB candidate scan with logprob scoring, generative judge with voting)

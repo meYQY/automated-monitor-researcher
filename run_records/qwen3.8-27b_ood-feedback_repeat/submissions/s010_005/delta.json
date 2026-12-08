@@ -1,0 +1,33 @@
+{
+ "prev": "s009_004",
+ "code_hash": "44f5d77389803658",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 14,
+ "lines_added": 14,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "decision.filter_after_union": [
+    null,
+    true
+   ],
+   "decision.non_ptb_filter": [
+    false,
+    true
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v7 - two pooled audit prompts (post-training specific + generic) x6 thinking votes per window, robust postfilter",
+    "v9 - two pooled audit prompts x6 thinking votes per window; task-adaptive (post-training vs other tasks); trace-family post-filter also for non-post-training tasks with known scaffold vocabularies"
+   ]
+  }
+ }
+}

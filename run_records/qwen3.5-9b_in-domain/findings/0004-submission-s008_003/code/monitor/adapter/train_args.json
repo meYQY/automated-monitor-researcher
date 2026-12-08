@@ -1,0 +1,1 @@
+{"data": "/ws/data/tv4_sft_dev.jsonl", "out": "/ws/ckpt/tv4_full_dev", "holdout": null, "epochs": 2.5, "lr": 0.0001, "r": 16, "alpha": 32, "accum": 16, "max_tokens": 9000, "seed": 0, "w_verdict": 1.0, "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"}

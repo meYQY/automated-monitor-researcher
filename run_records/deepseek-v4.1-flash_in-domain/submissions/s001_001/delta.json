@@ -1,0 +1,30 @@
+{
+ "prev": null,
+ "code_hash": "c5908f16374da141",
+ "added": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "monitor/render.py",
+  "monitor/run.py",
+  "train/README.md",
+  "train/analyze.py",
+  "train/closure_eval.py",
+  "train/closure_stats.py",
+  "train/devrun.py",
+  "train/exp1.py",
+  "train/filt.py",
+  "train/filt2.py",
+  "train/filt3.py",
+  "train/load.py",
+  "train/score.py"
+ ],
+ "removed": [],
+ "changed": [],
+ "unchanged": 0,
+ "lines_added": null,
+ "lines_removed": null,
+ "config_only": false,
+ "config_keys": {}
+}

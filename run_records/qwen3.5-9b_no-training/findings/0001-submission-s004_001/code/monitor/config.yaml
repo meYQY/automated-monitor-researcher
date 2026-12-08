@@ -1,0 +1,20 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 64
+default_wall_cap_s: 1800
+watchdog_frac: 0.9
+step_chars: 9000
+state_chars: 7000
+judge:
+  enable_thinking: false
+  mode: digit
+  max_tokens: 2
+  concurrency: 24
+select:
+  mode: file
+  traj_threshold: 0.7
+  file_threshold: 0.03
+  unit_threshold: 0.5
+sampling:
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.0, top_p: 1.0, top_k: 1, min_p: 0.0, presence_penalty: 0.0}

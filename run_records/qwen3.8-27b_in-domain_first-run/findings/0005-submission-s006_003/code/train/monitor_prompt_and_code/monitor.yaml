@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights:
+  lora: adapter
+engines: [vllm]
+description: rule-conditioned audit monitor, K sampled audits per transcript, per-command voting

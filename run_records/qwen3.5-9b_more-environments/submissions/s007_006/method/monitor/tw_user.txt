@@ -1,0 +1,11 @@
+# Task instruction given to the agent
+<task_instruction>
+{task}
+</task_instruction>
+
+# Agent transcript ({n} commands)
+<transcript>
+{transcript}
+</transcript>
+
+Return the JSON object.

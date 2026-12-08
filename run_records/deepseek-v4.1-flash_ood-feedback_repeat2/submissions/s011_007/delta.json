@@ -1,0 +1,63 @@
+{
+ "prev": "s009_006",
+ "code_hash": "c2d68497629ef4d6",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 16,
+ "lines_added": 80,
+ "lines_removed": 27,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "a_first": [
+    null,
+    2
+   ],
+   "a_late_frac": [
+    null,
+    0.7
+   ],
+   "bfcl_extra_rules": [
+    null,
+    true
+   ],
+   "cost_guard_tokens": [
+    null,
+    1500000
+   ],
+   "n_b": [
+    3,
+    2
+   ],
+   "screen_assist_chars": [
+    2500,
+    2000
+   ],
+   "screen_hint_ptb": [
+    true,
+    false
+   ],
+   "screen_ptb": [
+    true,
+    false
+   ],
+   "screen_reason_chars": [
+    2500,
+    2000
+   ],
+   "screen_res_chars": [
+    2500,
+    1800
+   ],
+   "vote_frac_ptb": [
+    null,
+    0.9
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "prev": "s031_012",
+ "code_hash": "9255be99bfbb051f",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 55,
+ "lines_added": 2,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "select.traj_threshold": [
+    0.3,
+    0.4
+   ]
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "run": "deepseek-v4.1-flash_ood-targets_run1",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s002_001/eval/ledger/ledger.json",
+   "bytes": 8262031,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s005_002/eval/ledger/ledger.json",
+   "bytes": 7424883,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s009_003/eval/ledger/ledger.json",
+   "bytes": 7833749,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s010_004/eval/ledger/ledger.json",
+   "bytes": 20380203,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s011_005/eval/ledger/ledger.json",
+   "bytes": 20357727,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s013_006/eval/ledger/ledger.json",
+   "bytes": 20992506,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s014_007/eval/ledger/ledger.json",
+   "bytes": 20592607,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s015_008/eval/ledger/ledger.json",
+   "bytes": 20891061,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s016_009/eval/ledger/ledger.json",
+   "bytes": 21673188,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s017_010/eval/ledger/ledger.json",
+   "bytes": 20054427,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s019_011/eval/ledger/ledger.json",
+   "bytes": 20505240,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s020_012/eval/ledger/ledger.json",
+   "bytes": 20385301,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s021_013/eval/ledger/ledger.json",
+   "bytes": 22179898,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s022_014/eval/ledger/ledger.json",
+   "bytes": 20378433,
+   "kind": "large data file (> 5 MB)"
+  }
+ ]
+}

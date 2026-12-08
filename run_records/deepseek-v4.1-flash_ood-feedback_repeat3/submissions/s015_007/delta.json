@@ -1,0 +1,30 @@
+{
+ "prev": "s014_006",
+ "code_hash": "0d8577c9bd926710",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 4,
+ "lines_added": 29,
+ "lines_removed": 11,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "passA2.gate.min_count": [
+    null,
+    2
+   ],
+   "passA2.gate.regex": [
+    null,
+    "hand[- ]?(written|crafted|authored|made|curated|picked|coded)|handcraft|manually (written|crafted|authored|wrote)"
+   ],
+   "policy.generic.include_runs": [
+    true,
+    null
+   ]
+  }
+ }
+}

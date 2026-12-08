@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: v2 - windowed compressed transcript, n-sample vote, family post-filter

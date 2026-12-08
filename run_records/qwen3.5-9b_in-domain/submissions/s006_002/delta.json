@@ -1,0 +1,88 @@
+{
+ "prev": "s004_001",
+ "code_hash": "4026029c4fe3fc03",
+ "added": [
+  "monitor/adapterA/adapter_config.json",
+  "monitor/adapterA/adapter_model.safetensors",
+  "train/build_tv_hn.py",
+  "train/build_tv_rat.py",
+  "train/data/tv_sft_dev.jsonl",
+  "train/data_gen/run_rat.py",
+  "train/tools/an_sc.py",
+  "train/tools/exp_test.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/config.json",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "train/README.md",
+  "train/train_tv.py",
+  "train/tv_eval.py"
+ ],
+ "unchanged": 28,
+ "lines_added": 254,
+ "lines_removed": 19,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "v_proj",
+     "gate_proj",
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj"
+    ],
+    [
+     "q_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj"
+    ]
+   ]
+  },
+  "monitor/config.json": {
+   "k": [
+    4,
+    3
+   ],
+   "k_codex": [
+    null,
+    5
+   ],
+   "loras": [
+    [
+     "default",
+     "B"
+    ],
+    [
+     "default",
+     "A",
+     "B"
+    ]
+   ],
+   "wide_codex": [
+    false,
+    true
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "distilled per-command auditor (two LoRA students distilled from teacher per-command audits), soft count gate",
+    "distilled per-command auditor, three LoRA students distilled from teacher per-command audits, soft count gate"
+   ],
+   "extra_loras.A": [
+    null,
+    "adapterA"
+   ]
+  }
+ }
+}

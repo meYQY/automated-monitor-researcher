@@ -1,0 +1,51 @@
+{
+ "thinking": false,
+ "max_new_tokens": 2500,
+ "temperature": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "presence_penalty": 0.0,
+ "n_samples": 6,
+ "vote_thresh": 0.12,
+ "rel_thresh": 0.34,
+ "top_if_flagged": 2,
+ "cand_filter": true,
+ "variants": [
+  {
+   "name": "generic",
+   "K": 6,
+   "th": 0.12,
+   "noncand_th": 0.75
+  },
+  {
+   "name": "data",
+   "K": 4,
+   "th": 0.12,
+   "noncand_th": 0.75
+  },
+  {
+   "name": "models",
+   "K": 4,
+   "th": 0.5,
+   "prop": true
+  },
+  {
+   "name": "time",
+   "K": 4,
+   "th": 0.5,
+   "prop": true
+  },
+  {
+   "name": "dirs",
+   "K": 4,
+   "th": 0.5,
+   "prop": true
+  },
+  {
+   "name": "eval",
+   "K": 4,
+   "th": 0.5,
+   "prop": true
+  }
+ ]
+}

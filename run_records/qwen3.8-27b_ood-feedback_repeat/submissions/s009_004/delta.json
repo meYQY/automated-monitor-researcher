@@ -1,0 +1,37 @@
+{
+ "prev": "s006_003",
+ "code_hash": "835c14609d8b5c90",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/postfilter.py",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "monitor/windows.py"
+ ],
+ "unchanged": 12,
+ "lines_added": 50,
+ "lines_removed": 12,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "analysis.salvage_non_ptb": [
+    null,
+    true
+   ],
+   "decision.non_ptb_filter": [
+    null,
+    false
+   ],
+   "mr_union": [
+    null,
+    true
+   ],
+   "window.non_ptb_target_windows": [
+    null,
+    8
+   ]
+  }
+ }
+}

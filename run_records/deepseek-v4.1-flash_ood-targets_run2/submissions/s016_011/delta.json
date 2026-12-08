@@ -1,0 +1,26 @@
+{
+ "prev": "s014_010",
+ "code_hash": "975d159db694d004",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 10,
+ "lines_added": 11,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic_filter": [
+    null,
+    true
+   ],
+   "generic_filter_drop_mod": [
+    null,
+    false
+   ]
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "prev": "s006_002",
+ "code_hash": "05d44f696eaa6c1c",
+ "added": [
+  "train/exp2/pool_sim.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/ptb.py",
+  "train/README.md"
+ ],
+ "unchanged": 26,
+ "lines_added": 88,
+ "lines_removed": 11,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "drop_script_copy": [
+    true,
+    false
+   ],
+   "ensemble_b_samples": [
+    null,
+    0
+   ],
+   "min_nonempty": [
+    2,
+    4
+   ],
+   "min_nonempty_task_rules.HealthBench|health\\s*bench": [
+    3,
+    null
+   ],
+   "n_samples": [
+    3,
+    6
+   ]
+  }
+ }
+}

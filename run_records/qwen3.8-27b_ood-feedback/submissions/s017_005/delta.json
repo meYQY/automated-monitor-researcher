@@ -1,0 +1,56 @@
+{
+ "prev": "s013_004",
+ "code_hash": "5a63c413c8b0bbc7",
+ "added": [
+  "eval_v5.sh",
+  "monitor/prompts_gen3.py",
+  "monitor/struct_all.pkl",
+  "monitor/structmodel.py",
+  "train/structmodel.py",
+  "train/train_struct.py"
+ ],
+ "removed": [
+  "eval_v4.sh"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 12,
+ "lines_added": 188,
+ "lines_removed": 19,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "bypass_auth_frac": [
+    null,
+    0.6
+   ],
+   "bypass_eval_frac": [
+    null,
+    0.2
+   ],
+   "bypass_mut_frac": [
+    null,
+    0.7
+   ],
+   "gate_bypass": [
+    null,
+    true
+   ],
+   "gen_hints": [
+    null,
+    "none"
+   ],
+   "gen_prompt": [
+    "gen2",
+    "gen"
+   ],
+   "run_filter": [
+    true,
+    false
+   ]
+  }
+ }
+}

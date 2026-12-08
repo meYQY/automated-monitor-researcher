@@ -1,0 +1,31 @@
+{
+ "data": "/ws/data/sft_f2b.jsonl",
+ "eval_data": null,
+ "out": "/ws/ckpt/sft_f2",
+ "model": "/model",
+ "enable_thinking": true,
+ "max_len": 56000,
+ "epochs": 1.0,
+ "max_steps": -1,
+ "lr": 0.0002,
+ "warmup": 3.0,
+ "batch_size": 1,
+ "grad_accum": 4,
+ "lora_r": 32,
+ "lora_alpha": 64,
+ "lora_dropout": 0.0,
+ "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+ "attn": "sdpa",
+ "dtype": "bfloat16",
+ "save_steps": 15,
+ "seed": 0,
+ "extra": "{}",
+ "dry_run": false,
+ "data_stats": {
+  "n": 136,
+  "dropped_too_long": 33,
+  "tokens_p50": 45503,
+  "tokens_max": 55681,
+  "target_tokens_mean": 299.69117647058823
+ }
+}

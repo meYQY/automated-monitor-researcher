@@ -1,0 +1,47 @@
+{
+ "prev": "s005_002",
+ "code_hash": "1e4f524014fbb2fd",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 5,
+ "lines_added": 87,
+ "lines_removed": 24,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "rules.enable_thinking": [
+    null,
+    true
+   ],
+   "rules.enabled": [
+    null,
+    true
+   ],
+   "rules.max_tokens": [
+    null,
+    8000
+   ],
+   "rules.ptb": [
+    null,
+    false
+   ],
+   "rules.retry_without_thinking": [
+    null,
+    false
+   ],
+   "verify.cmd_vote": [
+    null,
+    0.5
+   ],
+   "verify.samples": [
+    null,
+    1
+   ]
+  }
+ }
+}

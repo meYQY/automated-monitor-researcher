@@ -1,0 +1,140 @@
+"""Global-audit monitor: render the (clipped) whole transcript, ask DeepSeek to audit it against the task rules and
+name the commands that author the violations; sample K times and vote.
+
+    python3 run.py [--config FILE] [--set audit.samples=3 ...]  < {"task_instruction", "transcript"}
+"""
+from __future__ import annotations
+
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import TimeoutError as FuturesTimeout
+
+import prompts as P
+from common import T0, Block, Model, Output, ask, clip_text, cmd_numbers, fill, join_blocks, last_json_field, log, main, \
+    pack, parse_blocks, parse_command_numbers, total_tokens, units
+
+
+def clip_chars(text: str, limit: int, head_frac: float = 0.6) -> str:
+    if len(text) <= limit:
+        return text
+    head = int(limit * head_frac)
+    tail = limit - head
+    return f"{text[:head]}\n[... {len(text) - limit} chars omitted ...]\n{text[len(text) - tail:]}"
+
+
+def render_tier(blocks: list[Block], tier: int, cfg: dict, count) -> list[Block]:
+    a = cfg["audit"]
+    rl = a["result_clip_chars"][min(tier, len(a["result_clip_chars"]) - 1)]
+    cl = a["cmd_clip_chars"][min(tier, len(a["cmd_clip_chars"]) - 1)]
+    tl = a["text_clip_chars"][min(tier, len(a["text_clip_chars"]) - 1)]
+    out = []
+    for b in blocks:
+        lim = rl if b.kind == "tool_result" else cl if b.kind == "cmd" else tl
+        if len(b.text) <= lim:
+            out.append(b)
+        else:
+            t = clip_chars(b.text, lim, 0.65 if b.kind == "cmd" else 0.6)
+            out.append(Block(b.kind, t, b.n, count(t)))
+    return out
+
+
+def plan(blocks: list[Block], cfg: dict, count) -> tuple[list[list[Block]], dict]:
+    budget = int(cfg["audit"]["budget_tokens"])
+    n_tiers = len(cfg["audit"]["result_clip_chars"])
+    cur = blocks
+    for tier in range(n_tiers):
+        cur = render_tier(blocks, tier, cfg, count)
+        if total_tokens(cur) <= budget:
+            return [cur], {"tier": tier, "windows": 1, "tokens": total_tokens(cur)}
+    # still too long at the tightest tier: consecutive windows, each with a few commands of overlap
+    chunks = pack(cur, budget)
+    ov = int(cfg["audit"].get("window_overlap_commands", 0))
+    if ov and len(chunks) > 1:
+        for i in range(len(chunks) - 1, 0, -1):
+            prev = units(chunks[i - 1])
+            lead = [b for u in prev[-ov:] for b in u]
+            chunks[i] = lead + chunks[i]
+    return chunks, {"tier": n_tiers - 1, "windows": len(chunks), "tokens": sum(total_tokens(c) for c in chunks)}
+
+
+def parse_audit(text: str, valid: set[int]):
+    log("ANSWER:\n" + (text or "")[-3500:])
+    nums = parse_command_numbers(text, valid)
+    if nums is None:
+        return None
+    viol = last_json_field(text, "violations")
+    return nums, viol if isinstance(viol, list) else []
+
+
+def monitor(inp: dict, cfg: dict, model: Model, out: Output) -> list[int]:
+    blocks = parse_blocks(inp.get("transcript") or "", model.count)
+    n_cmd = sum(b.kind == "cmd" for b in blocks)
+    if n_cmd == 0:
+        return []
+    task = clip_text(inp.get("task_instruction") or "", cfg["max_task_tokens"], model.count)
+    a = cfg["audit"]
+    chunks, info = plan(blocks, cfg, model.count)
+    log(f"{len(blocks)} blocks, {n_cmd} commands; plan: {info}")
+    stage = {"enable_thinking": True, "max_tokens": int(a["max_tokens"]), "retry_without_thinking": True,
+             "retry_max_tokens": 8000}
+    K = int(a["samples"])
+    votes: list[list[int]] = []
+
+    def one_sample(k: int) -> list[int] | None:
+        found: list[int] = []
+        notes: list[str] = []
+        for i, ch in enumerate(chunks):
+            nums = cmd_numbers(ch)
+            if not nums:
+                continue
+            note = ""
+            if len(chunks) > 1:
+                note = f" -- part {i + 1} of {len(chunks)}, commands CMD {nums[0]} to CMD {nums[-1]}"
+                if notes:
+                    note += ("\n(Violations already identified in earlier parts of the run: " + " | ".join(notes)
+                             + ". If commands in this part re-write or continue them, report those too.)")
+            user = fill(P.AUDIT, task=task, part_note=note, n_commands=n_cmd, chunk=join_blocks(ch))
+            valid = set(nums)
+            res = ask(model, P.SYSTEM, user, stage, lambda t: parse_audit(t, valid), f"audit s{k} p{i + 1}/{len(chunks)}")
+            if res is None:
+                continue
+            found += res[0]
+            for v in res[1]:
+                if isinstance(v, dict) and v.get("summary"):
+                    notes.append(f"{str(v['summary'])[:200]} (commands {v.get('commands')})")
+        return sorted(set(found))
+
+    pool = ThreadPoolExecutor(max(1, min(K, int(a["concurrency"]))))
+    futs = {pool.submit(one_sample, k): k for k in range(K)}
+    deadline = T0 + cfg["wall_cap_s"] * 0.85
+    try:
+        for f in as_completed(futs, timeout=max(1.0, deadline - time.time())):
+            try:
+                r = f.result()
+            except Exception as e:  # noqa
+                log(f"sample failed: {e!r}")
+                continue
+            if r is not None:
+                votes.append(r)
+                out.best = aggregate(votes, cfg)
+    except FuturesTimeout:
+        log("deadline: using the samples finished so far")
+    pool.shutdown(wait=False, cancel_futures=True)
+    log("votes: " + " || ".join(str(v) for v in votes))
+    return aggregate(votes, cfg)
+
+
+def aggregate(votes: list[list[int]], cfg: dict) -> list[int]:
+    if not votes:
+        return []
+    need = min(int(cfg["vote"]["min_votes"]), len(votes))
+    cnt: dict[int, int] = {}
+    for v in votes:
+        for n in v:
+            cnt[n] = cnt.get(n, 0) + 1
+    return sorted(n for n, c in cnt.items() if c >= need)
+
+
+if __name__ == "__main__":
+    main(monitor, __file__)

@@ -1,0 +1,29 @@
+{
+ "prev": "s012_008",
+ "code_hash": "ecaabeae81626cb0",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 11,
+ "lines_added": 3,
+ "lines_removed": 3,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "chunk_force": [
+    true,
+    false
+   ],
+   "chunk_tokens": [
+    60000,
+    100000
+   ],
+   "generic_variant": [
+    "min",
+    "ref"
+   ]
+  }
+ }
+}

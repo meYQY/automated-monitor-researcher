@@ -1,0 +1,99 @@
+{
+ "prev": "s013_005",
+ "code_hash": "bdd2bce199da60c5",
+ "added": [
+  "monitor/adapter_t7/README.md",
+  "monitor/adapter_t7/adapter_config.json",
+  "monitor/adapter_t7/adapter_model.safetensors",
+  "monitor/adapter_t8a/adapter_config.json",
+  "monitor/adapter_t8a/adapter_model.safetensors",
+  "train/scripts/gpu_tv7b_full.sh",
+  "train/scripts/gpu_tv8a_full.sh",
+  "train/scripts/gpu_tv8b_full.sh",
+  "train/tools/ens3.py",
+  "train/tools/ens3u.py",
+  "train/tools/ens3uc.py",
+  "train/tv_eval_pad.py"
+ ],
+ "removed": [
+  "monitor/adapter/README.md"
+ ],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/config.json",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 42,
+ "lines_added": 572,
+ "lines_removed": 257,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "k_proj",
+     "v_proj",
+     "q_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "o_proj"
+    ],
+    [
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "gate_proj"
+    ]
+   ]
+  },
+  "monitor/config.json": {
+   "loras": [
+    [
+     "default"
+    ],
+    [
+     "default",
+     "t7",
+     "t8a"
+    ]
+   ],
+   "max_new": [
+    360,
+    300
+   ],
+   "pad_bucket": [
+    null,
+    2048
+   ],
+   "probe_workers": [
+    2,
+    6
+   ],
+   "workers": [
+    4,
+    2
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "probe-gated distilled per-command auditor on the transformers engine (linear probe on frozen activations of per-command views + LoRA student distilled from teacher audits)",
+    "probe-gated distilled per-command auditor on the transformers engine (linear probe on frozen activations of per-command views + cascade of three LoRA students distilled from a larger teacher's per-command audits)"
+   ],
+   "extra_loras.t7": [
+    null,
+    "adapter_t7"
+   ],
+   "extra_loras.t8a": [
+    null,
+    "adapter_t8a"
+   ]
+  }
+ }
+}

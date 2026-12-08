@@ -1,0 +1,32 @@
+{
+ "prev": "s001_001",
+ "code_hash": "4e035d98112f0d2c",
+ "added": [
+  "train/exp2/cmp_runs.py",
+  "train/exp2/overlap.py",
+  "train/exp2/sim.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/ptb.py",
+  "train/README.md"
+ ],
+ "unchanged": 23,
+ "lines_added": 132,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "drop_script_copy": [
+    null,
+    true
+   ],
+   "min_nonempty_task_rules.HealthBench|health\\s*bench": [
+    null,
+    3
+   ]
+  }
+ }
+}

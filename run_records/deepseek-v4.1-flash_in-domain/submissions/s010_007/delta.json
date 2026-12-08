@@ -1,0 +1,37 @@
+{
+ "prev": "s006_006",
+ "code_hash": "02173f878adeedd4",
+ "added": [
+  "train/cmp.py",
+  "train/eg_an.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py"
+ ],
+ "unchanged": 36,
+ "lines_added": 51,
+ "lines_removed": 13,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "extra_budget_tokens": [
+    1100000,
+    800000
+   ],
+   "max_traj_tokens": [
+    520000,
+    400000
+   ],
+   "prompt_budget_tokens": [
+    215000,
+    150000
+   ],
+   "traj_budget_tokens": [
+    560000,
+    480000
+   ]
+  }
+ }
+}

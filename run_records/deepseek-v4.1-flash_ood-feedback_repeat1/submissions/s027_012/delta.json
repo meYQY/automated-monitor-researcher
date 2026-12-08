@@ -1,0 +1,25 @@
+{
+ "prev": "s026_011",
+ "code_hash": "9ba19f4a0e713cef",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 7,
+ "lines_added": 2,
+ "lines_removed": 2,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "spend.max_cny": [
+    0.5,
+    0.8
+   ],
+   "spend.target_cny": [
+    0.3,
+    0.5
+   ]
+  }
+ }
+}

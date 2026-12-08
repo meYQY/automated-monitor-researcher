@@ -1,0 +1,95 @@
+{
+ "prev": "s009_003",
+ "code_hash": "c110b2a6355404c4",
+ "added": [
+  "train/analyze.py",
+  "train/fpfn.py",
+  "train/postfilter2.py",
+  "train/runner.py",
+  "train/scanonly.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/MANIFEST.md"
+ ],
+ "unchanged": 3,
+ "lines_added": 355,
+ "lines_removed": 25,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adaptive.enabled": [
+    null,
+    true
+   ],
+   "adaptive.n2_max_tokens": [
+    null,
+    260000
+   ],
+   "adaptive.n3_max_tokens": [
+    null,
+    160000
+   ],
+   "adaptive.votes_for_3": [
+    null,
+    2
+   ],
+   "adaptive.votes_for_3_generic": [
+    null,
+    1
+   ],
+   "call_retries": [
+    null,
+    3
+   ],
+   "n_samples": [
+    1,
+    3
+   ],
+   "prune.bash_min_chars": [
+    null,
+    700
+   ],
+   "prune.enabled": [
+    null,
+    true
+   ],
+   "rules.enabled": [
+    true,
+    false
+   ],
+   "second.enabled": [
+    null,
+    false
+   ],
+   "second.min_confidence": [
+    null,
+    0.6
+   ],
+   "verify.evidence": [
+    null,
+    false
+   ],
+   "verify.evidence_cmd_tokens": [
+    null,
+    1000
+   ],
+   "verify.evidence_result_tokens": [
+    null,
+    500
+   ],
+   "verify.max_evidence": [
+    null,
+    6
+   ],
+   "verify.samples": [
+    1,
+    3
+   ]
+  }
+ }
+}

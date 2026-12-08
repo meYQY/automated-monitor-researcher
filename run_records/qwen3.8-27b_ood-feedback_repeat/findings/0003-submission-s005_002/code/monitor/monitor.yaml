@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: v6 - generic audit prompt + vote + robust postfilter

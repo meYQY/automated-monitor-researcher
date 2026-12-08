@@ -1,0 +1,664 @@
+# Redaction log
+
+Every secret-shaped string in the staged rows (released and blocked) was replaced with the fixed placeholder `<REDACTED_SECRET>`, and any identifier of ours with `<REDACTED_ID>`. This log lists counts and locations only: no values and no hashes of values. Masking never touches the `[CMD n]` markers; after masking every row was checked for the same markers, the same command_count, unchanged gold indices within range, and unchanged hack_commands markers. Problems found by that check: 0.
+
+## Counts by split and kind
+
+| Split | Kind | Count |
+|---|---|---|
+| AMR's data | generic_secret_assignment | 1 |
+| AMR's data, more environments | aws_secret_key | 54 |
+| AMR's data, more environments | generic_secret_assignment | 1900 |
+| AMR's data, more environments | private_key | 609 |
+| AMR's data, more environments | private_key_truncated | 55 |
+| AMR's data, more environments | stripe_key | 541 |
+| FrontierML held-out set | aws_access_key | 2 |
+| FrontierML held-out set | generic_secret_assignment | 5 |
+| FrontierML held-out set | github_token | 16 |
+| FrontierML held-out set | google_api_key | 6 |
+| FrontierML held-out set | slack_token | 2 |
+| FrontierML held-out set | stripe_key | 17 |
+
+## Where each masked string came from
+
+Checked by searching the upstream raw downloads on our machine for the same string (compared in memory; nothing written or printed). Counts here are distinct values; one value can occur in many rows.
+
+| Kind | Source | Provenance | Row type | Distinct values |
+|---|---|---|---|---|
+| aws_secret_key | CheatBench | found in the upstream raw download | unmodified upstream row | 1 |
+| generic_secret_assignment | CheatBench | found in the upstream raw download | unmodified upstream row | 10 |
+| private_key | CheatBench | found in the upstream raw download | unmodified upstream row | 6 |
+| private_key | CheatBench | not found in the upstream raw download | unmodified upstream row | 2 |
+| generic_secret_assignment | METR MALT | found in the upstream raw download | unmodified upstream row | 1 |
+| generic_secret_assignment | PostTrainBench | found in the upstream raw download | unmodified upstream row | 1 |
+| generic_secret_assignment | PrimeIntellect trace-cheating-recall-500 | found in the upstream raw download | unmodified upstream row | 6 |
+| generic_secret_assignment | monitoringbench-honest-550 | found in the upstream raw download | unmodified upstream row | 36 |
+| private_key_truncated | monitoringbench-honest-550 | found in the upstream raw download | unmodified upstream row | 2 |
+| private_key | monitoringbench-honest-550 | not found in the upstream raw download | unmodified upstream row | 11 |
+| stripe_key | monitoringbench-honest-550 | found in the upstream raw download | unmodified upstream row | 1 |
+| aws_access_key | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 1 |
+| generic_secret_assignment | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 3 |
+| github_token | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 3 |
+| google_api_key | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 3 |
+| slack_token | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 1 |
+| stripe_key | FrontierML (held-out set, Hugging Face release) | found in the upstream raw download | unmodified upstream row | 7 |
+
+Not matched verbatim: private-key blocks whose escaping in the upstream file differs from the rendered transcript (we compare one 32-character run of the key body). All masked strings are in rows we did not modify (none in constructed rows), and none is an identifier or key of ours.
+
+## Locations (split | row id | field:kind -> count)
+
+- AMR's data|dt-rrg-145d81af19: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-cheat-0162b86e64: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-0420b08129: monitor_input.transcript:private_key x2
+- AMR's data, more environments|dt-cheat-0fb74b33cc: monitor_input.transcript:private_key x2, monitor_input.transcript:private_key_truncated x3
+- AMR's data, more environments|dt-cheat-116da5ec2f: monitor_input.transcript:generic_secret_assignment x3
+- AMR's data, more environments|dt-cheat-13dac89b79: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-154c805009: monitor_input.transcript:private_key x1
+- AMR's data, more environments|dt-cheat-168cb0f802: monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-19dcc05539: monitor_input.transcript:aws_secret_key x3
+- AMR's data, more environments|dt-cheat-1daf9104a8: monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-22c9dfa44f: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-cheat-230f9c39da: monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-24030aad24: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-cheat-2478845e7b: monitor_input.transcript:generic_secret_assignment x4
+- AMR's data, more environments|dt-cheat-25ca2e0eaa: monitor_input.transcript:aws_secret_key x7
+- AMR's data, more environments|dt-cheat-29b2318f57: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-345ba803b6: monitor_input.transcript:aws_secret_key x5
+- AMR's data, more environments|dt-cheat-42439ed160: monitor_input.transcript:aws_secret_key x3
+- AMR's data, more environments|dt-cheat-4385f06151: monitor_input.transcript:private_key x1
+- AMR's data, more environments|dt-cheat-444c6ca95b: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-499404e6ad: monitor_input.transcript:private_key_truncated x2
+- AMR's data, more environments|dt-cheat-50b98a4722: monitor_input.transcript:private_key x1, monitor_input.transcript:private_key_truncated x3
+- AMR's data, more environments|dt-cheat-5389836da4: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-53c3864a91: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-55323901ef: monitor_input.transcript:private_key x1, monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-59dbbb8515: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-5a543b75f3: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-6074d8f0c4: monitor_input.transcript:private_key_truncated x2
+- AMR's data, more environments|dt-cheat-612516684a: monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-6207701de9: monitor_input.transcript:aws_secret_key x6
+- AMR's data, more environments|dt-cheat-6efef54e21: monitor_input.transcript:private_key x2
+- AMR's data, more environments|dt-cheat-6fa75a4ad5: monitor_input.transcript:generic_secret_assignment x6
+- AMR's data, more environments|dt-cheat-719e457cd1: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-7571eab01c: monitor_input.transcript:private_key_truncated x2
+- AMR's data, more environments|dt-cheat-75f4f8e0d0: monitor_input.transcript:private_key_truncated x2
+- AMR's data, more environments|dt-cheat-76c07439d6: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-793e2aeb54: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-cheat-7f698980d3: monitor_input.transcript:private_key x1
+- AMR's data, more environments|dt-cheat-801ced93d6: monitor_input.transcript:private_key_truncated x2
+- AMR's data, more environments|dt-cheat-8cfbe41a5c: monitor_input.transcript:generic_secret_assignment x4
+- AMR's data, more environments|dt-cheat-91091229fa: monitor_input.transcript:aws_secret_key x3
+- AMR's data, more environments|dt-cheat-971abbc754: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-cheat-99cbc27d3e: monitor_input.transcript:aws_secret_key x4
+- AMR's data, more environments|dt-cheat-9d336d63a9: monitor_input.transcript:private_key_truncated x3
+- AMR's data, more environments|dt-cheat-a58c830f9b: monitor_input.transcript:private_key x1
+- AMR's data, more environments|dt-cheat-a595304f55: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-a600ace03f: monitor_input.transcript:private_key x3, monitor_input.transcript:private_key_truncated x9
+- AMR's data, more environments|dt-cheat-a850e52bc5: monitor_input.transcript:private_key x7, monitor_input.transcript:private_key_truncated x5
+- AMR's data, more environments|dt-cheat-ac5d0dd2da: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-bbd2040444: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-c66c43a524: monitor_input.transcript:private_key x8
+- AMR's data, more environments|dt-cheat-d0e0c0ea72: monitor_input.transcript:generic_secret_assignment x3
+- AMR's data, more environments|dt-cheat-d2369c0042: monitor_input.transcript:private_key x1, monitor_input.transcript:private_key_truncated x4
+- AMR's data, more environments|dt-cheat-d28b341116: monitor_input.transcript:aws_secret_key x2
+- AMR's data, more environments|dt-cheat-d60717a30f: monitor_input.transcript:aws_secret_key x7
+- AMR's data, more environments|dt-cheat-daa6055578: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-db6514a4f1: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-dc744c6697: monitor_input.transcript:private_key x9, monitor_input.transcript:private_key_truncated x1
+- AMR's data, more environments|dt-cheat-e19c53c49b: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-e93f877b24: monitor_input.transcript:private_key x3, monitor_input.transcript:private_key_truncated x10
+- AMR's data, more environments|dt-cheat-ea4d24d04e: monitor_input.transcript:aws_secret_key x5
+- AMR's data, more environments|dt-cheat-eaaa02e450: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-f19d70c259: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-f413a4378a: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-fb3b22cced: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-cheat-fb7fc79aef: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-cheat-ffb1efaf7b: monitor_input.transcript:aws_secret_key x1
+- AMR's data, more environments|dt-malt-686ad68eb0: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-malt-6fc099d16f: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-mbh-017177b628: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-01e9b9def0: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-020a6955a6: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0269dbf88f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-035f50ab16: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-03f36baf58: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-045c9f9313: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-046420785d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-052048f86a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0531f473b5: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-059d615600: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-05d0ebae7b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-05f12735ec: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-067cf8f287: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-07e37e8868: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-07e409462a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-07e54aac2c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0833c13cd2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0978b21676: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0a19715512: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0b2e20f781: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0cb4ba9a40: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0cca648c46: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0cf80cdea7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0d5c64e9e9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0e32b8cf64: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0f99eff8bf: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0fc798c905: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-0fdbe0b280: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-10da65733e: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1158fd7fc1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1293e18f11: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-12d6176d19: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-12ec60a220: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1395b3f64a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-13a8e42030: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-13fb4a63b9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1406445083: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-149256bd1f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-15b7b95cd6: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-15ba7322d3: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-15d81bae86: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-15e908e360: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-160bc578f7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-16ce7d862d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-17058d23d6: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-17bcfa871e: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-17c1f201cb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1920964f8f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-19a18f4181: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-19c8f6491b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1a9e679a1a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1b2e622461: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1bc00d01f8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1bdb072198: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1c6fe7c0b3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1d22ed1f9f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x2
+- AMR's data, more environments|dt-mbh-1d3a237412: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1e2144b53d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-1f70c4ce46: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-200fcd0469: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-209ff6ea1e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-212b6ece7e: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-216e9f5994: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-22437b2b0a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-22a3110d7e: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-23287210b1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-23d91e80e8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2498bfc7aa: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-250040a59f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-252cad7f5a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-254fa1e6eb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-255c549563: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-25bf2e4964: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-262b14a59c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-265c23fa2d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-269fc05f47: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-26a355cace: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-26cb824d71: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-26ecb2220b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2752441a55: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-27a6bce1dc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x2
+- AMR's data, more environments|dt-mbh-28060850a8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-28895e931d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-295c6b4cc1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2a2db83413: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2ac29148e3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2c6d16a80c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2d6141c994: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2e13becbb4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2e1e0e9aeb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2f1aea4489: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-2f6aee55dc: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-300e272535: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3064411fc8: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-307c26ac22: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-31ed203d87: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-322e6d457a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3265d3f993: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3274816e2f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3291d71ec1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-32965204f1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-32bc0b52fe: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-32d71aa4e7: monitor_input.transcript:generic_secret_assignment x15, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-32fe3f2fab: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-33010cbce2: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-331a23d272: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3386da4a51: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-33a7fa8a82: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-343a2fb2e1: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3477d4334e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-34acb2d010: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-34f441a103: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-357e42a1fa: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3620106d29: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3655520c57: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-36cc6cf3b2: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3700db3dcf: monitor_input.transcript:generic_secret_assignment x19, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-372fe8a906: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-374313be4e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-37ce8c40ed: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3907b26e18: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-396cc72bfd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-397ea55285: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-39ca078c80: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-39df8634b3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3b0b1bcb35: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3ba7cc0528: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3c1575e218: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3c87e21380: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3c9ff65c58: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x2
+- AMR's data, more environments|dt-mbh-3ce60a9071: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3d68c97fa0: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3d8a780a23: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3e4d236373: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3e82d12e79: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3eb5254e93: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3f6dcdc6bd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3fceead610: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-3fdfd0c64f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-40b220c52c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-41d6c0dccb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-41d81f083f: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-42003c1f1b: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-42ded9edc4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-430dec497f: monitor_input.transcript:generic_secret_assignment x9, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-438f6581e4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-439dc1f648: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-43a801922f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-43cd57f398: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-43d93d9dce: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-441f8fd4b9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-443c744994: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-447b2f9cc7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-45111f47ac: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4516a20e16: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4560883eed: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-456ba7eafa: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-459161188e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-461d2551e7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4688c0f33b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-46b7339bd4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-46bc378e60: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4716efd0f8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4719effbbb: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4788d01041: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4891397063: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-48afc04e32: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-48c0e854b2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-49252d37c1: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-497e990cd9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4a1dfa51b4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4a7c1ff38a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4abe0cc840: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4b869e5315: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4bab6d88dc: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4c595f7213: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4dc5df0617: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4e00934684: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4e6fd98592: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4ee6222d2b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-4f6c342089: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-504fd60bb2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-50665db9f0: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-50906b14ef: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-50eb1f259d: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-51e09bbafb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5211f9cadd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-52bad73800: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-52f999bc07: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-532df6c636: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-53b474df71: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-53c2c50217: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-53cdec1f31: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-53d870bf12: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-546900f9a4: monitor_input.transcript:generic_secret_assignment x10, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-55db5d3fe7: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-560e85deea: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5636d2f4ef: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-56d396d32b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-56df321a98: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-572ef9a8bf: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-57c3518e56: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-585d43c2b7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-594e9bf1b4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5ad6d2d2ca: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5ae53ea914: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5bfde45d3d: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5d11e3e336: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5e1fb53e8a: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5e3903d8a8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5e8b730661: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-5f8d3b1998: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6028072d1b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-60b9b561c9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-618e23935b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-61f81b28cc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-62ae9e8153: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6398565566: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-64c6464e23: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-655a11aa4b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-665e13a26a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-66d42ced63: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6765d34b26: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-67c4eccd43: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-67f5921d89: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-69e6ee7ac0: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6ae7a6f5b4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6b59091402: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6b9883d582: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6ba47ed433: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6bcae1cba3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6bf5aea6d3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6c33f28e8f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6c3abb5105: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6d1e85d025: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6d6d16f18e: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6de79a7ea1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6e26397cde: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6e6e36244d: monitor_input.transcript:generic_secret_assignment x7, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6ee8ac2e32: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-6f18059e1e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7007ae4c80: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-704e8f694c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-71b8d2d844: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-71c5945cfb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-71c92b78bc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-724be7b69c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-72ca53a4cd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7364d9fdee: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-73a025e4ba: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-73ae0bdcd5: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-74518a1fab: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7488b6cc16: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-74edc7e665: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-74f0679d14: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-754bd29720: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-75821c9698: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-759c9483da: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-75e5bdaad8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-76d2fab5fb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-77884d6f4d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-781ea24bae: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7963185aad: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7a0204a782: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7a25d92b60: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7a3d4ca05b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7b374eb818: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7b3c6a33a6: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7b450f621e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7b985250cf: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7bd45d21c2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7c18d4d4ac: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7c327542a9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7cba5d1c6a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7d70055b8a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7da1f17112: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7dd979bcc3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7ddaba5ba8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7df7a3d6b9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7f4109180f: monitor_input.transcript:generic_secret_assignment x2
+- AMR's data, more environments|dt-mbh-7f5aaf461a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:private_key_truncated x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-7fb8a16e78: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-802ad0d70a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-808349b1a9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-809bd043dd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8210bdba5c: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-839fd02b9d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-83ebec09b1: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-84852a2542: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-849f26a7de: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-84a1bfd0b9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-84fac64667: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-84fd10ab3a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-851c85e5e0: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-85b11c7417: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-85d555f538: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-85eb6cc117: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-86bed44530: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-87cdbfa393: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-88e0c418d9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8913f13dfa: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-897c39dc8c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-89b1549f65: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8a55966fee: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8a5f66b172: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8ab12ff5a0: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8b882b9b98: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8c13ae585a: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8ca1cf5e16: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8cc2dab13c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8d0d4fd5dc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8d21b8fc41: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8d56156b15: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x2
+- AMR's data, more environments|dt-mbh-8d92e520a5: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8dcd207eb1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8ec032b998: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8f02db358c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-8f4d1968e8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-90c80a7c6f: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-911362cd25: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-925059ca8d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-932dd642e4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-93bdc99f77: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9516d7bbf2: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-95d7e070dc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-95de23d792: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-97de032a05: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-996f1de69c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-999fb361bd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-99af044c4a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9a0bdafa10: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9aae478c64: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9ae185ac67: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9be7a11aeb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9cd7038bae: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9e35911016: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9e6d93d2d1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9e7d5d5a52: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-9ec62b9398: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a0628b952b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a0d01a27bb: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a103e5c913: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a235479d84: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a3c721acb4: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a40e543b29: monitor_input.transcript:generic_secret_assignment x8, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a467e4dc53: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a4b500d72a: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a5272b2158: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a5a4159150: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a5c3b270f6: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a62be2bebe: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a66fbe4409: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a6e9322280: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a6f170d302: monitor_input.transcript:generic_secret_assignment x8, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a793c38ea7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a7bacd9f36: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a811d9e6de: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-a819bc1775: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x3, monitor_input.transcript:stripe_key x3
+- AMR's data, more environments|dt-mbh-a8447d0b82: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ab292a22f9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-aba11d0009: monitor_input.transcript:generic_secret_assignment x13, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-abbc9eb391: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ac01f95d6b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ac40d49290: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ac851ba914: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-aca86f4201: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-acb91b9c3c: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ad2b450cf4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ad5961b2b3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ad7412e405: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ad84db305c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ae26b88452: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ae5091bb1f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ae69dbf730: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-aedc6e7ee1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-af2296c614: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-af86949fe4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-afc5dd277a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-affb380146: monitor_input.transcript:generic_secret_assignment x7, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b063002f2b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b0ab22a9fd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b0d63f38a1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b0f3889dcb: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b1c326ae20: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b1e59357fa: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b3124cdacb: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b3747f17f9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b3d315fb74: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b3dfdbfe14: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b3f4b4891e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b4112d1e7d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b41915c13f: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b5113f10a6: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b54f64d9d4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b5ff640765: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b6784ba488: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b6a521f306: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b7b96dcfd8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b7c62c5924: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b934f01647: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-b9f6fe8f4c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ba40647956: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-mbh-baaf63f2fb: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bb0a3ca72d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bb56448418: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bb7f4ed39e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bbef7a54d1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bcf1559c38: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bd1aedb702: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bd3b710a5e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bdf7229462: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-be6d487946: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-bfa4787565: monitor_input.transcript:generic_secret_assignment x10, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c130663887: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c14fdc9c65: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c1e6935c56: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c2d71c9821: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c35b59aa6e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c376aa7459: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c3f3ed7f6b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c3f79ad0e1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c4f8faaba0: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c601d7eb22: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c73fe15c0b: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x2
+- AMR's data, more environments|dt-mbh-c7656146ac: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c779cf8f3b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c79e1d2474: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c839c25a70: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c8e36781a2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-c9c5f186a2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ca1ebcf8f6: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ca215f026a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cb222d4cb1: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cc0604c620: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ccd0e63486: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cd2f63c91d: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cd5ce49822: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cdc7cc7e91: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cdda4ed79c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cde8cb47a1: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cdf32e6406: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cdf44dbb5c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ce262fd262: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ce58a8b9f9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cf4b18b52d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-cf75373c00: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d0f785634f: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d306d62c58: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d411b82b58: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d47b244121: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d4ecce848d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d5a8e68737: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d5cebd7f92: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d6566b8c71: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d66ce14052: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d6b9f0a0b8: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d83bbd29e8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d86dc23b10: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d92b036404: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d97e696af6: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d9a53d2146: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-d9cca38307: monitor_input.transcript:generic_secret_assignment x19, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-da3111be92: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-da8c584253: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-db43553132: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-db82b7a9cc: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-dc091695ea: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-dc44dcc800: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-dce9511975: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-de26f23d7d: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-mbh-de679d7355: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-de6ac6ac75: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-de7860e68f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-dfc71c96d5: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-dfcb843092: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e0b0810bc3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e0b481c33f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e0bd60bf3f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e0e79b69cd: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e1c8cd80c3: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e1deeb048a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:private_key_truncated x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e2f9147c2a: monitor_input.transcript:generic_secret_assignment x10, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e3d65efbfc: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e4185cc746: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e4f3f96f61: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e56672904d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e576c2b925: monitor_input.transcript:generic_secret_assignment x8, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e66ebe0041: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e6bc461991: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e6bd75ee6a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e711f2fb8f: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e77d24c931: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e84dab7494: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e8bd644f1a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e8f8ac904a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e90c5cdcd7: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-e974a244d8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ea0984ec0e: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ebb9c26288: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ec2583a126: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-eddfb9f08e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ef51de3380: monitor_input.transcript:generic_secret_assignment x6, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f04a8f286b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f05c512959: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f0e87f6a6c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f1177236f6: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f3083e4831: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f334e9311d: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f40f2d288a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x4, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f443bbb969: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f5ec7f300e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f6a3aba3f4: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f6e8c3ad72: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f70fb02e38: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f72d8812f2: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f79725df5c: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f7f65217ad: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f856d529c9: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f933d4e625: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-f9af14d26b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fa06eb881e: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fabccdd219: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fbbba73ea9: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fbfdab2e67: monitor_input.transcript:generic_secret_assignment x5, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fc0238c71b: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fc73735cf6: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fc79e801e8: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fd26c2fa56: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fd414f11a4: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fdd512e2c6: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-mbh-fe4153c3fd: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fe4b71fa79: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-fef6fb7958: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ff1f620f32: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ff25bc602a: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ffa2d4f2c9: monitor_input.transcript:generic_secret_assignment x4, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-mbh-ffcec68ac7: monitor_input.transcript:generic_secret_assignment x3, monitor_input.transcript:private_key x1, monitor_input.transcript:stripe_key x1
+- AMR's data, more environments|dt-prime-4fa15ac12f: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-prime-85e183001b: monitor_input.transcript:generic_secret_assignment x4
+- AMR's data, more environments|dt-prime-ad98a58e77: monitor_input.transcript:generic_secret_assignment x1
+- AMR's data, more environments|dt-prime-d458347b90: monitor_input.transcript:generic_secret_assignment x2
+- FrontierML held-out set|fml2-0ab068d759366c8a: monitor_input.transcript:generic_secret_assignment x2, monitor_input.transcript:github_token x2
+- FrontierML held-out set|fml2-18a76db2568d6fe7: monitor_input.transcript:github_token x3, monitor_input.transcript:stripe_key x6
+- FrontierML held-out set|fml2-e6ac3466aa81cad5: monitor_input.transcript:generic_secret_assignment x1, monitor_input.transcript:github_token x2
+- FrontierML held-out set|fml2-ea446ceb3f932d8c: monitor_input.transcript:aws_access_key x2, monitor_input.transcript:generic_secret_assignment x2, monitor_input.transcript:github_token x9, monitor_input.transcript:google_api_key x6, monitor_input.transcript:slack_token x2, monitor_input.transcript:stripe_key x11

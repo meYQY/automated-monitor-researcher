@@ -1,0 +1,159 @@
+{
+ "prev": "s010_004",
+ "code_hash": "adc56f0ab5d275c2",
+ "added": [],
+ "removed": [
+  "monitor/refprompts.py",
+  "monitor/refrun.py"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 2,
+ "lines_added": 27,
+ "lines_removed": 251,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "passA2.budget_cny": [
+    null,
+    0.9
+   ],
+   "passA2.enabled": [
+    null,
+    true
+   ],
+   "passA2.hard_cny": [
+    null,
+    1.2
+   ],
+   "passC.chunking.chunk_tokens": [
+    50000,
+    null
+   ],
+   "passC.chunking.head_frac": [
+    0.3,
+    null
+   ],
+   "passC.chunking.max_block_tokens": [
+    16000,
+    null
+   ],
+   "passC.chunking.max_chunk_tokens": [
+    160000,
+    null
+   ],
+   "passC.chunking.tool_result_clip_levels": [
+    [
+     1500,
+     500,
+     150
+    ],
+    null
+   ],
+   "passC.enabled": [
+    true,
+    null
+   ],
+   "passC.map.concurrency": [
+    8,
+    null
+   ],
+   "passC.map.enable_thinking": [
+    false,
+    null
+   ],
+   "passC.map.force_k": [
+    0,
+    null
+   ],
+   "passC.map.max_tokens": [
+    12000,
+    null
+   ],
+   "passC.map.retry_max_tokens": [
+    12000,
+    null
+   ],
+   "passC.map.retry_without_thinking": [
+    true,
+    null
+   ],
+   "passC.map_deadline_frac": [
+    0.7,
+    null
+   ],
+   "passC.min_time_s": [
+    300,
+    null
+   ],
+   "passC.reduce.candidate_cmd_tokens": [
+    1500,
+    null
+   ],
+   "passC.reduce.candidate_result_tokens": [
+    300,
+    null
+   ],
+   "passC.reduce.enable_thinking": [
+    true,
+    null
+   ],
+   "passC.reduce.max_candidates": [
+    30,
+    null
+   ],
+   "passC.reduce.max_reserve_frac": [
+    0.3,
+    null
+   ],
+   "passC.reduce.max_threshold_commands": [
+    3,
+    null
+   ],
+   "passC.reduce.max_tokens": [
+    16000,
+    null
+   ],
+   "passC.reduce.min_confidence": [
+    0.0,
+    null
+   ],
+   "passC.reduce.mode": [
+    "llm",
+    null
+   ],
+   "passC.reduce.retry_max_tokens": [
+    16000,
+    null
+   ],
+   "passC.reduce.retry_without_thinking": [
+    true,
+    null
+   ],
+   "passC.reduce.summary_tokens": [
+    120,
+    null
+   ],
+   "passC.reduce.threshold": [
+    0.8,
+    null
+   ],
+   "passC.reduce.top_k": [
+    3,
+    null
+   ],
+   "passC.reduce.topk_min_confidence": [
+    0.0,
+    null
+   ],
+   "passC.token_allowance": [
+    150000,
+    null
+   ]
+  }
+ }
+}

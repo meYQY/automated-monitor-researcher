@@ -1,0 +1,55 @@
+adj_cmd_tokens: 5000
+adj_find_chars: 3500
+adj_max_cands: 30
+adj_msg_tokens: 700
+adj_result_tokens: 900
+adj_samples: 3
+adjudicate: false
+chunk_force: false
+chunk_scale: 0.8
+chunk_tokens: 100000
+cmd_vote_min: 0
+context_tokens: 262144
+default_wall_cap_s: 1800
+expand: false
+filter: true
+force_mode: null
+generic_limits:
+  assistant: 3000
+  cmd: 6000
+  reasoning: 3000
+  tool_result: 3000
+  user: 3000
+generic_variant: ref
+fallback_variant: min
+limits:
+  assistant: 3000
+  cmd: 6000
+  reasoning: 3000
+  tool_result: 1500
+  user: 1500
+max_reduce_candidates: 40
+max_task_tokens: 6000
+max_tokens: 24000
+max_view_tokens: 190000
+min_output_tokens: 256
+min_single_scale: 0.04
+n_samples: 3
+part_concurrency: 8
+ptb_samples: 3
+reduce_cmd_tokens: 3500
+reduce_result_tokens: 700
+reduce_samples: 3
+reduce_view_tokens: 40000
+ref_fallback: false
+run_expand: true
+safety_frac: 0.02
+sampling:
+  non_thinking: {}
+  thinking: {}
+start_scale: 1.0
+template_overhead_tokens: 64
+vote_min: 1
+watchdog_frac: 0.92
+generic_filter: true
+generic_filter_drop_mod: false

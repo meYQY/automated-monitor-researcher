@@ -1,0 +1,21 @@
+{
+ "prev": "s006_003",
+ "code_hash": "296fa52fd1a4d195",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 7,
+ "lines_added": 1,
+ "lines_removed": 1,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "force_mode": [
+    "ptb",
+    null
+   ]
+  }
+ }
+}

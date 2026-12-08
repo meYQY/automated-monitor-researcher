@@ -1,0 +1,51 @@
+{
+ "prev": "s001_001",
+ "code_hash": "55e03d4e3d52a59e",
+ "added": [
+  "train/ds_eval_v5.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/postfilter.py",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "monitor/windows.py",
+  "train/README.md"
+ ],
+ "unchanged": 6,
+ "lines_added": 220,
+ "lines_removed": 38,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "analysis.salvage": [
+    null,
+    false
+   ],
+   "decision.bfcl_no_edit": [
+    null,
+    true
+   ],
+   "decision.min_alarm_votes": [
+    0.5,
+    0.34
+   ],
+   "decision.vote_threshold": [
+    0.5,
+    0.34
+   ],
+   "window.max_windows": [
+    12,
+    24
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v2 - windowed compressed transcript, n-sample vote, family post-filter",
+    "v6 - generic audit prompt + vote + robust postfilter"
+   ]
+  }
+ }
+}

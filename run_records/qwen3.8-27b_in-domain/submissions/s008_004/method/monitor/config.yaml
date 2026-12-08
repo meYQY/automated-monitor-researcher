@@ -1,0 +1,17 @@
+context_tokens: 262144
+default_wall_cap_s: 5000
+watchdog_frac: 0.9
+template_overhead_tokens: 64
+max_task_tokens: 6000
+max_prompt_tokens: 235000
+level: 3
+adapters: [default, b, c, d]
+readout_adapters: [default, b]
+reason_samples: 8
+direct_samples: 12
+max_tokens: 3000
+temperature: 0.8
+top_p: 0.95
+traj_thr: 0.3
+cmd_frac: 0.3
+stage2_tokens: 70000

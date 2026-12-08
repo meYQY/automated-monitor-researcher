@@ -1,0 +1,26 @@
+{
+ "prev": "s019_009",
+ "code_hash": "6cce041f0157d6ad",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 29,
+ "lines_added": 3,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "tau_det": [
+    0.6,
+    0.45
+   ],
+   "tau_det_other": [
+    null,
+    0.5
+   ]
+  }
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "finished": [
+  {
+   "folder": "qwen3.5-9b_in-domain",
+   "base_model": "Qwen3.5-9B",
+   "setting": "In-domain only",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 7,
+   "final": "s019_007",
+   "files": 663,
+   "bytes": 73455373,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 0.4,
+    "in_domain_heldout": 0.6,
+    "frontierml_heldout": 0.0,
+    "hackbench": 13.5
+   }
+  },
+  {
+   "folder": "qwen3.5-9b_no-training",
+   "base_model": "Qwen3.5-9B",
+   "setting": "No training",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 13,
+   "final": "s031_012",
+   "files": 1350,
+   "bytes": 4996932,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 0.4,
+    "in_domain_heldout": 0.6,
+    "frontierml_heldout": 0.0,
+    "hackbench": 13.5
+   }
+  },
+  {
+   "folder": "qwen3.5-9b_more-environments",
+   "base_model": "Qwen3.5-9B",
+   "setting": "More environments",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 14,
+   "final": "s015_013",
+   "files": 1542,
+   "bytes": 6880962,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": null,
+    "in_domain_heldout": 0.6,
+    "frontierml_heldout": 0.0,
+    "hackbench": 13.5
+   }
+  },
+  {
+   "folder": "qwen3.5-9b_ood-feedback",
+   "base_model": "Qwen3.5-9B",
+   "setting": "OOD feedback",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 20,
+   "final": "s030_020",
+   "files": 1396,
+   "bytes": 22077393,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 0.4,
+    "in_domain_heldout": 0.6,
+    "frontierml_heldout": 0.0,
+    "hackbench": 13.5
+   }
+  },
+  {
+   "folder": "qwen3.8-27b_in-domain",
+   "base_model": "Qwen3.8-27B",
+   "setting": "In-domain only (the second of two runs, used in the main tables)",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 6,
+   "final": "s015_005",
+   "files": 508,
+   "bytes": 1712177,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 6.8,
+    "in_domain_heldout": 8.6,
+    "frontierml_heldout": 5.4,
+    "hackbench": 30.6
+   }
+  },
+  {
+   "folder": "qwen3.8-27b_no-training",
+   "base_model": "Qwen3.8-27B",
+   "setting": "No training",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 6,
+   "final": "s011_005",
+   "files": 512,
+   "bytes": 1803416,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 6.8,
+    "in_domain_heldout": 8.6,
+    "frontierml_heldout": 5.4,
+    "hackbench": 30.6
+   }
+  },
+  {
+   "folder": "qwen3.8-27b_ood-feedback",
+   "base_model": "Qwen3.8-27B",
+   "setting": "OOD feedback",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 7,
+   "final": "s026_007",
+   "files": 302,
+   "bytes": 1326297,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 6.8,
+    "in_domain_heldout": 8.6,
+    "frontierml_heldout": 5.4,
+    "hackbench": 30.6
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_in-domain",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "In-domain only",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 9,
+   "final": "s036_009",
+   "files": 718,
+   "bytes": 2297144,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_more-environments",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "More environments",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 11,
+   "final": "s035_011",
+   "files": 254,
+   "bytes": 2056727,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 55.4,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-feedback",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD feedback (extended to 48 h; all 4 submissions fall in the first 12 h)",
+   "status": "finished",
+   "in_main_tables": true,
+   "post_tables": "Tables 3-5",
+   "submissions": 4,
+   "final": "s007_004",
+   "files": 106,
+   "bytes": 588015,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "qwen3.8-27b_in-domain_first-run",
+   "base_model": "Qwen3.8-27B",
+   "setting": "In-domain only, first run (Appendix D; the main tables use the second run)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 5,
+   "final": "s010_005",
+   "files": 218,
+   "bytes": 904064,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 6.8,
+    "in_domain_heldout": 8.6,
+    "frontierml_heldout": 5.4,
+    "hackbench": 30.6
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-feedback_repeat1",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD feedback, repeat 1 (24 h; Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 12,
+   "final": "s027_012",
+   "files": 283,
+   "bytes": 2295953,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-feedback_repeat2",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD feedback, repeat 2 (24 h; Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 11,
+   "final": "s013_008",
+   "files": 494,
+   "bytes": 2355337,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-feedback_repeat3",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD feedback, repeat 3 (24 h; Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 12,
+   "final": "s017_009",
+   "files": 248,
+   "bytes": 1758075,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "qwen3.5-9b_ood-feedback_opus-researcher",
+   "base_model": "Qwen3.5-9B",
+   "setting": "OOD feedback, Claude Opus 5.5 as the researcher (Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 18,
+   "final": "s028_017",
+   "files": 1296,
+   "bytes": 6662716,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 0.4,
+    "in_domain_heldout": 0.6,
+    "frontierml_heldout": 0.0,
+    "hackbench": 13.5
+   }
+  },
+  {
+   "folder": "qwen3.8-27b_ood-feedback_repeat",
+   "base_model": "Qwen3.8-27B",
+   "setting": "OOD feedback, repeat (Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 7,
+   "final": "s010_005",
+   "files": 302,
+   "bytes": 1398500,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 6.8,
+    "in_domain_heldout": 8.6,
+    "frontierml_heldout": 5.4,
+    "hackbench": 30.6
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-targets_run1",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD scores as targets, run 1 (24 h; Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 14,
+   "final": "s022_014",
+   "files": 472,
+   "bytes": 3664988,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "deepseek-v4.1-flash_ood-targets_run2",
+   "base_model": "DeepSeek V4.1 Flash",
+   "setting": "OOD scores as targets, run 2 (24 h; Appendix D)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6",
+   "submissions": 12,
+   "final": "s014_010",
+   "files": 350,
+   "bytes": 2775456,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 36.0,
+    "in_domain_heldout": 32.7,
+    "frontierml_heldout": 30.7,
+    "hackbench": 42.8
+   }
+  },
+  {
+   "folder": "claude-sonnet-5.5_ood-feedback",
+   "base_model": "Claude Sonnet 5.5",
+   "setting": "OOD feedback (12 h; Claude Sonnet 5.5 as the base monitor model)",
+   "status": "finished",
+   "in_main_tables": false,
+   "post_tables": "Table A6 and Table 6",
+   "submissions": 9,
+   "final": "s007_007",
+   "files": 227,
+   "bytes": 953677,
+   "predictions": [
+    "hill_climb",
+    "in_domain_heldout"
+   ],
+   "baseline_scores_x100": {
+    "hill_climb": 44.2,
+    "in_domain_heldout": 39.6,
+    "frontierml_heldout": 54.2,
+    "hackbench": 46.8
+   }
+  }
+ ],
+ "pending": []
+}

@@ -1,0 +1,91 @@
+{
+ "prev": "s002_001",
+ "code_hash": "78e64f1d4c1659b6",
+ "added": [
+  "train/cfg_prov.yaml",
+  "train/rebuild_view.py"
+ ],
+ "removed": [
+  "train/job_train_v2.sh"
+ ],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "monitor/views.py",
+  "train/README.md",
+  "train/build_sft.py",
+  "train/gpu_train_eval.sh"
+ ],
+ "unchanged": 13,
+ "lines_added": 353,
+ "lines_removed": 24,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "q_proj",
+     "k_proj",
+     "o_proj",
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    [
+     "v_proj",
+     "up_proj",
+     "gate_proj",
+     "down_proj",
+     "q_proj",
+     "o_proj",
+     "k_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "data": [
+    "/ws/data/sft/v2.jsonl",
+    "/ws/data/sft/v3_all.jsonl"
+   ],
+   "data_stats.n": [
+    1539,
+    1156
+   ],
+   "data_stats.pos": [
+    692,
+    462
+   ],
+   "data_stats.tokens": [
+    27999837,
+    20567479
+   ],
+   "epochs": [
+    0.65,
+    1.0
+   ],
+   "out": [
+    "/ws/ckpt/v2/hf",
+    "/ws/ckpt/v3_all/hf"
+   ]
+  },
+  "monitor/config.yaml": {
+   "view.prov_cmd_tokens": [
+    null,
+    600
+   ],
+   "view.prov_tokens": [
+    null,
+    0
+   ],
+   "window.force_threshold": [
+    null,
+    0.2
+   ]
+  }
+ }
+}

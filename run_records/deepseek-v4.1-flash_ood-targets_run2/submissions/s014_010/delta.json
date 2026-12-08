@@ -1,0 +1,23 @@
+{
+ "prev": "s013_009",
+ "code_hash": "ba3a528fd2cbefc8",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 9,
+ "lines_added": 31,
+ "lines_removed": 13,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fallback_variant": [
+    null,
+    "min"
+   ]
+  }
+ }
+}

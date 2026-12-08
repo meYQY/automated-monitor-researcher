@@ -1,0 +1,40 @@
+{
+ "prev": "s029_011",
+ "code_hash": "be9652a6ca434aa9",
+ "added": [
+  "train/codex_runs.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/facts.py",
+  "monitor/filejudge.py",
+  "monitor/run.py",
+  "monitor/units.py",
+  "train/README.md"
+ ],
+ "unchanged": 50,
+ "lines_added": 112,
+ "lines_removed": 32,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "codex_runs": [
+    null,
+    true
+   ],
+   "runs_window": [
+    null,
+    4
+   ],
+   "select.add_runs": [
+    null,
+    true
+   ],
+   "select.bench_tt.bfcl": [
+    0.5,
+    null
+   ]
+  }
+ }
+}

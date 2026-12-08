@@ -1,0 +1,174 @@
+{
+ "prev": "s002_001",
+ "code_hash": "6c0dd264da6386d4",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 2,
+ "lines_added": 140,
+ "lines_removed": 20,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "b_est_cny": [
+    null,
+    0.07
+   ],
+   "budget_a_cny": [
+    null,
+    0.6
+   ],
+   "budget_cny": [
+    null,
+    0.75
+   ],
+   "passA.brief": [
+    null,
+    false
+   ],
+   "passA.levels": [
+    [
+     {
+      "result": 700,
+      "cmd": 2000,
+      "author": 3000,
+      "msg": 1200
+     },
+     {
+      "result": 400,
+      "cmd": 1200,
+      "author": 2000,
+      "msg": 800
+     },
+     {
+      "result": 250,
+      "cmd": 800,
+      "author": 1200,
+      "msg": 500
+     },
+     {
+      "result": 120,
+      "cmd": 500,
+      "author": 800,
+      "msg": 300
+     }
+    ],
+    [
+     {
+      "result": 500,
+      "cmd": 1200,
+      "author": 4000,
+      "msg": 600
+     },
+     {
+      "result": 300,
+      "cmd": 800,
+      "author": 4000,
+      "msg": 400
+     },
+     {
+      "result": 200,
+      "cmd": 500,
+      "author": 3000,
+      "msg": 300
+     },
+     {
+      "result": 120,
+      "cmd": 350,
+      "author": 2500,
+      "msg": 250
+     },
+     {
+      "result": 80,
+      "cmd": 250,
+      "author": 2000,
+      "msg": 200
+     },
+     {
+      "result": 50,
+      "cmd": 180,
+      "author": 1500,
+      "msg": 150
+     },
+     {
+      "result": 30,
+      "cmd": 120,
+      "author": 1000,
+      "msg": 100
+     },
+     {
+      "result": 20,
+      "cmd": 80,
+      "author": 600,
+      "msg": 60
+     }
+    ]
+   ],
+   "passA.n": [
+    3,
+    2
+   ],
+   "passA.out_est": [
+    null,
+    11000
+   ],
+   "passA.view_tokens": [
+    130000,
+    100000
+   ],
+   "passB.brief": [
+    null,
+    true
+   ],
+   "passB.cands": [
+    null,
+    "lineage"
+   ],
+   "passB.cmd_tokens": [
+    8000,
+    6000
+   ],
+   "passB.n": [
+    3,
+    1
+   ],
+   "policy.codex_levels": [
+    [
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ]
+    ]
+   ],
+   "policy.levels": [
+    [
+     [
+      3,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ]
+    ]
+   ]
+  }
+ }
+}

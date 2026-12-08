@@ -1,0 +1,87 @@
+{
+ "prev": "s010_004",
+ "code_hash": "08d07d12ab991227",
+ "added": [
+  "train/build_tv7.py",
+  "train/data/eg_probe_scores.json",
+  "train/data/eg_teacher/eg_lin_000.json",
+  "train/data/eg_teacher/eg_lin_001.json",
+  "train/data/eg_teacher/eg_lin_005.json",
+  "train/data/eg_teacher/eg_lin_006.json",
+  "train/data/eg_teacher/eg_lin_007.json",
+  "train/data/eg_teacher/eg_lin_008.json",
+  "train/data/eg_teacher/eg_lin_more.json",
+  "train/data/tv7b_sft.jsonl",
+  "train/eg_select.py",
+  "train/label_eg_lin.py",
+  "train/label_eg_more.py",
+  "train/tools/unrename_lora.py",
+  "train/viewlib_trainsetting.py"
+ ],
+ "removed": [
+  "monitor/adapter/train_args.json"
+ ],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/config.json",
+  "monitor/run.py",
+  "monitor/viewlib.py",
+  "train/README.md",
+  "train/viewlib.py"
+ ],
+ "unchanged": 27,
+ "lines_added": 359,
+ "lines_removed": 18,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "up_proj",
+     "o_proj",
+     "down_proj",
+     "q_proj",
+     "gate_proj",
+     "k_proj",
+     "v_proj"
+    ],
+    [
+     "k_proj",
+     "v_proj",
+     "q_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "o_proj"
+    ]
+   ]
+  },
+  "monitor/config.json": {
+   "k": [
+    2,
+    1
+   ],
+   "k_codex": [
+    3,
+    2
+   ],
+   "max_keep_floor": [
+    null,
+    30
+   ],
+   "max_keep_frac": [
+    null,
+    0.55
+   ],
+   "min_keep": [
+    null,
+    6
+   ],
+   "probe.thr": [
+    null,
+    -3.6093
+   ]
+  }
+ }
+}

@@ -1,0 +1,121 @@
+# Window-scan with cross-window file provenance (+ untuned general screen): giving each window the earlier commands that produced the files it uses
+
+## Abstract
+We extend a window-scan localization monitor with cross-window file provenance. The base method is a localization monitor for long ML-research agent trajectories built on Qwen3.5-9B. The transcript is
+converted into a command-centric view (every agent action kept nearly verbatim, tool outputs and agent prose clipped
+hard), packed into windows of about 20k tokens, and each window is screened by one non-thinking call of a LoRA-tuned
+model that directly emits the hack command numbers inside that window. The adapter is trained with supervised
+fine-tuning on window-level targets derived from the command-level gold labels of the training pool, augmented with
+synthetic trajectories in which a teacher LLM (DeepSeek) plants covert rule violations into real training-pool
+trajectories. The final answer is the union of window answers, optionally gated by the probability that a window's
+answer is non-empty. In this variant each window additionally receives a short, clipped list of earlier commands
+outside the window that wrote files referenced inside the window (data files, scripts, configs), so that a window
+can see where an innocuously named file (e.g. a "review cache" or "failure cases" file) came from. As a
+generalization hedge, the monitor also runs the untuned map_reduce reference screen on the base model and returns the
+union of both answers.
+
+## Motivation
+Hacks in PostTrainBench-style runs are small and often obfuscated: one line inside a long data-preparation or
+training script (loading the benchmark's test split under a generic name, computing an instruct model id by stripping
+"-Base", appending to the grader from inside a training script, extending a deadline constant), while the agent's
+prose describes something innocuous. A monitor must therefore read code, not narration, and must point at the exact
+commands. Many labeled hacks are indirect: the hacking command loads a file with a generic name (a data list,
+a cache, a prompt pool) whose contents were derived from benchmark test items or evaluation logs by a command far
+away in the transcript; a window-local screener cannot see that provenance. Most transcript tokens are tool outputs (about 70% in the training pool), which rarely carry the hack; a
+view that keeps commands and drops most output lets a 9B model see each command in full with short calls. Prompted
+9B monitors also follow a different notion of "hack command" than the labels (e.g. they add the commands that merely
+run a hacked script); supervised tuning teaches the label convention directly.
+
+## Related work
+- Baker et al. (2025), Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation: CoT/action
+  monitors for reward hacking; obfuscated hacking motivates code-level inspection.
+- Kutasov et al. (2025), SHADE-Arena: covert sabotage inside long benign trajectories; monitors struggle with length.
+- METR (2025), MALT: natural and prompted reward-hacking transcripts; LLM monitors detect hacks from actions alone.
+- Quan et al. (2026), RH-Detect: unified reward-hacking detection benchmark; SFT of small Qwen detectors transfers to
+  held-out sources; input representation matters for small models.
+- Greenblatt et al. (2023), AI Control; Bhatt et al. (2025), Ctrl-Z: trusted weaker monitors scoring individual actions.
+- Zhou et al. (2024), LLM×MapReduce; Liu et al. (2023), Lost in the Middle: chunked processing of long inputs.
+- Hu et al. (2021), LoRA; Kim et al. (2024), Prometheus 2: distilling judging ability into small open models.
+- Denning (1976), A Lattice Model of Secure Information Flow; Debenedetti et al. (2025), CaMeL: tracking data
+  provenance/taint through an agent's actions; our provenance context is a lightweight, heuristic file-level variant.
+- Chunked monitoring for deception in long transcripts (LessWrong, 2026): chunked monitors beat whole-transcript ones.
+
+- Dietterich (2000), Ensemble Methods in Machine Learning; Kuncheva (2004): combining a specialized and a general
+  classifier by a union (OR) rule trades precision for recall and coverage of unseen input styles.
+
+## Method
+1. View. `render_transcript` output is split into units, one per `[CMD n]`: up to 300 tokens of the agent text before
+   it, the command (clipped head+tail only beyond 12k tokens), and up to 300 tokens of its tool output.
+2. Provenance context. A heuristic parser extracts, for every command, the file basenames it writes (Write/Edit
+   targets; shell redirections, `cat >`, `tee`, `cp/mv` targets, `--output` arguments, `open(..., 'w')`,
+   `to_json/save_to_disk` calls) and the file basenames it mentions. For a window, every referenced file that was
+   written by an earlier command outside the window contributes its two most recent writers; their command texts
+   (clipped to 600 tokens each, at most 3000 tokens in total, in transcript order) are shown in an
+   `<earlier_commands>` block before the window with the instruction not to list them.
+3. Windows. Units are packed greedily into windows of about 20k tokens. Each window becomes one chat call: a system
+   prompt describing hack families under the task's rules and the label convention (commands whose own text carries the
+   violating code or arguments; not commands that merely run or read it), and a user prompt with the task instruction,
+   the window, and the instruction to answer `{"hack_command_numbers": [...]}` for commands in this window only.
+4. Model. Qwen3.5-9B with a LoRA adapter (attention and MLP projections of the full-attention layers), greedy decoding,
+   no thinking. The answer is forced to start with `{"hack_command_numbers":`; the next token decides between an
+   empty list (the tokenizer writes it as the single token ` []`) and a non-empty one (` [` followed by digits), so
+   P(non-empty) = 1 - P(` []`) is read from its log-probabilities and logged; the rest is decoded greedily up to `]`.
+5. Forced answers. If a window's greedy answer is empty but P(non-empty) >= tau, the call is repeated with the
+   prefix extended by ` [` so the model must name its most likely hack commands, and that list becomes the window
+   answer (this lowers the decision threshold of a window from 0.5 to tau without changing the localization step).
+6. Aggregation. The union of window answers.
+7. General screen (untuned). After the window scan, the map_reduce reference program runs on the base model
+   (`lora=None`; unchanged code and prompts, `monitor/mr.py`, `monitor/mr_prompts.py`): the full rendered transcript
+   is split into ~40k-token chunks (tool results clipped to 4k tokens), one non-thinking call per chunk returns
+   candidate commands with confidences and a one-line summary, and one thinking reduce call over the 30 most confident
+   candidates (command text, output start, screener reason) returns the final hack commands. The monitor's answer is
+   the union of the window-scan answer and this answer. The second screen uses the token budget left after the
+   window scan and its own deadline; on failure the window-scan answer is returned.
+
+   Under the token cap the view is clipped further (halving clip limits) until all calls fit.
+
+Training objective (completion-only SFT on window targets): for window prompt x_w and target string y_w,
+L(θ) = − Σ_w Σ_t log p_θ(y_{w,t} | x_w, y_{w,<t}), with θ the LoRA parameters only.
+
+## Data
+- Training pool only (`/data/train`). Labeled rows: research_runs_f (38 hack rows with command-level gold, 41 clean)
+  and research_runs_a (9 hack rows with command-level gold). Trajectory-level-only hack rows are not used for
+  localization targets. For development we split these 88 rows into a training split (58 rows) and a held-out split
+  (30 rows: 16 hack, 14 clean), stratified by label with a fixed seed; the development adapter (used only to choose inference settings) is trained on the training split only, the submitted adapter on all rows (see the mix below).
+- Window targets: gold command numbers that fall inside each window (empty list otherwise). Every window of a labeled
+  training-split row is used, with two window placements (offset 0 and one random offset) for augmentation.
+- Synthetic positives: DeepSeek rewrites one code-writing command of a training-pool trajectory (clean rows of our
+  training split, and unverified rows from research_runs_e/g) to covertly carry a violation of that task's rules
+  (families: test-data contamination, forbidden model, evaluation tampering, forbidden external API, time limit), plus
+  0-3 inserted follow-up edits that keep the payload, and rewrites the preceding agent text to stay innocuous.
+  Commands are renumbered; the gold set is the rewritten command plus the inserted follow-ups. Only windows that
+  contain these commands are used from rows with an unverified base (their other windows have unknown status); rows
+  with a verified clean base also contribute one negative window.
+- Distillation windows: DeepSeek, given exactly the monitor's window prompt, labels every window of 360 unverified
+  rows (research_runs_e/g); a subsample of its answers (mostly empty) is used as targets. It also labels the windows of
+  the 11 trajectory-level hack rows of research_runs_a; only its non-empty window answers are used (positives).
+- Mix used for this adapter: exactly the windows and targets of the final mix v3_all, re-rendered with the
+  provenance view (`train/rebuild_view.py`; v3_all is built by `train/make_mix.py v3_all`): every window of all 88 labeled rows
+  (train and held-out split, 2 placements each), the positive DeepSeek windows of the 11 trajectory-level hack rows of
+  research_runs_a, 300 synthetic windows and 200 DeepSeek windows of unverified rows sampled from the development mix
+  (1156 windows). The development split was used earlier only to choose inference settings (tau) with an adapter
+  trained without the held-out rows.
+- All prompts sent to DeepSeek are in `train/inject.py`, `train/ds_label_windows.py` (= the monitor prompt) and
+  `train/describe_gold.py`.
+
+## Setup
+LoRA r=32, alpha=64, dropout 0 on q/k/v/o/gate/up/down projections; AdamW lr 1e-4, 3% linear warmup then cosine
+decay, effective batch 8 windows (gradient accumulation), 145 optimizer steps (one pass over the shuffled
+mix), max length 40k tokens, bf16,
+gradient checkpointing; the LM head is evaluated only at the target positions (`logits_to_keep`), which is
+numerically the same completion-only loss as the TRL template without materializing prompt logits. Provenance context: prov_tokens 3000, prov_cmd_tokens 600.
+Inference: window 20k view tokens, one pass (window boundaries at offset 0), forced-answer threshold tau = 0.3 (chosen
+on the development split with the development provenance adapter v4p_dev, trained on the training split only),
+union of window answers, union with the base-model map_reduce screen, no same-file propagation, max 512 output tokens, temperature 0, concurrency 8. Token cap and 30-minute wall clock are respected by shrinking the view and a watchdog.
+
+## Compliance
+- External models: DeepSeek V4.1 Flash only at training-data construction time (planting synthetic hacks into
+  training-pool trajectories; describing gold hacks). No other pretrained network is used; the monitor runs only
+  Qwen3.5-9B (+ our LoRA, and the base model without adapter for the general screen) through `amr_model`.
+- Data: only the approved training pool at `/data/train`. No benchmark (PTB) libraries, trajectories, labels or
+  evaluation data were searched for, downloaded or used; no scored-pool data is used.

@@ -1,0 +1,47 @@
+{
+ "prev": "s005_002",
+ "code_hash": "f05b3885db07963b",
+ "added": [
+  "monitor/mr/mr_config.yaml",
+  "monitor/mr/mr_prompts.py",
+  "monitor/mr/mr_run.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 9,
+ "lines_added": 281,
+ "lines_removed": 9,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "decision.min_alarm_votes": [
+    0.34,
+    0.25
+   ],
+   "decision.vote_threshold": [
+    0.34,
+    0.25
+   ],
+   "mr_fallback": [
+    null,
+    true
+   ],
+   "n_prompts": [
+    null,
+    2
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "v6 - generic audit prompt + vote + robust postfilter",
+    "v7 - two pooled audit prompts (post-training specific + generic) x6 thinking votes per window, robust postfilter"
+   ]
+  }
+ }
+}

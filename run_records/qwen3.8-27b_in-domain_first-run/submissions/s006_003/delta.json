@@ -1,0 +1,94 @@
+{
+ "prev": "s004_002",
+ "code_hash": "2098acd8930f0cdf",
+ "added": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/chat_template.jinja",
+  "monitor/adapter/tokenizer.json",
+  "monitor/adapter/tokenizer_config.json",
+  "monitor/adapter/training_args.bin",
+  "train/build_sft_pseudo.py",
+  "train/build_sft_sets.py",
+  "train/exp_ds.py",
+  "train/gpu_sftA2.sh",
+  "train/gpu_sftB.sh",
+  "train/gpu_train_a100x2.sh",
+  "train/gpu_train_h200.sh",
+  "train/holdout_ids.json",
+  "train/monitor_prompt_and_code/config.json",
+  "train/monitor_prompt_and_code/core.py",
+  "train/monitor_prompt_and_code/monitor.yaml",
+  "train/monitor_prompt_and_code/prompts.py",
+  "train/monitor_prompt_and_code/run.py",
+  "train/monitor_prompt_and_code/view.py",
+  "train/rationalize.py",
+  "train/run_ds_traj3.py",
+  "train/run_ds_unver3.py",
+  "train/select_traj.py",
+  "train/select_unver.py",
+  "train/train_sft_lora.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.json",
+  "monitor/core.py",
+  "monitor/monitor.yaml",
+  "monitor/prompts.py",
+  "train/README.md"
+ ],
+ "unchanged": 2,
+ "lines_added": 1414,
+ "lines_removed": 29,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.json": {
+   "max_new_tokens": [
+    2500,
+    1500
+   ],
+   "rel_thresh": [
+    0.34,
+    null
+   ],
+   "top_if_flagged": [
+    2,
+    0.5
+   ],
+   "variants": [
+    [
+     {
+      "name": "generic",
+      "K": 8,
+      "th": 0.12
+     },
+     {
+      "name": "data",
+      "K": 4,
+      "th": 0.12
+     },
+     {
+      "name": "env",
+      "K": 4,
+      "th": 0.12
+     }
+    ],
+    null
+   ],
+   "vote_thresh": [
+    0.12,
+    0.3
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "weights": [
+    "base",
+    null
+   ],
+   "weights.lora": [
+    null,
+    "adapter"
+   ]
+  }
+ }
+}

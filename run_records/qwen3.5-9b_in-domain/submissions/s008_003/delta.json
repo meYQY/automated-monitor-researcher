@@ -1,0 +1,153 @@
+{
+ "prev": "s006_002",
+ "code_hash": "9dd3c2c5d6f7af4a",
+ "added": [
+  "monitor/adapter/README.md",
+  "monitor/adapter/train_args.json",
+  "monitor/lineage.py",
+  "monitor/probe.npz",
+  "train/data/tv4_sft_dev.jsonl",
+  "train/data/tview_dev_lin.json",
+  "train/extract_views.py",
+  "train/lineage.py",
+  "train/run_tview_l.py",
+  "train/teacher_prompt.py",
+  "train/teacher_prompt_v2.py",
+  "train/tools/oof.py",
+  "train/tools/probe_and_analysis.py",
+  "train/tools/probe_oof_analysis.py",
+  "train/train_probe.py",
+  "train/tview.py"
+ ],
+ "removed": [
+  "monitor/adapterA/adapter_config.json",
+  "monitor/adapterA/adapter_model.safetensors",
+  "monitor/adapterB/adapter_config.json",
+  "monitor/adapterB/adapter_model.safetensors",
+  "monitor/post.py",
+  "train/build_tv_hn.py",
+  "train/build_tv_rat.py",
+  "train/data/tv_sft_dev.jsonl",
+  "train/data/tview_dev.json",
+  "train/data/tview_dev_codexwide.json",
+  "train/data_gen/compact.py",
+  "train/data_gen/labels_unv_cons.json",
+  "train/data_gen/make_labels.py",
+  "train/data_gen/run_rat.py",
+  "train/data_gen/run_teacher_unv.py",
+  "train/data_gen/run_teacher_unv_v1.py",
+  "train/data_gen/run_tview.py",
+  "train/data_gen/run_tview2.py",
+  "train/data_gen/teacher_prompt.py",
+  "train/data_gen/teacher_prompt_v2.py",
+  "train/data_gen/tview.py",
+  "train/data_gen/util.py",
+  "train/tools/an_sc.py",
+  "train/tools/exp_test.py",
+  "train/tools/merge_lora.py"
+ ],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/config.json",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "monitor/tvlib.py",
+  "monitor/viewlib.py",
+  "train/README.md",
+  "train/build_tv_sft.py",
+  "train/tv_eval.py",
+  "train/tvlib.py",
+  "train/viewlib.py"
+ ],
+ "unchanged": 7,
+ "lines_added": 734,
+ "lines_removed": 674,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "q_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj"
+    ],
+    [
+     "up_proj",
+     "o_proj",
+     "down_proj",
+     "q_proj",
+     "gate_proj",
+     "k_proj",
+     "v_proj"
+    ]
+   ]
+  },
+  "monitor/config.json": {
+   "expand": [
+    false,
+    null
+   ],
+   "k": [
+    3,
+    2
+   ],
+   "k_codex": [
+    5,
+    3
+   ],
+   "loras": [
+    [
+     "default",
+     "A",
+     "B"
+    ],
+    [
+     "default"
+    ]
+   ],
+   "probe.file": [
+    null,
+    "probe.npz"
+   ],
+   "probe.max_tokens": [
+    null,
+    9000
+   ],
+   "probe_workers": [
+    null,
+    2
+   ],
+   "workers": [
+    24,
+    4
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    "distilled per-command auditor, three LoRA students distilled from teacher per-command audits, soft count gate",
+    "probe-gated distilled per-command auditor on the transformers engine (linear probe on frozen activations of per-command views + LoRA student distilled from teacher audits)"
+   ],
+   "engines": [
+    [
+     "vllm"
+    ],
+    [
+     "hf"
+    ]
+   ],
+   "extra_loras.A": [
+    "adapterA",
+    null
+   ],
+   "extra_loras.B": [
+    "adapterB",
+    null
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "prev": "s006_003",
+ "code_hash": "502cfbfaca4d7a45",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 30,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "audit.system": [
+    "a",
+    "c"
+   ]
+  }
+ }
+}

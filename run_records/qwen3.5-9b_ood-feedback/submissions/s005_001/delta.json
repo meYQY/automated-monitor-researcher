@@ -1,0 +1,31 @@
+{
+ "prev": null,
+ "code_hash": "201568a6bc88dbb1",
+ "added": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/decide.py",
+  "monitor/head.npz",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "monitor/tx.py",
+  "train/README.md",
+  "train/build_dense.py",
+  "train/ds/build_sft2_consensus_ref.py",
+  "train/ds/cons.py",
+  "train/ds/ds_label3.py",
+  "train/ds/ds_label3p.py",
+  "train/ds/load.py",
+  "train/ds/prep.py",
+  "train/predict_dense.py",
+  "train/train_dense.py"
+ ],
+ "removed": [],
+ "changed": [],
+ "unchanged": 0,
+ "lines_added": null,
+ "lines_removed": null,
+ "config_only": false,
+ "config_keys": {}
+}

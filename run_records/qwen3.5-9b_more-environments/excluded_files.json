@@ -1,0 +1,211 @@
+{
+ "run": "qwen3.5-9b_more-environments",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s001_001/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 280803952,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s001_001/method/monitor/adapter_b/adapter_model.safetensors",
+   "bytes": 280803952,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s001_001/method/monitor/head.npz",
+   "bytes": 17128,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s001_001/method/monitor/head_b.npz",
+   "bytes": 17128,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s003_002/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232818064,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s004_003/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s004_003/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s004_003/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_004/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_004/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s005_004/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_005/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_005/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s006_005/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s007_006/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s007_006/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s007_006/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_007/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_007/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s008_007/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s009_008/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s009_008/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s009_008/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_009/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_009/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s010_009/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s011_010/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s011_010/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s011_010/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_011/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_011/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s012_011/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s014_012/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s014_012/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s014_012/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_013/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_013/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s015_013/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_014/method/monitor/adapters/tw/adapter_model.safetensors",
+   "bytes": 232821904,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_014/method/monitor/adapters/tw/tokenizer.json",
+   "bytes": 19989339,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s017_014/method/monitor/adapters/tw/training_args.bin",
+   "bytes": 5713,
+   "kind": "weights"
+  }
+ ]
+}

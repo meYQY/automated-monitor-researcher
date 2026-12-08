@@ -1,0 +1,75 @@
+{
+ "prev": "s005_002",
+ "code_hash": "186fe3448bdb8224",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "monitor/stage2.py"
+ ],
+ "unchanged": 2,
+ "lines_added": 174,
+ "lines_removed": 124,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "call1.k_prefs": [
+    null,
+    [
+     2,
+     1
+    ]
+   ],
+   "call1.n_samples": [
+    3,
+    2
+   ],
+   "call1.out_estimate": [
+    25000,
+    14000
+   ],
+   "sample_deadline_frac": [
+    0.6,
+    0.5
+   ],
+   "spend.max_cny": [
+    null,
+    0.5
+   ],
+   "spend.price_in": [
+    null,
+    0.89
+   ],
+   "spend.price_out": [
+    null,
+    4.7
+   ],
+   "spend.retry_reserve_cny": [
+    null,
+    0.12
+   ],
+   "spend.s2_cny": [
+    null,
+    0.04
+   ],
+   "spend.target_cny": [
+    null,
+    0.36
+   ],
+   "spend.third_reserve_cny": [
+    null,
+    0.15
+   ],
+   "third_deadline_frac": [
+    null,
+    0.55
+   ],
+   "view.max_level_k2": [
+    null,
+    4
+   ]
+  }
+ }
+}

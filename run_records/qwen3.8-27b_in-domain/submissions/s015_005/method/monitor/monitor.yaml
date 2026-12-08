@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: {lora: adapter_a}
+extra_loras: {b: adapter_b, c: adapter_c, d: adapter_d, e: adapter_e, f: adapter_f}
+engines: [vllm]
+vllm_args: []
+description: "v5b - ensemble of 4 dual-format SFT LoRA adapters (stage-1 readout and stage-2 votes) plus 2 write-up-format adapters (stage-2 votes), long token-budget stage-1 view, cheaper stage-2 view, readout threshold plus pooled reasoning and direct votes"

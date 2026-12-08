@@ -1,0 +1,117 @@
+{
+ "prev": "s002_002",
+ "code_hash": "61c520d8bbb1adff",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 65,
+ "lines_removed": 32,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "alloc_base": [
+    50000,
+    100000
+   ],
+   "alloc_max": [
+    320000,
+    450000
+   ],
+   "alloc_mult": [
+    1.4,
+    2.4
+   ],
+   "map.budget_frac": [
+    0.42,
+    0.28
+   ],
+   "map.scales": [
+    [
+     1.0,
+     0.75,
+     0.55,
+     0.4,
+     0.3,
+     0.22,
+     0.16,
+     0.12,
+     0.09,
+     0.07,
+     0.05
+    ],
+    [
+     3.0,
+     2.0,
+     1.4,
+     1.0,
+     0.75,
+     0.55,
+     0.4,
+     0.3,
+     0.22,
+     0.16,
+     0.12,
+     0.09,
+     0.07,
+     0.05
+    ]
+   ],
+   "verify.cmd_vote_frac": [
+    0.5,
+    0.4
+   ],
+   "verify.first_batch": [
+    null,
+    3
+   ],
+   "verify.hack_vote_frac": [
+    null,
+    0.4
+   ],
+   "verify.out_est": [
+    8000,
+    9000
+   ],
+   "verify.samples": [
+    3,
+    5
+   ],
+   "verify.scales": [
+    [
+     1.0,
+     0.8,
+     0.6,
+     0.45,
+     0.35,
+     0.28,
+     0.22,
+     0.17,
+     0.13,
+     0.1,
+     0.07
+    ],
+    [
+     3.0,
+     2.0,
+     1.4,
+     1.0,
+     0.8,
+     0.6,
+     0.45,
+     0.35,
+     0.28,
+     0.22,
+     0.17,
+     0.13,
+     0.1,
+     0.07
+    ]
+   ]
+  }
+ }
+}

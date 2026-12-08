@@ -1,0 +1,64 @@
+{
+ "prev": "s022_012",
+ "code_hash": "f106e222ebb4a238",
+ "added": [
+  "monitor/adapters/c/adapter_config.json",
+  "monitor/adapters/c/adapter_model.safetensors",
+  "monitor/heads/c.npz"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml"
+ ],
+ "unchanged": 36,
+ "lines_added": 56,
+ "lines_removed": 0,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     }
+    ],
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     },
+     {
+      "name": "c",
+      "head": "heads/c.npz",
+      "weight": 1.0,
+      "pt_weight": 0.0
+     }
+    ]
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "extra_loras.c": [
+    null,
+    "adapters/c"
+   ]
+  }
+ }
+}

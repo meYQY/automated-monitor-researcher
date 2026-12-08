@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: {lora: adapter_a}
+extra_loras: {b: adapter_b, c: adapter_c}
+engines: [vllm]
+vllm_args: []
+description: v3 ensemble of 3 SFT LoRA adapters, reasoning+direct samples, trajectory score threshold

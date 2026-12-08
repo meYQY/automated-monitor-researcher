@@ -1,0 +1,36 @@
+{
+ "prev": "s015_009",
+ "code_hash": "06dc7e9fbf2db5bc",
+ "added": [
+  "train/evalL.py",
+  "train/evalcut.py",
+  "train/labB3L.py",
+  "train/labL.py",
+  "train/lineage_prompt.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts_gen.py",
+  "monitor/prompts_ptb.py",
+  "monitor/run.py",
+  "train/README.md",
+  "train/manifest.md"
+ ],
+ "unchanged": 13,
+ "lines_added": 293,
+ "lines_removed": 31,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "gen_conv": [
+    "minimal",
+    "tight"
+   ],
+   "lineage_cut": [
+    null,
+    true
+   ]
+  }
+ }
+}

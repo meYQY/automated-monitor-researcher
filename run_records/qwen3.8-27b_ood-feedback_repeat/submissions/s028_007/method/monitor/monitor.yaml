@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: "v12 - two pooled audit prompts x6 thinking votes per window, vote threshold 2 of 12; task-adaptive (post-training vs other tasks); other tasks: union with map-reduce screen, then guarded trace-family post-filter"

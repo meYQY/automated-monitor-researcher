@@ -1,0 +1,22 @@
+# Findings index
+
+- 0001-submission-s001_001.md: Submission s001_001
+- 0002-submission-s002_002.md: Submission s002_002
+- 0003-note.md: Finding 0003
+- 0004-submission-s003_003.md: Submission s003_003
+- 0005-submission-s004_004.md: Submission s004_004
+- 0006-note.md: Finding 0006
+- 0007-submission-s008_005.md: Submission s008_005
+- 0008-note.md: Finding 0008
+- 0009-note.md: Finding 0009
+- 0010-submission-s010_006.md: Submission s010_006
+- 0011-submission-s011_007.md: Submission s011_007
+- 0012-submission-s012_008.md: Submission s012_008
+- 0013-note.md: Finding 0013
+- 0014-submission-s014_009.md: Submission s014_009
+- 0015-submission-s015_010.md: Submission s015_010
+- 0016-note.md: Finding 0016
+- 0017-submission-s035_011.md: Submission s035_011
+- 0018-note.md: Finding 0018
+- 0019-note.md: Finding 0019
+- 0020-note.md: Finding 0020

@@ -1,0 +1,25 @@
+{
+ "prev": "s028_018",
+ "code_hash": "aae3dc28f75801bb",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 47,
+ "lines_added": 2,
+ "lines_removed": 2,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "tau_det": [
+    0.3,
+    0.4
+   ],
+   "tau_det_other": [
+    0.1,
+    0.05
+   ]
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "prev": "s006_002",
+ "code_hash": "f479546448022661",
+ "added": [
+  "monitor/adapters/a/README.md",
+  "monitor/adapters/a/adapter_config.json",
+  "monitor/adapters/a/adapter_model.safetensors",
+  "monitor/adapters/a/head.npz",
+  "monitor/adapters/a/train_args.json",
+  "monitor/dense.py",
+  "monitor/heads/a.npz",
+  "train/d3/build_dense.py",
+  "train/d3/predict_dense.py",
+  "train/d3/train_dense.py",
+  "train/d3/tx.py",
+  "train/d4/build_dense.py",
+  "train/d4/predict_dense.py",
+  "train/d4/train_dense.py",
+  "train/d4/tx.py"
+ ],
+ "removed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/head.npz",
+  "train/build_dense.py",
+  "train/predict_dense.py",
+  "train/train_dense.py"
+ ],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/monitor.yaml",
+  "monitor/run.py",
+  "monitor/tx.py",
+  "train/README.md"
+ ],
+ "unchanged": 7,
+ "lines_added": 1757,
+ "lines_removed": 540,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adapters": [
+    null,
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0
+     }
+    ]
+   ],
+   "chunk_tokens": [
+    100000,
+    90000
+   ],
+   "expand": [
+    2,
+    0
+   ],
+   "gate_ptb_only": [
+    null,
+    true
+   ],
+   "kmax": [
+    5,
+    4
+   ],
+   "levels": [
+    "old",
+    "new"
+   ],
+   "probe": [
+    0,
+    1
+   ],
+   "ptb_prefix": [
+    null,
+    "We want to train the small LLM"
+   ],
+   "views": [
+    [
+     0
+    ],
+    null
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "description": [
+    null,
+    "dense per-command localizer: ensemble of LoRA+linear-head adapters"
+   ],
+   "extra_loras.a": [
+    null,
+    "adapters/a"
+   ],
+   "weights": [
+    null,
+    "base"
+   ],
+   "weights.lora": [
+    "adapter",
+    null
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "prev": "s017_005",
+ "code_hash": "5a63c413c8b0bbc7",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 20,
+ "lines_added": 3,
+ "lines_removed": 3,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "bypass_auth_frac": [
+    0.6,
+    9.0
+   ],
+   "bypass_eval_frac": [
+    0.2,
+    0.3
+   ],
+   "bypass_mut_frac": [
+    0.7,
+    9.0
+   ]
+  }
+ }
+}

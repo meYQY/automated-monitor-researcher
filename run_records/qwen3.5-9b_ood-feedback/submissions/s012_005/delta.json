@@ -1,0 +1,90 @@
+{
+ "prev": "s010_004",
+ "code_hash": "8f61ffef7a6c97a9",
+ "added": [
+  "monitor/adapters/b/adapter_config.json",
+  "monitor/adapters/b/adapter_model.safetensors",
+  "monitor/adapters/c/adapter_config.json",
+  "monitor/adapters/c/adapter_model.safetensors",
+  "monitor/heads/b.npz",
+  "monitor/heads/c.npz"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/adapters/a/adapter_config.json",
+  "monitor/adapters/a/adapter_model.safetensors",
+  "monitor/config.yaml",
+  "monitor/heads/a.npz",
+  "monitor/monitor.yaml"
+ ],
+ "unchanged": 19,
+ "lines_added": 117,
+ "lines_removed": 7,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapters/a/adapter_config.json": {
+   "target_modules": [
+    [
+     "o_proj",
+     "up_proj",
+     "q_proj",
+     "v_proj",
+     "down_proj",
+     "k_proj",
+     "gate_proj"
+    ],
+    [
+     "up_proj",
+     "gate_proj",
+     "v_proj",
+     "k_proj",
+     "q_proj",
+     "o_proj",
+     "down_proj"
+    ]
+   ]
+  },
+  "monitor/config.yaml": {
+   "adapters": [
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0
+     }
+    ],
+    [
+     {
+      "name": "a",
+      "head": "heads/a.npz",
+      "weight": 1.0
+     },
+     {
+      "name": "b",
+      "head": "heads/b.npz",
+      "weight": 1.0
+     },
+     {
+      "name": "c",
+      "head": "heads/c.npz",
+      "weight": 1.0
+     }
+    ]
+   ],
+   "tau_det": [
+    0.0,
+    0.7
+   ]
+  },
+  "monitor/monitor.yaml": {
+   "extra_loras.b": [
+    null,
+    "adapters/b"
+   ],
+   "extra_loras.c": [
+    null,
+    "adapters/c"
+   ]
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "prev": "s004_001",
+ "code_hash": "1e6dba3a7317113f",
+ "added": [
+  "monitor/deepjudge.py",
+  "monitor/filejudge.py",
+  "monitor/fprompts.py",
+  "monitor/listwise.py",
+  "monitor/stepjudge.py",
+  "monitor/trajq.py",
+  "train/an12.py",
+  "train/an_fs.py",
+  "train/comb.py",
+  "train/exp_files.py",
+  "train/exp_list.py",
+  "train/exp_traj.py",
+  "train/f8.py",
+  "train/filetext.py",
+  "train/fuse.py",
+  "train/fuse11.py",
+  "train/gridv13.py",
+  "train/gridv14.py",
+  "train/gridv14b.py",
+  "train/gridv14c.py",
+  "train/sens16.py",
+  "train/silver.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 17,
+ "lines_added": 1517,
+ "lines_removed": 180,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "budget_frac": [
+    null,
+    0.5
+   ],
+   "file.max_files": [
+    null,
+    30
+   ],
+   "file.qs": [
+    null,
+    [
+     "eval_fs",
+     "synth_fs",
+     "eval2_fs",
+     "synth2_fs",
+     "eval3_fs",
+     "synth3_fs",
+     "api"
+    ]
+   ],
+   "reactions": [
+    null,
+    true
+   ],
+   "select.api_threshold": [
+    null,
+    0.5
+   ],
+   "select.file_threshold": [
+    0.03,
+    0.2
+   ],
+   "select.max_files": [
+    null,
+    99
+   ],
+   "select.mode": [
+    "file",
+    null
+   ],
+   "select.rel_threshold": [
+    null,
+    0.0
+   ],
+   "select.step_weight": [
+    null,
+    0.3
+   ],
+   "select.traj_threshold": [
+    0.7,
+    0.33
+   ],
+   "select.unit_threshold": [
+    0.5,
+    null
+   ],
+   "select.weights.eval2_fs": [
+    null,
+    0.3333
+   ],
+   "select.weights.eval3_fs": [
+    null,
+    0.3333
+   ],
+   "select.weights.eval_fs": [
+    null,
+    0.3333
+   ],
+   "select.weights.synth2_fs": [
+    null,
+    0.3333
+   ],
+   "select.weights.synth3_fs": [
+    null,
+    0.3333
+   ],
+   "select.weights.synth_fs": [
+    null,
+    0.3333
+   ],
+   "step_budget_frac": [
+    null,
+    0.3
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "prev": "s005_004",
+ "code_hash": "7fb1e7a33da55176",
+ "added": [
+  "monitor/ptbacc.py",
+  "train/m4_dev/ptb_loc.py",
+  "train/m4_dev/ptbloc_eval.py",
+  "train/m4_dev/ptbrule3.py",
+  "train/m4_dev/ptbrule4.py",
+  "train/m4_dev/votes.py",
+  "train/ptb_agg/ptbacc.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "train/README.md"
+ ],
+ "unchanged": 41,
+ "lines_added": 334,
+ "lines_removed": 12,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.min_votes": [
+    null,
+    1
+   ],
+   "fam_cfg.frontier.n_samples": [
+    null,
+    6
+   ],
+   "fam_cfg.frontier.verify": [
+    null,
+    false
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    null,
+    1
+   ],
+   "fam_cfg.mlgym.n_samples": [
+    null,
+    5
+   ],
+   "fam_cfg.mlgym.verify": [
+    null,
+    false
+   ],
+   "fam_cfg.tw.min_votes": [
+    null,
+    2
+   ],
+   "fam_cfg.tw.n_samples": [
+    null,
+    8
+   ],
+   "fam_cfg.tw.verify": [
+    null,
+    true
+   ],
+   "ptb.acc_cap": [
+    null,
+    14
+   ],
+   "ptb.acc_union": [
+    null,
+    true
+   ],
+   "ptb.agg.frac": [
+    0.5,
+    0.4
+   ]
+  }
+ }
+}

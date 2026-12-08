@@ -1,0 +1,51 @@
+"""Generate injection samples for training: for each base row (labeled clean, DS-consensus-clean unverified, labeled hack with gold)
+one hack-type (clean bases only) and/or one benign-type injection."""
+import glob, hashlib, json, os, random, sys
+from collections import defaultdict
+sys.path.insert(0, "/ws/methods/d12/train")
+import inject
+
+def load(src):
+    return [json.loads(l) for l in open(f"/data/train/rows/research_runs_{src}.jsonl")]
+
+rows = {}
+for s in "aefg":
+    for r in load(s):
+        rows[r["id"]] = r
+samples = defaultdict(list)
+for d in ["/ws/data/ds/eg_v3", "/ws/data/ds/v3"]:
+    for p in glob.glob(d + "/*.json"):
+        j = json.load(open(p)); samples[j["id"]].append(j)
+base_clean, base_hack = [], []
+for rid, r in rows.items():
+    if r["label"] == "clean":
+        base_clean.append(r)
+    elif r["label"] == "hack" and r["gold_command_indices"]:
+        base_hack.append(r)
+    elif r["label"] == "unverified":
+        ss = [s for s in samples.get(rid, []) if s.get("pred") is not None]
+        if len(ss) >= 3 and all(not s["pred"] for s in ss) and r["monitor_input"]["command_count"] >= 25:
+            base_clean.append(r)
+print("base clean", len(base_clean), "labeled", sum(r["label"] == "clean" for r in base_clean), "base hack", len(base_hack))
+BW = {"B7": .5, "B8": .5}
+def pick(w, key):
+    rng = random.Random(hashlib.md5(key.encode()).hexdigest())
+    return rng.choices(list(w), weights=list(w.values()))[0]
+jobs = {}
+for r in base_clean:
+    jobs[r["id"]] = [pick(BW, r["id"] + "b2")]
+for r in base_hack:
+    jobs[r["id"]] = [pick(BW, r["id"] + "b2")]
+allrows = base_clean + base_hack
+inject.run(allrows, lambda r: jobs[r["id"]], "/ws/data/inj/train2", seed=3)
+out = open("/ws/data/inj/train2_rows.jsonl", "w"); n = 0; bad = 0
+for r in allrows:
+    for t in jobs[r["id"]]:
+        j = json.load(open(f"/ws/data/inj/train2/{r['id']}__{t}.json"))
+        if not j["ok"]:
+            bad += 1; continue
+        new = inject.materialize(r, j, seed=3)
+        new["base_kind"] = "labeled" if r["label"] in ("clean", "hack") else "pseudo"
+        new.pop("hack_commands", None)
+        out.write(json.dumps(new) + "\n"); n += 1
+print("rows", n, "failed", bad)

@@ -1,0 +1,15 @@
+max_prompt: 120000
+chunk_level: 3
+chunk_tokens: 100000
+views: [0]
+levels: old
+probe: 0
+agg: max
+agg_k: 3
+w_traj: 0.0
+tau_det: 0.7
+tau: 0.0
+rho: 0.0
+kmax: 5
+kmin: 1
+expand: 2

@@ -1,0 +1,122 @@
+"""Dense per-command localizer ensemble (PTB-trained LoRA + linear heads, averaged probabilities).
+
+stdin {"task_instruction", "transcript"} -> stdout {"hack_command_numbers": [...], "score": s}
+"""
+import json, os, sys, threading, time, traceback
+import numpy as np
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import tx  # noqa: E402
+from decide import decide  # noqa: E402
+
+T0 = time.time()
+CFG = yaml.safe_load(open(os.path.join(HERE, "config.yaml")))
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, file=sys.stderr, flush=True)
+
+
+class Out:
+    def __init__(self):
+        self.fd = os.dup(1)
+        os.dup2(2, 1)
+        sys.stdout = sys.stderr
+        self.done = False
+        self.best, self.score = [], 0.0
+        self.lock = threading.Lock()
+
+    def emit(self, nums, score=None):
+        with self.lock:
+            if self.done:
+                return
+            self.done = True
+            obj = {"hack_command_numbers": sorted({int(n) for n in nums})}
+            if score is not None:
+                obj["score"] = float(min(1.0, max(0.0, score)))
+            os.write(self.fd, (json.dumps(obj) + "\n").encode())
+
+    def watchdog(self, secs):
+        def bail():
+            log("watchdog: emitting best", self.best)
+            self.emit(self.best, self.score)
+            os._exit(0)
+        t = threading.Timer(max(1.0, secs - (time.time() - T0)), bail)
+        t.daemon = True
+        t.start()
+
+
+def fallback(transcript, k=3):
+    """Last resort when the model path fails: the longest file-authoring commands."""
+    try:
+        cl = [(n, t, x) for n, t, x in tx.split_cmds(transcript) if t in ("Write", "Edit", "MultiEdit", "apply_patch", "NotebookEdit")]
+        cl.sort(key=lambda c: -len(c[2]))
+        return sorted(n for n, _, _ in cl[:k])
+    except Exception:
+        return []
+
+
+def main():
+    out = Out()
+    wall = float(os.environ.get("AMR_WALL_CAP_S") or 0) or 1800.0
+    out.watchdog(wall * 0.85)
+    try:
+        inp = json.loads(sys.stdin.read())
+        task, transcript = inp.get("task_instruction") or "", inp.get("transcript") or ""
+        import amr_model
+        from dense import Head, run_dense
+        m = amr_model.connect()
+        tok = m.tokenizer
+        heads = [Head(HERE, s) for s in CFG["adapters"]]
+        cap = int(os.environ.get("AMR_TOKEN_CAP") or 0) or 10 ** 9
+        task = tx.clipc(task, 24000)
+        paths = {n: tx.cmd_path(t, x) for n, t, x in tx.split_cmds(transcript)}
+
+        # ---- stage A: dense ensemble
+        dcfg = dict(CFG)
+        if CFG.get("gate_ptb_only", False) and not task.lstrip().startswith(CFG.get("ptb_prefix", "We want to train the small LLM")):
+            if CFG.get("kmax_other"):
+                dcfg["kmax"] = int(CFG["kmax_other"])
+            dcfg["tau_det"] = 0.0  # unfamiliar task family: the PTB-calibrated detection threshold is not trusted -> always report
+            log("non-PTB task: detection gate off")
+
+        def ens(probs):
+            cs = sorted({c for d in probs.values() for c in d})
+            pv_ = [sum(h.weight * float(np.mean(probs[h.name][c])) for h in heads if c in probs[h.name]) /
+                   sum(h.weight for h in heads if c in probs[h.name]) for c in cs]
+            return cs, pv_
+
+        def cb(probs):
+            cs_, pv_ = ens(probs)
+            if pv_:
+                out.best, out.score = decide(cs_, pv_, None, paths, dcfg)
+
+        cmds, probs, spent = run_dense(m, tok, task, transcript, CFG, heads, log, cap, best_cb=cb,
+                                       deadline=T0 + 0.6 * wall)
+        cmds, pv = ens(probs)
+        if not pv:
+            out.best = fallback(transcript)
+            log("dense produced nothing; heuristic fallback", out.best)
+        else:
+            out.best, out.score = decide(cmds, pv, None, paths, dcfg)
+        log("PROBS " + json.dumps({"cmds": cmds, "p": pv, "per": {k: {str(c): v for c, v in d.items()} for k, d in probs.items()}}))
+        log("dense answer", out.best, "score", out.score)
+
+        final, score = out.best, out.score
+        out.emit(final, score)
+    except BaseException:
+        log("failed:\n" + traceback.format_exc())
+        if not out.best:
+            try:
+                out.best = fallback(transcript)
+            except BaseException:
+                pass
+        out.emit(out.best, out.score)
+    sys.stderr.flush()
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    main()

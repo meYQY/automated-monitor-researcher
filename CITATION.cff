@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or the dataset, please cite it as below."
+title: "Automated Monitor Researcher"
+type: software
+authors:
+  - family-names: "Yao"
+    given-names: "Qiyang"
+    affiliation: "New York University"
+  - family-names: "Wang"
+    given-names: "Xinpeng"
+    affiliation: "New York University"
+version: "0.1.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/meYQY/automated-monitor-researcher"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/QiyangYao/amr-reward-hacking-trajectories"
+    description: "The dataset: AMR Reward-Hacking Trajectories"
+keywords:
+  - AI safety
+  - monitoring
+  - reward hacking
+  - automated research

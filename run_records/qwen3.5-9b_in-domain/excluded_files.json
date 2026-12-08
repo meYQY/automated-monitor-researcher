@@ -1,0 +1,146 @@
+{
+ "run": "qwen3.5-9b_in-domain",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s004_001/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116429720,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s004_001/method/monitor/adapterB/adapter_model.safetensors",
+   "bytes": 116429720,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116429720,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/adapterA/adapter_model.safetensors",
+   "bytes": 116429720,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/adapterB/adapter_model.safetensors",
+   "bytes": 116429720,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/train/data/tv_sft_dev.jsonl",
+   "bytes": 15229523,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/probe.npz",
+   "bytes": 17400,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/train/data/tv4_sft_dev.jsonl",
+   "bytes": 20796784,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s010_004/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_004/method/monitor/probe.npz",
+   "bytes": 17400,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_004/method/train/data/tv4_sft_dev.jsonl",
+   "bytes": 20796784,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s013_005/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_005/method/monitor/probe.npz",
+   "bytes": 17400,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_005/method/train/data/tv4_sft_dev.jsonl",
+   "bytes": 20796784,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s013_005/method/train/data/tv7b_sft.jsonl",
+   "bytes": 50925657,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s016_006/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s016_006/method/monitor/adapter_t7/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s016_006/method/monitor/adapter_t8a/adapter_model.safetensors",
+   "bytes": 465602056,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s016_006/method/monitor/probe.npz",
+   "bytes": 17400,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s016_006/method/train/data/tv4_sft_dev.jsonl",
+   "bytes": 20796784,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s016_006/method/train/data/tv7b_sft.jsonl",
+   "bytes": 50925657,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s019_007/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_007/method/monitor/adapter_t7/adapter_model.safetensors",
+   "bytes": 116425880,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_007/method/monitor/adapter_t8a/adapter_model.safetensors",
+   "bytes": 465602056,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_007/method/monitor/probe.npz",
+   "bytes": 17400,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_007/method/train/data/tv4_sft_dev.jsonl",
+   "bytes": 20796784,
+   "kind": "large data file (> 5 MB)"
+  },
+  {
+   "path": "submissions/s019_007/method/train/data/tv7b_sft.jsonl",
+   "bytes": 50925657,
+   "kind": "large data file (> 5 MB)"
+  }
+ ]
+}

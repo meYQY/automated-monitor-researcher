@@ -1,0 +1,5 @@
+entry: python3 run.py
+weights: base
+engines: [vllm]
+vllm_args: []
+description: v9 - two pooled audit prompts x6 thinking votes per window; task-adaptive (post-training vs other tasks); trace-family post-filter also for non-post-training tasks with known scaffold vocabularies

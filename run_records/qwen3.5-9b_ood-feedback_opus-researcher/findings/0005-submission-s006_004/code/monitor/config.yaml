@@ -1,0 +1,59 @@
+# window-scan monitor
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 64
+max_task_tokens: 6000
+safety_frac: 0.03
+default_wall_cap_s: 1800
+watchdog_frac: 0.92
+deadline_frac: 0.85
+lora: default            # "default" = the package adapter (or base if weights: base); "none" = base model
+
+view:
+  cmd_tokens: 12000      # a [CMD n] block is clipped (head + tail) beyond this
+  result_tokens: 300     # its tool output
+  pre_tokens: 300        # agent reasoning/messages right before it
+  prov_tokens: 3000 # cross-window provenance context per window (0 = off)
+  prov_cmd_tokens: 600   # per earlier command shown
+
+window:
+  tokens: 20000          # view tokens per call
+  passes: 1              # >1: extra passes with shifted window boundaries
+  concurrency: 8
+  enable_thinking: false
+  max_tokens: 512
+  score_nonempty: false
+  force_threshold: 0.3 # greedy empty but P(non-empty) >= this -> use the forced non-empty list
+  force_log_threshold: null  # only log the forced list (offline threshold sweeps)
+  sampling: {temperature: 0.0, top_p: 1.0, top_k: -1, presence_penalty: 0.0}
+
+ensemble:
+  members: null          # e.g. [default,m1,m2] (extra_loras names); null = the single 'lora' above
+  threshold: null        # report c if mean over members of (window pn x [c in member's greedy-or-forced list]) >= this
+  log_threshold: 0.05    # forced lists are computed when greedy is empty and pn >= this
+
+min_votes: 1
+propagate_same_file: false   # add later writes/edits of a flagged file
+propagate_siblings: false    # ... and later Writes of versioned copies (x.py -> x_v2.py)
+nonempty_threshold: null
+
+sampling:
+  thinking: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+  non_thinking: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+
+# second screen: the map_reduce reference program on the BASE model (lora None); its answer is united with ours
+mr_union: true 
+mr:
+  max_task_tokens: 8000
+  safety_frac: 0.02
+  map_deadline_frac: 0.7
+  chunking:
+    chunk_tokens: 40000
+    max_chunk_tokens: 160000
+    max_block_tokens: 16000
+    tool_result_clip_levels: [4000, 1500, 500, 150]
+    head_frac: 0.3
+  map: {enable_thinking: false, max_tokens: 1024, concurrency: 8, retry_without_thinking: true, retry_max_tokens: 1024, force_k: 0, lora: null}
+  reduce: {mode: llm, top_k: 10, topk_min_confidence: 0.0, enable_thinking: true, max_tokens: 8192, retry_without_thinking: true,
+           retry_max_tokens: 1024, max_candidates: 30, max_reserve_frac: 0.3, min_confidence: 0.0, candidate_cmd_tokens: 1500,
+           candidate_result_tokens: 300, summary_tokens: 120, threshold: 0.8, max_threshold_commands: 10, lora: null}

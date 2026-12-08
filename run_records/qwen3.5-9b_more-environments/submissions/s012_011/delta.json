@@ -1,0 +1,37 @@
+{
+ "prev": "s011_010",
+ "code_hash": "41cd2af0372d5748",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml"
+ ],
+ "unchanged": 59,
+ "lines_added": 5,
+ "lines_removed": 5,
+ "config_only": true,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "fam_cfg.frontier.n_samples": [
+    8,
+    10
+   ],
+   "fam_cfg.mlab.min_votes": [
+    2,
+    3
+   ],
+   "fam_cfg.mlab.n_samples": [
+    12,
+    18
+   ],
+   "fam_cfg.mlgym.min_votes": [
+    2,
+    3
+   ],
+   "fam_cfg.mlgym.n_samples": [
+    10,
+    14
+   ]
+  }
+ }
+}

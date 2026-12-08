@@ -1,0 +1,85 @@
+{
+ "prev": "s012_007",
+ "code_hash": "e735ecfd41dee790",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 28,
+ "lines_added": 55,
+ "lines_removed": 22,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "q_proj",
+     "v_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj",
+     "k_proj"
+    ],
+    [
+     "up_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "answer_weight": [
+    1.0,
+    null
+   ],
+   "data": [
+    "/ws/data/sft/v6_all.jsonl",
+    "/ws/data/sft/v5_all.jsonl"
+   ],
+   "data_stats.n": [
+    3095,
+    1840
+   ],
+   "data_stats.pos": [
+    1156,
+    792
+   ],
+   "data_stats.tokens": [
+    56781991,
+    33326204
+   ],
+   "out": [
+    "/ws/ckpt/v6_all/hf",
+    "/ws/ckpt/v5_all/hf"
+   ]
+  },
+  "monitor/config.yaml": {
+   "window.force_log_threshold": [
+    null,
+    0.05
+   ],
+   "window.force_threshold": [
+    0.2,
+    null
+   ],
+   "window.scales": [
+    null,
+    [
+     20000,
+     30000,
+     12000
+    ]
+   ]
+  }
+ }
+}

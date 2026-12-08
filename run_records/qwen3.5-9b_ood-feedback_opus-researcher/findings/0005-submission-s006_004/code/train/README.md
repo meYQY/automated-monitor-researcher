@@ -1,0 +1,27 @@
+# window-scan training program
+
+All learned components = one LoRA adapter on Qwen3.5-9B. Pipeline (run from /ws; DeepSeek via amr_tools):
+
+1. `make_labeled.py`: labeled rows of the training pool (research_runs_f/a; hack rows with command-level gold + clean
+   rows) -> /ws/data/dev_labeled.jsonl; `split_ids.json` = development split (58 train / 30 val ids).
+2. `describe_gold.py` (DeepSeek): short descriptions of the gold hacks of the train split (used only to write the
+   category list of the injection prompt; not training targets).
+3. `inject.py` (DeepSeek): synthetic covert-hack injection into clean rows of the train split and unverified rows
+   (research_runs_e/g) -> /ws/data/synth/inject_v1.jsonl (368 rows) and inject_v2.jsonl (135 rows, second seed).
+   The prompt is in the file.
+4. `ds_label_windows.py` (DeepSeek, same view and prompt as the monitor): window labels for unverified rows
+   (-> ds/unv_windows_a/b.jsonl, 2 x 180 rows) and, with --traj_hack_a, for the 11 trajectory-level hack rows of
+   research_runs_a (-> ds/traj_a_windows.jsonl; only positive windows are used).
+5. `build_sft.py`: renders rows with the monitor's own view code (monitor/views.py, config.yaml) into ~20k-token
+   windows with targets {"hack_command_numbers": [gold commands in the window]}:
+   - v1_nods: --real split_train --synth inject_v1 (2 window placements per real row; synthetic rows contribute their
+     positive windows and, for clean bases, one negative window)
+   - synth_v2: --synth inject_v2;  real_val: --real split_val
+   `mix.py` subsamples/merges window files (v1 = v1_nods with part of the negative windows + 191 DeepSeek windows).
+6. `make_mix.py v2` (development mix, train split only) / `make_mix.py v3_all` (final mix, all labeled rows).
+7. `train_lora_fast.py` (via `gpu_train_eval.sh`): completion-only LoRA SFT; logits only on the target positions.
+   `train_sft_lora.py` is the TRL template version (same objective) kept for reference.
+8. `rebuild_view.py --mix v3_all.jsonl --config cfg_prov.yaml --out v4p_all.jsonl`: the same windows/targets
+   re-rendered with cross-window provenance context (view.prov_tokens 3000; `cfg_prov.yaml` = monitor config with
+   provenance on). Also `--mix v2.jsonl -> v4p_dev.jsonl` (development).
+No downloaded sources (no external datasets or models) are used; manifest of downloads: none.

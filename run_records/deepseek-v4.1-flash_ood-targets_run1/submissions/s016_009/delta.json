@@ -1,0 +1,60 @@
+{
+ "prev": "s015_008",
+ "code_hash": "9bae2fff97c2ebff",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py",
+  "train/MANIFEST.md"
+ ],
+ "unchanged": 9,
+ "lines_added": 97,
+ "lines_removed": 13,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "codex_runs.add_only": [
+    null,
+    true
+   ],
+   "codex_runs.enabled": [
+    null,
+    true
+   ],
+   "codex_runs.max_per_script": [
+    null,
+    99
+   ],
+   "condense.cmd_tokens": [
+    1500,
+    6000
+   ],
+   "condense.write_tokens": [
+    5000,
+    12000
+   ],
+   "generic_overrides.verify.lineage": [
+    null,
+    false
+   ],
+   "max_task_tokens": [
+    8000,
+    20000
+   ],
+   "prune.edit_min_chars": [
+    null,
+    3000
+   ],
+   "prune.opencode_edits": [
+    null,
+    true
+   ],
+   "verify.cmd_tokens": [
+    2500,
+    6000
+   ]
+  }
+ }
+}

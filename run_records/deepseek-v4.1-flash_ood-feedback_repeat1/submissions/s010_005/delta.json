@@ -1,0 +1,46 @@
+{
+ "prev": "s008_004",
+ "code_hash": "7778c6d2f0096be9",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 6,
+ "lines_added": 26,
+ "lines_removed": 6,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "cap_commands": [
+    8,
+    null
+   ],
+   "policy.other.cap": [
+    null,
+    8
+   ],
+   "policy.other.fallback": [
+    null,
+    true
+   ],
+   "policy.other.lineage": [
+    null,
+    false
+   ],
+   "policy.ptb.cap": [
+    null,
+    8
+   ],
+   "policy.ptb.fallback": [
+    null,
+    false
+   ],
+   "policy.ptb.lineage": [
+    null,
+    true
+   ]
+  }
+ }
+}

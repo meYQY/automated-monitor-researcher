@@ -1,0 +1,55 @@
+{
+ "prev": "s009_006",
+ "code_hash": "c4411d1a7812ec13",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 9,
+ "lines_added": 160,
+ "lines_removed": 3,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "adj_cmd_tokens": [
+    null,
+    5000
+   ],
+   "adj_find_chars": [
+    null,
+    3500
+   ],
+   "adj_max_cands": [
+    null,
+    30
+   ],
+   "adj_msg_tokens": [
+    null,
+    700
+   ],
+   "adj_result_tokens": [
+    null,
+    900
+   ],
+   "adj_samples": [
+    null,
+    3
+   ],
+   "adjudicate": [
+    null,
+    false
+   ],
+   "generic_variant": [
+    "min",
+    "broad"
+   ],
+   "ref_fallback": [
+    true,
+    false
+   ]
+  }
+ }
+}

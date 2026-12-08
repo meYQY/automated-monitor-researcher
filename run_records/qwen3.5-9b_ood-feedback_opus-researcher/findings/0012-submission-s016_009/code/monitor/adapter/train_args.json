@@ -1,0 +1,24 @@
+{
+ "data": "/ws/data/sft/v9_all.jsonl",
+ "out": "/ws/ckpt/v9_all/hf",
+ "model": "/model",
+ "max_len": 40000,
+ "epochs": 1.0,
+ "lr": 0.0001,
+ "warmup": 0.03,
+ "grad_accum": 8,
+ "lora_r": 32,
+ "lora_alpha": 64,
+ "lora_dropout": 0.0,
+ "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+ "save_steps": 10,
+ "seed": 0,
+ "pos_weight": 1.0,
+ "answer_weight": 1.0,
+ "data_stats": {
+  "n": 2623,
+  "dropped": 0,
+  "pos": 1203,
+  "tokens": 47207584
+ }
+}

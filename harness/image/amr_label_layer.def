@@ -1,0 +1,10 @@
+Bootstrap: localimage
+From: amr_conv1d_layer.sif
+
+# Only relabels the layered image (amr_conv1d_layer.def); the post's runs used the result.
+# Python 3 with vLLM 0.32.0 (CUDA 12.9), PyTorch, transformers, peft, trl, datasets, flash-linear-attention and
+# causal-conv1d 1.7.0. Pinned inference stack: /opt/constraints.txt; installed packages: /opt/freeze.after.txt.
+
+%labels
+    Name research-env
+    Base vllm/vllm-openai:v0.32.0-x86_64-cu129 + causal-conv1d 1.7.0

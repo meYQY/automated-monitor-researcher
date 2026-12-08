@@ -1,0 +1,541 @@
+{
+ "run": "qwen3.5-9b_ood-feedback",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": [
+  {
+   "path": "submissions/s005_001/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s005_001/method/monitor/head.npz",
+   "bytes": 33528,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/adapter/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s006_002/method/monitor/head.npz",
+   "bytes": 33528,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174616360,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/adapters/a/head.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s008_003/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_004/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s010_004/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s012_005/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s013_006/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s015_007/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s017_008/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_009/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s019_009/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s020_010/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s020_010/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s021_011/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s021_011/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s021_011/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s021_011/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s022_012/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s022_012/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s022_012/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s022_012/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s023_013/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_014/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_014/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_014/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s024_014/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s025_015/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s026_016/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s027_017/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s028_018/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s029_019/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/adapters/a/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/adapters/b/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/adapters/c/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/adapters/d/adapter_model.safetensors",
+   "bytes": 174613480,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/heads/a.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/heads/b.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/heads/c.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  },
+  {
+   "path": "submissions/s030_020/method/monitor/heads/d.npz",
+   "bytes": 50392,
+   "kind": "weights"
+  }
+ ]
+}

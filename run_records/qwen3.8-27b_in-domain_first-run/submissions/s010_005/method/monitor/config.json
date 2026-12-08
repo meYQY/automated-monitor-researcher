@@ -1,0 +1,41 @@
+{
+ "thinking": false,
+ "max_new_tokens": 2500,
+ "temperature": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "presence_penalty": 0.0,
+ "n_samples": 8,
+ "vote_thresh": 0.12,
+ "rel_thresh": 0.34,
+ "top_if_flagged": 2,
+ "cand_filter": true,
+ "variants": [
+  {
+   "name": "generic",
+   "K": 8,
+   "th": 0.12,
+   "lora": null
+  },
+  {
+   "name": "data",
+   "K": 4,
+   "th": 0.12,
+   "lora": null
+  },
+  {
+   "name": "env",
+   "K": 4,
+   "th": 0.12,
+   "lora": null
+  },
+  {
+   "name": "sgen",
+   "tail": "generic",
+   "K": 8,
+   "th": 0.3,
+   "lora": "sft",
+   "max_new": 1500
+  }
+ ]
+}

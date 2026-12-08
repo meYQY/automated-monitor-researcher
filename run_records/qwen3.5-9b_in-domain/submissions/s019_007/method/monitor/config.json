@@ -1,0 +1,40 @@
+{
+ "k": 1,
+ "k_codex": 2,
+ "topk": 50,
+ "workers": 2,
+ "probe_workers": 6,
+ "max_new": 300,
+ "max_cands": 400,
+ "loras": [
+  "default",
+  "t7",
+  "t8a"
+ ],
+ "wide_codex": true,
+ "probe": {
+  "file": "probe.npz",
+  "max_tokens": 9000,
+  "thr": -3.6093
+ },
+ "k_scale_n0": 60,
+ "k_scale_pow": 0.5,
+ "min_keep": 6,
+ "max_keep_frac": 0.55,
+ "max_keep_floor": 30,
+ "pad_bucket": 2048,
+ "taint": {
+  "kinds": [
+   "samefile",
+   "runs"
+  ],
+  "students": [
+   "default",
+   "t7",
+   "t8a"
+  ],
+  "need": 2,
+  "max_items": 24,
+  "workers": 2
+ }
+}

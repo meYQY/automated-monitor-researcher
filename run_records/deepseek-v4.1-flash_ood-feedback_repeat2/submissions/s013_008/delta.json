@@ -1,0 +1,35 @@
+{
+ "prev": "s011_007",
+ "code_hash": "6f78a6bf7c31e3b3",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 16,
+ "lines_added": 23,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "default_wall_cap_s": [
+    1500,
+    1350
+   ],
+   "gen_force_a_conf": [
+    null,
+    0.5
+   ],
+   "gen_force_k": [
+    null,
+    6
+   ],
+   "gen_force_s_conf": [
+    null,
+    0.5
+   ]
+  }
+ }
+}

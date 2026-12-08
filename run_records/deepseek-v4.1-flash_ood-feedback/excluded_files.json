@@ -1,0 +1,5 @@
+{
+ "run": "deepseek-v4.1-flash_ood-feedback",
+ "note": "files under submissions/ that the run record leaves out (weights, data files over 5 MB); paths relative to the run folder",
+ "files": []
+}

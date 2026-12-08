@@ -1,0 +1,28 @@
+{
+ "prev": "s010_004",
+ "code_hash": "749d43af0de9e21c",
+ "added": [
+  "train/exp3/sim_fb.py",
+  "train/exp3/sim_prune.py",
+  "train/exp3/sim_vote.py",
+  "train/exp3/unv_scan.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/ptb.py",
+  "train/README.md"
+ ],
+ "unchanged": 42,
+ "lines_added": 141,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "prune_short_bash": [
+    null,
+    800
+   ]
+  }
+ }
+}

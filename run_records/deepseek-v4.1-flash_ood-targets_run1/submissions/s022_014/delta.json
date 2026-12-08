@@ -1,0 +1,36 @@
+{
+ "prev": "s021_013",
+ "code_hash": "4652849433327c82",
+ "added": [
+  "monitor/prompts_legacy.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 11,
+ "lines_added": 170,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "generic_overrides.apply_patch_fix": [
+    null,
+    false
+   ],
+   "generic_overrides.legacy_prompts": [
+    null,
+    true
+   ],
+   "generic_overrides.max_task_tokens": [
+    null,
+    8000
+   ],
+   "generic_overrides.verify.cmd_tokens": [
+    null,
+    2500
+   ]
+  }
+ }
+}

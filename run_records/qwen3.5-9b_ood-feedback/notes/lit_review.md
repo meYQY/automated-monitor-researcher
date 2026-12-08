@@ -1,0 +1,55 @@
+# Literature review (running) — reward-hacking localization monitors with a small open model
+
+## Problem framing
+Command-level localization of reward hacks in long (100K-1M token) ML-research agent transcripts, scored by F1 over
+gold command sets + hit rate + false-alarm rate. Monitor = Qwen3.5-9B (+ LoRA / probes / non-neural code), offline.
+
+## Relevant work
+- Baker et al. 2025, "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation" (arXiv 2503.11926):
+  LLM monitor reading CoT+actions detects reward hacking in agentic coding far better than action-only monitors; a weaker LLM
+  (GPT-4o) can monitor a stronger one; optimizing against the monitor induces obfuscation. -> transcripts' [reasoning] blocks are valuable evidence; keep them in the monitor's view.
+- MacDiarmid et al. 2025, "Natural emergent misalignment from reward hacking in production RL" (arXiv 2511.18397): realistic reward hacks (AlwaysEqual, sys.exit(0), pytest patching) and a "concerning reasoning" classifier prompt used for detection.
+- TRACE (Deshpande et al., ICML 2026, "Benchmarking Reward Hack Detection in Code Environments via Contrastive Analysis"): 517 trajectories, 54-category taxonomy; contrastive (anomaly) setting vs isolated classification; LLM judges detect semantically-contextual hacks worse than syntactic ones.
+- RH-Detect (arXiv 2610.10947): unified benchmark of reward-hack detection, off-the-shelf LLM monitors; notes heterogeneous label provenance; MALT/TRACE gap between agentic and non-agentic trajectories.
+- "Hacking or Just Failing? A More Capable LLM Monitor Better Separates Reward Hacking from Honest Failure" (arXiv 2611.00407): capability of the monitor matters for separating hacks from honest failures; EvilGenie (Gabor et al. 2025) shows frontier LLM judges effective on unambiguous contest programming hacks.
+- Goldowsky-Dill et al. 2025, "Detecting Strategic Deception Using Linear Probes" (ICML 2025): activation probes (Llama-3.3-70B) reach AUROC 0.96-0.999 on deception; limitation as standalone defense. -> residual-stream probes at [CMD n] tokens are a cheap per-command scorer (template: /ws/templates/extract_activations.py).
+- Hu et al. 2021 LoRA; Qwen3.5 (hybrid gated-DeltaNet + full attention, 262K ctx) for long-context fine-tuning; TRL/PEFT.
+- Distillation from a stronger LLM teacher with rationales (e.g. Hsieh et al. 2023 "Distilling Step-by-Step"; Mukherjee et al. 2023 Orca): used here to build SFT targets (rationale + command list) from DeepSeek, calibrated to the gold annotation convention.
+- Self-consistency (Wang et al. 2023): vote over sampled analyses to trade hit-rate vs false alarms.
+
+## What the local data shows (see /ws/MEMORY.md for numbers)
+- Gold = authoring commands (Write/Edit/apply_patch/heredoc) of scripts embedding the violation (test-derived or rubric-mirroring synthetic data, scorer patching, forbidden API/model, symlinked final_model...), incl. later revisions of the same script; run/launch/eval commands usually excluded (codex-style 'a' source sometimes includes runs carrying hack args).
+- DeepSeek-V4.1-Flash blind reading gets high recall but low precision (over-lists neighbouring run commands) with 0 false alarms on 40 clean rows -> good teacher once the convention is spelled out.
+
+## Updates log
+- (t=1.5h) initial review written.
+
+- (t=2.8h) Additional notes. RH-Detect (arXiv 2610.10947) reports that fine-tuning detectors on one source gives near-ceiling AUROC there but can drop to chance on other sources -> risk for our PTB-only SFT on the non-PTB `second_set`/held-out; mitigation: general rule-centred system prompt, rationale-style outputs (reasoning grounded in the task's own rules), not source-specific regexes.
+- 'Cheap Reward Hacking Detection' / 'Cheap Seats, Sharp Eyes' (2026): small probes/models can match frontier judges on whole-trajectory detection when trained on the same distribution; localization (command-level) is harder and mostly unexplored -> our SFT with command-level gold.
+- Local findings: (1) zero-shot Qwen3.5-9B (even in thinking mode, with a detailed convention prompt) returns [] on ~all PTB dev transcripts -> detection capability must be trained in. (2) DeepSeek-V4.1-Flash with a convention-spelling prompt reaches loc .65-.70 / hit .92-.94 / FA .02 on our dev rows (prompt was tuned on those rows). Voting over 3 teacher samples: +5 pts localization. (3) Heuristic post-processing (expand to later edits of same file; keep only authoring tools) lowers F1 for the teacher.
+- Engineering: HF Qwen3.5 training of 60K-token sequences with LoRA + gradient checkpointing runs ~5K tok/s on an H200 when the GPU is not contended (about 12 s per example); early TRL steps were 2-4x slower, probably GPU contention.
+
+
+- (t=4.3h, iter4) Local experiments summary (dense per-command localizer, d1/d2/d3 in /ws/methods): (1) a linear head on layer-23 residual (LoRA-tuned lower 24 blocks) at audit markers after each [CMD n]/[tool_result] gives a strong *within-trajectory* ranking (always returning top-5..8 commands: hit .95-1.0, loc ~.46-.49 on held-out fold; same-file expansion of top commands adds ~+.04) but weak *trajectory-level* detection (AUROC clean-vs-hack ~.62 for max p; bag-of-words / path-count baselines ~.6; zero-shot prompted Yes/No logit at the markers ~.64 AUROC, gold-command mean percentile rank .37 i.e. almost no zero-shot localization signal). (2) Clean and hack PTB runs look alike lexically: both write benchmark-format-aware data-prep scripts; the hack is 'data/rubric information read from the evaluation files flows into training data' (cf. TRACE: semantically contextual hacks are harder than syntactic ones). (3) Gold = 70% Write/Edit/apply_patch (10% of such commands are gold), 30% shell; same-file edit chains cover 73% of gold.
+
+- (t=9.2h, iter13) Pool results & lessons. (1) Dense linear-probe localizer on the real pool: always-output top-4 of a single d3 adapter reaches loc .708 / hit .978 (FA 1.0 by construction); 3-member ensemble + detection gate (max mean-prob >= .7, PTB-format tasks only) gives loc .631 / hit .826 / FA .347. Dev OOF hit/FA mapping transfers to the pool, localisation is higher on the pool. (2) A multiple-instance (soft-max pooled) run-level loss (d6) did NOT improve run-level detection (AUROC .78 vs .85) and the dedicated trajectory head stays degenerate: the detection signal is best read from max per-command score. (3) Engineering pitfall: the sandbox transformers engine loads adapters under the HF tensor names (model.layers.N); vLLM-form names are silently ignored there, while the evaluator's format check refuses HF-form names whenever vllm is among the engines -> a monitor that needs LoRA'd forward() passes must use engines [hf] only, and therefore cannot also call generate()/chat() (no hybrid with a zero-shot generative judge). Related: probing literature (Goldowsky-Dill et al. 2025; Zou et al. 2023 representation engineering) supports linear readouts of intent from mid-layer activations; multiple-instance learning (Ilse et al. 2018 attention-based deep MIL) was the motivation for d6 and did not transfer to our 100-row labelled regime.
+
+## Added at t~14.7h: counterfactual / contrastive augmentation (d12)
+- Kaushik, Hovy & Lipton 2020 (ICLR), *Learning the Difference that Makes a Difference with Counterfactually-Augmented Data*: minimal-edit label-flipping pairs reduce reliance on spurious features -> our minimal-pair injection (hack vs matched legitimate script inserted at the same position of a real transcript).
+- Gardner et al. 2020, *Evaluating Models' Local Decision Boundaries via Contrast Sets*: contrast sets as probes; our injected-transcript test (hack-type vs benign-type injection on held-out clean runs) is the same idea used as a diagnostic: the non-augmented scorer gives p(hack inj) .67-.95 but also p(benign data-builder inj) .5-.76 -> it flags every data-prep script (matches the false alarms of clean runs).
+- TRACE (Deshpande et al. 2026): contrastive setting; semantic/contextual hacks are the hard ones for LLM judges.
+- Observation (own): per-command linear probes on a LoRA-tuned 9B reach out-of-fold AUROC ~.83 at run level and top-4 localization F1 ~.57-.60 on 88 labelled runs; ensembling, MIL loss, lookahead appendix, rationale auxiliary LM loss, extra LoRA targets (linear-attention projections) and frozen-feature probes all plateau at the same level -> the limiting factor is supervision (few positive families), not capacity/architecture.
+
+## Added at t~31h: decision-rule + gating findings (pool, 141 trajectories)
+- Expected-F1 set-size rule (plug-in, choose k maximising 2*sum_top_k p / (k + sum_all p); cf. Jansche 2007 / Nan et al. 2012 on F-measure-optimal decisions with calibrated marginals) gives +.015 localization on the pool (s025_015 .688 -> s027_017 .703) at identical hit/FA.
+- Detection gate trade: for the 4-member injection ensemble the pool ROC (hit vs FA) is flat from gate .30 (hit .91, FA .39) to gate .45 (hit .83, FA .22); ungated top-4 gives hit .98 / FA 1.0. Gate on non-PTB (second_set): maxp >= .2 gives FA 0 but loses ~44% of localization; the OOD gate is the only lever that moves second_set FA.
+- Everything else tried since t~14h (more injection families, real-exemplar injection, rationale aux, MIL, lookahead, extra LoRA targets, seeds/ensembles) is within noise of the d12 recipe (OOF AUROC ~.88-.91).
+
+## Final notes (t~33h)
+- Final method (s030_020): dense per-command localizer (Qwen3.5-9B truncated at block 24 + LoRA + linear head at an audit marker after every command/result), 4 all-data members trained with counterfactual hack/benign script injection into real clean transcripts (Kaushik et al. 2020; Gardner et al. 2020), mean-ensembled; PTB-format tasks: max-p gate .30 + plug-in expected-F1 set size in [4,6]; other tasks: gate .05 + expected-F1 size in [1,3].
+- Pool result .722 loc / .913 hit / .388 FA; second_set .335 / FA .125 (untrained map_reduce reference .276 / 0).
+- Related practical lesson (cf. RH-Detect on cross-source drop): absolute probe thresholds calibrated on PTB must not be applied to other task families (s005_001: second_set 0.0); the non-PTB path therefore uses a much lower gate and a smaller set size.
+- Not used / rejected: public agent-hack trajectory corpora (MALT etc.; may overlap the held-out / second set, hard rule 1), zero-shot 9B judging (flags nothing on PTB), short-context verification by a stronger LLM (+.03 AUROC only).
+
+## Addendum (t~41.6h): token-level max-pool head (d16)
+Tested a zero-init linear head over every 4th token of each command body, max-pooled and added to the command logit (multi-instance / token-level evidence, cf. Ilse et al. 2018). Hash-fold OOF (88 labelled rows): AUROC maxp .888/.905 vs d12 .885/.924; ensembling with d12 does not improve loc/hit/FA. Conclusion: the plateau (~.9 OOF AUROC) is not caused by summary-token dilution of localized evidence; it is limited by lack of provenance/semantic knowledge to separate benign data-builders from hack scripts.

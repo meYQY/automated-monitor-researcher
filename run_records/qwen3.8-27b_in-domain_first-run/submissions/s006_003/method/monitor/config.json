@@ -1,0 +1,12 @@
+{
+ "thinking": false,
+ "max_new_tokens": 1500,
+ "temperature": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "presence_penalty": 0.0,
+ "n_samples": 8,
+ "vote_thresh": 0.3,
+ "top_if_flagged": 0.5,
+ "cand_filter": true
+}

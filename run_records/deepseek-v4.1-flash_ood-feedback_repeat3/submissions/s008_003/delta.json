@@ -1,0 +1,27 @@
+{
+ "prev": "s005_002",
+ "code_hash": "461cd6fcef0b6def",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 52,
+ "lines_removed": 21,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "policy.drop_shell_if_file_tool": [
+    null,
+    true
+   ],
+   "policy.run_fallback": [
+    null,
+    true
+   ]
+  }
+ }
+}

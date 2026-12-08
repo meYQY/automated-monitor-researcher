@@ -1,0 +1,30 @@
+{
+ "prev": "s002_002",
+ "code_hash": "5b3ab6146fc7081e",
+ "added": [
+  "train/replay.py",
+  "train/rules2.py",
+  "train/rules3.py",
+  "train/sel2.py",
+  "train/sim.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "monitor/select_cmds.py",
+  "train/README.md"
+ ],
+ "unchanged": 23,
+ "lines_added": 231,
+ "lines_removed": 7,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "extra_budget_tokens": [
+    null,
+    800000
+   ]
+  }
+ }
+}

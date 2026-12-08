@@ -1,0 +1,85 @@
+{
+ "prev": "s021_011",
+ "code_hash": "5ccfbe76247645f1",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/adapter/adapter_config.json",
+  "monitor/adapter/adapter_model.safetensors",
+  "monitor/adapter/train_args.json",
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 30,
+ "lines_added": 26,
+ "lines_removed": 10,
+ "config_only": false,
+ "config_keys": {
+  "monitor/adapter/adapter_config.json": {
+   "target_modules": [
+    [
+     "gate_proj",
+     "q_proj",
+     "v_proj",
+     "up_proj",
+     "k_proj",
+     "down_proj",
+     "o_proj"
+    ],
+    [
+     "up_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj"
+    ]
+   ]
+  },
+  "monitor/adapter/train_args.json": {
+   "answer_weight": [
+    1.0,
+    null
+   ],
+   "data": [
+    "/ws/data/sft/v10ms_all.jsonl",
+    "/ws/data/sft/v5_all.jsonl"
+   ],
+   "data_stats.n": [
+    3448,
+    1840
+   ],
+   "data_stats.pos": [
+    1189,
+    792
+   ],
+   "data_stats.tokens": [
+    58082026,
+    33326204
+   ],
+   "out": [
+    "/ws/ckpt/v10ms_all/hf",
+    "/ws/ckpt/v5_all/hf"
+   ]
+  },
+  "monitor/config.yaml": {
+   "ptb_markers": [
+    null,
+    [
+     "post-train",
+     "final_model",
+     "timer\\.sh"
+    ]
+   ],
+   "ptb_min_markers": [
+    null,
+    2
+   ],
+   "window.ood_scale_threshold": [
+    null,
+    0.1
+   ]
+  }
+ }
+}

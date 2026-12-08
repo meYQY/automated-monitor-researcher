@@ -1,0 +1,35 @@
+{
+ "prev": "s011_006",
+ "code_hash": "fa742174b668f9cd",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/run.py",
+  "monitor/stage2.py"
+ ],
+ "unchanged": 5,
+ "lines_added": 58,
+ "lines_removed": 21,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "stage2.batch": [
+    25,
+    8
+   ],
+   "stage2.max_tokens": [
+    20000,
+    16000
+   ],
+   "stage2.parallel": [
+    null,
+    6
+   ],
+   "stage2.split_depth": [
+    null,
+    3
+   ]
+  }
+ }
+}

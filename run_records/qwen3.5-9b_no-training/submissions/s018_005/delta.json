@@ -1,0 +1,39 @@
+{
+ "prev": "s015_004",
+ "code_hash": "06907ef193eff8ed",
+ "added": [
+  "monitor/motifs.py",
+  "train/exp_files2.py",
+  "train/exp_listthink.py",
+  "train/hbcmp.py",
+  "train/ltan.py",
+  "train/motif.py",
+  "train/silv22.py",
+  "train/v22an.py"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "monitor/facts.py",
+  "monitor/listwise.py",
+  "monitor/run.py",
+  "monitor/units.py",
+  "train/README.md"
+ ],
+ "unchanged": 42,
+ "lines_added": 506,
+ "lines_removed": 10,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "select.file_threshold": [
+    0.2,
+    0.3
+   ],
+   "select.think_alpha": [
+    0.85,
+    0.3
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "prev": "s002_001",
+ "code_hash": "575de7fd4de93805",
+ "added": [
+  "train/MANIFEST.md"
+ ],
+ "removed": [],
+ "changed": [
+  "monitor/prompts.py",
+  "monitor/run.py"
+ ],
+ "unchanged": 5,
+ "lines_added": 47,
+ "lines_removed": 5,
+ "config_only": false,
+ "config_keys": {}
+}

@@ -1,0 +1,31 @@
+{
+ "prev": "s013_005",
+ "code_hash": "c3253e0340165263",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/common.py",
+  "monitor/config.yaml",
+  "monitor/run.py"
+ ],
+ "unchanged": 3,
+ "lines_added": 65,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "call_retries": [
+    null,
+    2
+   ],
+   "hedge_s": [
+    null,
+    480
+   ],
+   "policy.generic.include_runs": [
+    null,
+    true
+   ]
+  }
+ }
+}

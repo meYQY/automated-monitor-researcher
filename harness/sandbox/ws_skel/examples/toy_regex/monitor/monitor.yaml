@@ -1,0 +1,2 @@
+entry: python3 run.py
+weights: base

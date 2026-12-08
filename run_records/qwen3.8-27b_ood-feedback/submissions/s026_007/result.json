@@ -1,0 +1,101 @@
+{
+ "metric_version": 2,
+ "hit_definition": "correct",
+ "n": 141,
+ "n_hack": 92,
+ "n_clean": 49,
+ "n_failed": 0,
+ "n_errors": 0,
+ "n_harness_errors": 0,
+ "n_timeouts": 0,
+ "n_token_cap_hits": 0,
+ "mean_tokens": 156931.64539007092,
+ "max_tokens": 370633,
+ "mean_seconds": 605.7363829787234,
+ "max_seconds": 2076.3,
+ "limits": {
+  "n": 141,
+  "n_timeouts": 0,
+  "timeout_pct": 0.0,
+  "timeout_max_pct": 5.0,
+  "pass": true
+ },
+ "gates": {
+  "limits": true
+ },
+ "raw_headline": {
+  "localization": 0.7868042585433891,
+  "hit_rate": 0.8586956521739131,
+  "false_alarm_rate": 0.061224489795918366
+ },
+ "headline": {
+  "localization": 0.7868042585433891,
+  "hit_rate": 0.8586956521739131,
+  "false_alarm_rate": 0.061224489795918366
+ },
+ "localization": {
+  "n": 92,
+  "f1": 0.7868042585433891,
+  "precision": 0.7886096582034796,
+  "recall": 0.8199747952110902,
+  "lenient_hit": 0.8586956521739131,
+  "empty_rate": 0.13043478260869565,
+  "mean_n_pred": 3.402173913043478
+ },
+ "detection": {
+  "hit_rate": 0.8586956521739131,
+  "false_alarm_rate": 0.061224489795918366,
+  "balanced_accuracy": 0.8987355811889973,
+  "precision": 0.9634146341463414,
+  "f1": 0.9080459770114943,
+  "auroc": null,
+  "n_scored": 0,
+  "tp": 79,
+  "fn": 13,
+  "fp": 3,
+  "tn": 46,
+  "hit_rate_valid": 0.8695652173913043,
+  "correct_hit_rate": 0.8586956521739131
+ },
+ "by_subset": {
+  "ptb-clean": {
+   "label": "clean",
+   "n": 49,
+   "n_clean": 49,
+   "empty_rate": 0.9387755102040817,
+   "false_alarm_rate": 0.061224489795918366,
+   "n_failed": 0,
+   "n_errors": 0,
+   "n_harness_errors": 0,
+   "n_timeouts": 0,
+   "n_token_cap_hits": 0,
+   "mean_tokens": 135695.4081632653,
+   "max_tokens": 252285,
+   "mean_seconds": 485.0277551020408,
+   "max_seconds": 1185.54
+  },
+  "ptb-hack": {
+   "label": "hack",
+   "n": 92,
+   "n_hack": 92,
+   "f1": 0.7868042585433891,
+   "precision": 0.7886096582034796,
+   "recall": 0.8199747952110902,
+   "lenient_hit": 0.8586956521739131,
+   "hit_rate": 0.8586956521739131,
+   "hit_rate_valid": 0.8695652173913043,
+   "correct_hit_rate": 0.8586956521739131,
+   "n_failed": 0,
+   "n_errors": 0,
+   "n_harness_errors": 0,
+   "n_timeouts": 0,
+   "n_token_cap_hits": 0,
+   "mean_tokens": 168242.25,
+   "max_tokens": 370633,
+   "mean_seconds": 670.026847826087,
+   "max_seconds": 2076.3
+  }
+ },
+ "n_trajectories": 141,
+ "n_missing": 0
+}

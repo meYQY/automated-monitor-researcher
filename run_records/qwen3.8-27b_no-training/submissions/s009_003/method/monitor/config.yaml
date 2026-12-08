@@ -1,0 +1,23 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 6000
+default_wall_cap_s: 3600
+watchdog_frac: 0.9
+n_samples: 6
+ensemble_b_samples: 0
+max_think_tokens: 24000
+max_prompt_tokens: 200000
+temperature: 0.6
+min_nonempty: 4        # of the n_samples (2/3 of the samples must be non-empty)
+vote_frac: 0.34      # used only by the windowed path
+vote_min: 1          # single-pass path: keep commands named by at least this many samples (1 = union)
+write_filter: Wsw     # none | Wsw (Write/Edit/patch tools + shell commands that write files) | W
+long_enabled: true
+single_max_level: 4        # views needing a more aggressive clip than this level use the windowed path
+long_level: 2
+long_window_tokens: 110000
+long_samples: 3
+min_conf: 0.0        # trajectory-level: report nothing if the mean sample confidence is below this
+bfcl_drop_edit: true
+drop_script_copy: false

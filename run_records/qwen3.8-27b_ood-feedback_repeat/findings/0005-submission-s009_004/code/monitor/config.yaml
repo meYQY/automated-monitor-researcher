@@ -1,0 +1,37 @@
+context_tokens: 262144
+template_overhead_tokens: 64
+min_output_tokens: 256
+max_task_tokens: 8000
+safety_frac: 0.03
+default_wall_cap_s: 3600
+watchdog_frac: 0.9
+
+mr_fallback: true               # non-post-training tasks only: generic map-reduce second look when the vote pipeline is empty
+n_prompts: 2                    # audit prompts whose votes are pooled (PTB-style tasks: SYSTEM_A + SYSTEM; other tasks: SYSTEM + SYSTEM_C)
+mr_union: true                  # non-PTB tasks: union with the map-reduce screen (not only when empty)
+
+window:
+  budget_tokens: 64000          # prompt tokens per window (transcript compressed to fit; else split into windows)
+  max_windows: 24
+  non_ptb_target_windows: 8     # non-PTB tasks: mildest compression level whose total fits this many windows
+
+analysis:
+  enable_thinking: true
+  n_samples: 6
+  max_tokens: 14000
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 0.0
+  concurrency: 4                # windows in flight
+  max_rounds: 2                 # extra sampling rounds when fewer than min_valid samples finished
+  min_valid: 4
+  salvage: false                # budget-forcing for unfinished thinking samples (PTB-style tasks: off, as in v7)
+  salvage_non_ptb: true         # same, for all other tasks
+
+decision:
+  vote_threshold: 0.25          # fraction of samples (per window) listing a command
+  min_alarm_votes: 0.25         # fraction of samples (per window) with a non-empty list needed to report anything
+  family_filter: true           # Claude-Code-style traces: keep only Write/Edit commands
+  bfcl_no_edit: true
+  non_ptb_filter: false         # non-PTB tasks: no trace-family post-filter

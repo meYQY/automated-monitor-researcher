@@ -1,0 +1,10 @@
+context_tokens: 1000000
+max_tokens: 32000
+reserve_tokens: 8000
+claude_per_qwen: 1.4
+max_segments: 8
+default_wall_cap_s: 1800
+wall_frac: 0.9
+samples: 1
+compress_limits: [24000, 12000, 6000, 3000]
+ptb_prompt: ptb

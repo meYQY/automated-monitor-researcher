@@ -1,0 +1,6 @@
+entry: python3 run.py
+weights: {lora: adapter_a}
+extra_loras: {b: adapter_b}
+engines: [vllm]
+vllm_args: []
+description: "v4 - 2 all-data SFT LoRA adapters, long token-budget view, readout threshold plus pooled reasoning and direct votes"

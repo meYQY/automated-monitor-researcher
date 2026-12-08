@@ -1,0 +1,22 @@
+{
+ "prev": "s020_007",
+ "code_hash": "658ea7afbcd1b888",
+ "added": [],
+ "removed": [],
+ "changed": [
+  "monitor/config.yaml",
+  "train/README.md"
+ ],
+ "unchanged": 54,
+ "lines_added": 2,
+ "lines_removed": 2,
+ "config_only": false,
+ "config_keys": {
+  "monitor/config.yaml": {
+   "select.traj_threshold": [
+    0.6,
+    0.4
+   ]
+  }
+ }
+}
